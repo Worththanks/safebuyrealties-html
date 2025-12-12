@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+
+  <style>
+    body { background: var(--light); }
+
+    .success-card {
+      background:white;
+      border-radius:40px;
+      padding:60px;
+      box-shadow:0 30px 80px rgba(0,0,0,0.12);
+      text-align:center;
+      margin:60px auto;
+      max-width:900px;
+    }
+    .success-icon {
+      font-size:6rem;
+      color:var(--green);
+      margin-bottom:20px;
+    }
+    .success-card h1 {
+      font-family:'Playfair Display', serif;
+      font-size:3.2rem;
+      color:var(--dark);
+      margin-bottom:15px;
+    }
+    .success-card p {
+      font-size:1.3rem;
+      color:#444;
+      margin-bottom:40px;
+    }
+
+    .receipt-table {
+      width:100%;
+      margin-top:30px;
+      border-collapse:collapse;
+    }
+    .receipt-table td {
+      padding:16px 0;
+      border-bottom:1px solid #eee;
+      font-size:1.2rem;
+    }
+    .receipt-table .label { color:#666; }
+    .receipt-table .value { font-weight:700; text-align:right; }
+
+    .total-row td {
+      border-top:3px solid var(--green);
+      padding-top:25px;
+      font-size:2rem;
+      font-weight:900;
+      color:var(--dark);
+    }
+
+    /* BUYER DETAILS */
+    .buyer-box {
+      margin-top:60px;
+      background:var(--soft-green);
+      border-radius:30px;
+      padding:40px;
+      border:2px solid #dceee4;
+    }
+    .buyer-box h2 {
+      font-family:'Playfair Display', serif;
+      font-size:2.4rem;
+      color:var(--dark);
+      text-align:center;
+      margin-bottom:30px;
+    }
+    .details-list { list-style:none; padding:0; margin:0; }
+    .details-list li {
+      font-size:1.2rem;
+      padding:12px 0;
+      border-bottom:1px solid #e5e5e5;
+      display:flex;
+      justify-content:space-between;
+    }
+    .details-list li:last-child { border-bottom:none; }
+
+    /* CTA BUTTONS */
+    .cta-buttons {
+      margin-top:50px;
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .cta-btn {
+      background:var(--green);
+      color:white;
+      padding:18px 60px;
+      font-size:1.6rem;
+      font-weight:800;
+      border:none;
+      border-radius:60px;
+      cursor:pointer;
+      transition:.3s;
+      box-shadow:0 15px 40px rgba(0,212,161,0.4);
+    }
+    .cta-btn:hover { transform:translateY(-6px); }
+
+    .cta-btn.secondary {
+      background:white;
+      border:3px solid var(--green);
+      color:var(--green);
+    }
+    .cta-btn.secondary:hover {
+      background:var(--green);
+      color:white;
+    }
+  </style>
+</head>
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body data-step="7">
+
+  <div id="navbar"></div>
+
+  <div class="pf-container"></div> <!-- purchase-flow stepper -->
+
+  <div class="container">
+
+    <!-- SUCCESS CARD -->
+    <div class="success-card">
+      <i class="fas fa-check-circle success-icon"></i>
+      <h1>Payment Successful</h1>
+      <p>Your payment has been securely processed and stored in escrow. Below is your verified digital receipt.</p>
+
+      <table class="receipt-table">
+        <tr>
+          <td class="label">Transaction ID</td>
+          <td class="value" id="tx-id">—</td>
+        </tr>
+        <tr>
+          <td class="label">Payment Date</td>
+          <td class="value" id="tx-date">—</td>
+        </tr>
+        <tr>
+          <td class="label">Service Package</td>
+          <td class="value" id="service-package">—</td>
+        </tr>
+        <tr>
+          <td class="label">Service Fee</td>
+          <td class="value" id="service-fee">—</td>
+        </tr>
+        <tr>
+          <td class="label">VAT (7.5%)</td>
+          <td class="value" id="vat">—</td>
+        </tr>
+        <tr class="total-row">
+          <td class="label"><strong>Total Paid</strong></td>
+          <td class="value" id="total-paid">—</td>
+        </tr>
+      </table>
+
+      <!-- BUYER DETAILS -->
+      <div class="buyer-box">
+        <h2>Your Information</h2>
+        <ul class="details-list">
+          <li><span>Full Name</span> <span id="buyer-name">—</span></li>
+          <li><span>Email</span> <span id="buyer-email">—</span></li>
+          <li><span>Phone</span> <span id="buyer-phone">—</span></li>
+          <li><span>Address</span> <span id="buyer-address">—</span></li>
+          <li><span>Occupation</span> <span id="buyer-occupation">—</span></li>
+          <li><span>Next of Kin</span> <span id="buyer-kin">—</span></li>
+        </ul>
+      </div>
+
+      <div class="cta-buttons">
+        <button class="cta-btn" onclick="goToCreateAccount()">Create Your Account</button>
+        <button class="cta-btn secondary" onclick="goToSignIn()">Sign In</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script defer src="/assets/js/purchase-flow.js"></script>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      PurchaseFlow.goToStep(7);
+
+      /* Load order data */
+      const order = JSON.parse(localStorage.getItem("safebuy_order_data") || "{}");
+      const buyer = JSON.parse(localStorage.getItem("buyer_info") || "{}");
+
+      const subtotal = order.subtotal || 0;
+      const vat = Math.round(subtotal * 0.075);
+      const total = subtotal + vat;
+
+      const pkg = order.bundle
+        ? order.bundle.charAt(0).toUpperCase() + order.bundle.slice(1)
+        : "Custom Package";
+
+      /* Generate dynamic transaction details */
+      const txID = "SBR-" + Date.now().toString().slice(-8);
+      const dateStr = new Date().toLocaleString("en-NG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      /* Fill receipt */
+      document.getElementById("tx-id").textContent = txID;
+      document.getElementById("tx-date").textContent = dateStr;
+      document.getElementById("service-package").textContent = pkg;
+      document.getElementById("service-fee").textContent = "₦" + subtotal.toLocaleString();
+      document.getElementById("vat").textContent = "₦" + vat.toLocaleString();
+      document.getElementById("total-paid").textContent = "₦" + total.toLocaleString();
+
+      /* Fill buyer details */
+      document.getElementById("buyer-name").textContent = buyer.name || "—";
+      document.getElementById("buyer-email").textContent = buyer.email || "—";
+      document.getElementById("buyer-phone").textContent = buyer.phone || "—";
+      document.getElementById("buyer-address").textContent = buyer.address || "—";
+      document.getElementById("buyer-occupation").textContent = buyer.occupation || "—";
+
+      const kinName = buyer.kin?.name || "—";
+      const kinRel = buyer.kin?.relationship || "";
+      document.getElementById("buyer-kin").textContent =
+        kinName + (kinRel ? ` (${kinRel})` : "");
+    });
+
+    function goToCreateAccount() {
+      localStorage.setItem("account_mode", "new");
+      window.location.href = "/purchase-flow/buyer-account-access.html";
+    }
+
+    function goToSignIn() {
+      localStorage.setItem("account_mode", "existing");
+      window.location.href = "/purchase-flow/buyer-account-access.html";
+    }
+  </script>
+
+</body>
+</html>

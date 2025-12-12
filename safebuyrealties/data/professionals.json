@@ -1,0 +1,122 @@
+[
+  {
+    "proId": "SBR-SUR-SBRH25P1-001",
+    "name": "Engr. Olumide Hassan",
+    "role": "Senior Surveyor",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["land-survey", "beacon-verification", "site-inspection"],
+    "phone": "+234 803 111 2001",
+    "email": "olumide.hassan@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-VAL-SBRH25P1-002",
+    "name": "Mrs. Nkechi Adeyemi",
+    "role": "Chief Valuer",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["property-valuation", "market-analysis"],
+    "phone": "+234 803 111 2002",
+    "email": "nkechi.adeyemi@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-ENG-SBRH25P1-003",
+    "name": "Engr. Musa Ibrahim",
+    "role": "Structural Engineer",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["structural-assessment", "building-plan-review"],
+    "phone": "+234 803 111 2003",
+    "email": "musa.ibrahim@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-INS-SBRH25P1-004",
+    "name": "Chioma Okeke",
+    "role": "Property Inspector",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["physical-inspection", "defect-reporting"],
+    "phone": "+234 803 111 2004",
+    "email": "chioma.okeke@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-CAC-SBRH25P1-005",
+    "name": "Barr. Fatima Yusuf",
+    "role": "CAC & Court Search Specialist",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["cac-search", "court-search", "encumbrance-check"],
+    "phone": "+234 803 111 2005",
+    "email": "fatima.yusuf@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-DUE-SBRH25P1-006",
+    "name": "Emeka Nwachukwu",
+    "role": "Due Diligence Lead",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["due-diligence", "title-verification"],
+    "phone": "+234 803 111 2006",
+    "email": "emeka.nwachukwu@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-PHT-SBRH25P1-007",
+    "name": "Adanna Okafor",
+    "role": "Professional Photographer",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["property-photography", "drone-shots"],
+    "phone": "+234 803 111 2007",
+    "email": "adanna.okafor@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-VID-SBRH25P1-008",
+    "name": "Tobechukwu Mba",
+    "role": "Videographer & Editor",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["property-video", "3d-tour"],
+    "phone": "+234 803 111 2008",
+    "email": "tobe.mba@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-ARC-SBRH25P1-009",
+    "name": "Ifeanyi Okonkwo",
+    "role": "Architect & Plan Reviewer",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["building-plan-approval", "design-review"],
+    "phone": "+234 803 111 2009",
+    "email": "ifeanyi.okonkwo@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  },
+  {
+    "proId": "SBR-ENV-SBRH25P1-010",
+    "name": "Dr. Zainab Lawal",
+    "role": "Environmental Assessment Specialist",
+    "firm": "SafeBuy Realties In-House",
+    "firmCode": "SBRH25P1",
+    "skills": ["environmental-impact", "flood-risk"],
+    "phone": "+234 803 111 2010",
+    "email": "zainab.lawal@safebuyrealties.com",
+    "yearJoined": 2025,
+    "status": "active"
+  }
+]

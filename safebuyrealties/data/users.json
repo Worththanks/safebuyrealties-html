@@ -1,0 +1,38 @@
+[
+  {
+    "id": "BUYER-1001",
+    "name": "Chinedu Okonkwo",
+    "email": "chinedu@example.com",
+    "phone": "+2348012345678",
+    "role": "buyer",
+    "kycStatus": "verified",
+    "totpEnabled": true,
+    "totpSecret": "JBSWY3DPEHPK3PXP",
+    "biometricEnabled": true,
+    "suspended": false,
+    "joinedAt": "2025-12-11T10:30:00Z",
+    "lastLogin": "2025-12-11T14:22:00Z",
+    "purchases": ["TXN-2001", "TXN-2005"]
+  },
+  {
+    "id": "SELLER-2001",
+    "name": "Adaeze Nwachukwu",
+    "email": "adaeze@seller.com",
+    "role": "seller",
+    "totalListings": 12,
+    "suspended": false,
+    "joinedAt": "2025-01-15"
+  },
+  {
+    "id": "REP-3001",
+    "name": "Sharon Darasimi",
+    "email": "sharon@safebuyrealties.com",
+    "role": "sales_rep",
+    "permissions": ["view_cases", "contact_buyers", "schedule_inspection"],
+    "assignedCases": ["PROP-1001", "PROP-1023"],
+    "casesClosed": 18,
+    "revenueGenerated": 1200000000,
+    "joinedAt": "2025-03-01"
+  }
+]
+

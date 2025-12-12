@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Summary — SafeBuy Realties</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body data-step="5">
+
+  <div id="navbar"></div>
+  <div class="pf-container"></div>
+
+  <script>
+    window.PurchaseFlowConfig = {
+      title: "Review Your Order",
+      lead: "Everything looks perfect. Verify your due diligence package.",
+      nextUrl: "/purchase-flow/payment.html",
+      labels: ["Confirm","POA","Buyer Info","Services","Summary","Payment","Dashboard"]
+    };
+  </script>
+
+  <script defer src="/assets/js/purchase-flow.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const $ = s => document.querySelector(s);
+
+    /* ----------------------------------------------
+       LOAD ORDER DATA (FIXED KEY)
+    ---------------------------------------------- */
+    let selectedBundle = null;
+    let selectedServices = [];
+    let subtotal = 0;
+
+    try {
+      const saved = localStorage.getItem("safebuy_order_data");
+      if (saved) {
+        const data = JSON.parse(saved);
+        selectedBundle = data.bundle;
+        selectedServices = data.services || [];
+        subtotal = data.subtotal || 0;
+      }
+    } catch {
+      console.warn("Error loading order data");
+    }
+
+    /* ----------------------------------------------
+       STOP IF NO ORDER
+    ---------------------------------------------- */
+    if (!selectedBundle && selectedServices.length === 0) {
+      $(".pf-container").innerHTML = `
+        <section class="pf-hero pf-shadow" style="text-align:center; padding:80px;">
+          <h1>No Order Found</h1>
+          <p>Please return to the services page.</p>
+          <a href="/purchase-flow/services.html" class="pf-btn">Back to Services</a>
+        </section>
+      `;
+      return;
+    }
+
+    /* ----------------------------------------------
+       PRICING
+    ---------------------------------------------- */
+    const BUNDLES = {
+      standard: { label: "Standard", price: 2950000 },
+      premium: { label: "Premium", price: 4200000 },
+      elite:   { label: "Elite",   price: 5850000 }
+    };
+
+    const SERVICES = {
+      "due-diligence":"Due Diligence Overview",
+      "land-registry-search":"Land Registry Search",
+      "surveyor-search":"Surveyor-General’s Search",
+      "court-search":"Court Search",
+      "cac-search":"CAC Search",
+      "physical-inspection":"Physical Inspection",
+      "independent-valuation":"Independent Valuation",
+      "probate-search":"Probate Search",
+      "encumbrance-check":"Encumbrance Check",
+      "environmental-due-diligence":"Environmental Due Diligence",
+      "building-permit-verification":"Building Permit Verification",
+      "legal-opinion":"Legal Opinion",
+      "gov-consent":"Governor's Consent Assistance",
+      "stamp-duty":"Stamp Duty Advisory",
+      "post-verification":"Post Verification Support"
+    };
+
+    const money = n => "₦" + Number(n).toLocaleString("en-NG");
+    const vat = Math.round(subtotal * 0.075);
+    const grand = subtotal + vat;
+
+    /* ----------------------------------------------
+       BUILD UI
+    ---------------------------------------------- */
+    $(".pf-container").innerHTML = `
+      <section class="pf-hero pf-shadow">
+        <h1>${PurchaseFlowConfig.title}</h1>
+        <p class="lead">${PurchaseFlowConfig.lead}</p>
+      </section>
+
+      <div class="pf-main">
+        <div class="pf-col">
+
+          <section class="pf-bundles-wrap">
+            <h2>Your Selected Package</h2>
+
+            <div class="pf-bundle selected">
+              <div class="title">${selectedBundle ? BUNDLES[selectedBundle].label : "Custom Package"}</div>
+              <div class="price">${money(subtotal)}</div>
+
+              <div style="padding:20px; background:#f8fffb; border-radius:8px; margin-top:20px;">
+                <h3>Services Included:</h3>
+                <ul style="margin:0; padding-left:20px;">
+                  ${
+                    selectedBundle
+                      ? "<li>All standard services for this bundle</li>"
+                      : selectedServices.map(k => `<li>${SERVICES[k]}</li>`).join("")
+                  }
+                </ul>
+              </div>
+
+              <a href="/purchase-flow/services.html" class="pf-btn ghost" style="margin-top:20px;">Edit Package</a>
+            </div>
+          </section>
+
+        </div>
+
+        <aside class="pf-sidebar">
+          <div class="pf-calculator">
+            <div class="title">Final Summary</div>
+
+            <table class="pf-pricing">
+              <tr><td>Subtotal</td><td>${money(subtotal)}</td></tr>
+              <tr><td>VAT (7.5%)</td><td>${money(vat)}</td></tr>
+              <tr class="pf-total-row"><td><strong>Total</strong></td><td>${money(grand)}</td></tr>
+            </table>
+
+            <button class="pf-btn pf-proceed" id="confirm-btn">
+              Confirm & Proceed to Payment
+            </button>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    /* ----------------------------------------------
+       CONFIRM → SAVE → NEXT STEP
+    ---------------------------------------------- */
+    $("#confirm-btn").onclick = () => {
+      localStorage.setItem("safebuy_order_confirmed", JSON.stringify({
+        bundle: selectedBundle,
+        services: selectedServices,
+        subtotal,
+        vat,
+        total: grand,
+        timestamp: new Date().toISOString()
+      }));
+
+      PurchaseFlow.goToStep(6);
+      location.href = PurchaseFlowConfig.nextUrl;
+    };
+  });
+  </script>
+
+  <div id="footer"></div>
+
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script src="/assets/js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* ================================================================
+   SAFE BUY REALTIES — PREMIUM DARK BLOG 2025
+   File: blog.css (Fixed & Validated)
+   ================================================================ */
+
+.blog-dark-mode {
+  background: #0a0e17;
+  color: #e5e7eb;
+  min-height: 100vh;
+  font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+.blog-premium-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 20px 160px;
+}
+
+/* HERO */
+.blog-premium-hero {
+  text-align: left;
+  margin-bottom: 80px;
+  padding: 0 20px;
+}
+.blog-premium-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.8rem;
+  font-weight: 900;
+  color: white;
+  margin: 0 0 24px;
+  line-height: 1.1;
+}
+.blog-premium-hero p {
+  font-size: 1.35rem;
+  color: #94a3b8;
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+/* POSTS LIST */
+.blog-premium-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+.premium-post {
+  padding: 0 20px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 60px;
+}
+.premium-post:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Date + Category Chips */
+.post-date-category {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+.post-date-category .date,
+.post-date-category .category {
+  background: #1e293b;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* Title */
+.premium-post h2 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+.premium-post h2 a {
+  color: #60a5fa;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.premium-post h2 a:hover {
+  border-bottom-color: #60a5fa;
+}
+
+/* Excerpt */
+.premium-post p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+/* Read More */
+.read-more {
+  color: #00d4a1;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.read-more:hover {
+  text-decoration: underline;
+}
+.read-more::after {
+  content: '→';
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+.read-more:hover::after {
+  transform: translateX(6px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .blog-premium-hero h1 {
+    font-size: 3.5rem;
+  }
+  .premium-post h2 {
+    font-size: 2.3rem;
+  }
+  .blog-premium-container {
+    padding: 80px 20px;
+  }
+  .post-date-category {
+    flex-wrap: wrap;
+  }
+}

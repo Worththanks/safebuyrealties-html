@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Settings – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+      --sb-accent: #4fffb0;
+    }
+
+    body {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-shell {
+      padding: 3rem 0 4rem;
+      flex: 1;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SIDEBAR */
+    .dashboard-sidebar {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 1.8rem 1.5rem;
+    }
+
+    .sidebar-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--sb-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-link.active {
+      background: linear-gradient(135deg, rgba(79,255,176,0.22), rgba(15,23,42,1));
+      color: #a7f3d0;
+      border: 1px solid rgba(52,211,153,0.8);
+    }
+
+    .dashboard-main {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 2rem 1.8rem 2.4rem;
+    }
+
+    .settings-header {
+      margin-bottom: 1.8rem;
+    }
+
+    .settings-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .settings-header p {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      margin-top: 0.3rem;
+    }
+
+    .profile-card {
+      background: #020617;
+      border-radius: 18px;
+      border: 1px solid var(--sb-border);
+      padding: 1.7rem 1.5rem 1.9rem;
+    }
+
+    .profile-card-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .profile-card-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .profile-card-header p {
+      font-size: 0.85rem;
+      color: var(--sb-muted);
+      margin-top: 0.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.3rem 1.6rem;
+    }
+
+    @media (max-width: 780px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group label {
+      font-weight: 500;
+    }
+
+    .form-group small {
+      font-size: 0.78rem;
+      color: var(--sb-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border-radius: 14px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--sb-text);
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.5);
+    }
+
+    .full-row {
+      grid-column: 1 / -1;
+    }
+
+    .upload-box {
+      border-radius: 16px;
+      border: 1px dashed rgba(148,163,184,0.9);
+      padding: 1.2rem 1rem;
+      background: rgba(15,23,42,0.95);
+      font-size: 0.85rem;
+      color: var(--sb-muted);
+    }
+
+    .upload-box strong {
+      color: var(--sb-text);
+    }
+
+    .settings-actions {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost-sm {
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: #9ca3af;
+    }
+
+    .btn-primary-sm {
+      border-radius: 999px;
+      padding: 0.7rem 1.6rem;
+      border: none;
+      background: var(--sb-accent);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(34,197,94,0.6);
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+
+  <!-- DASHBOARD -->
+  <main class="dashboard-shell">
+    <div class="container dashboard-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-badge">Account</div>
+        <h3>Professional Console</h3>
+
+        <a href="setting-dashboard-professional.html" class="sidebar-link active">
+          <span>My Profile</span>
+          <span>›</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <span>Verification Status</span>
+          <span>•</span>
+        </a>
+        <a href="dashboard-professional.html" class="sidebar-link">
+          <span>Assigned Properties</span>
+          <span id="assignedCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <span>Notifications</span>
+          <span>3</span>
+        </a>
+        <a href="setting-dashboard-professional.html" class="sidebar-link">
+          <span>Settings</span>
+          <span>⚙</span>
+        </a>
+        <a href="login.html" class="sidebar-link">
+          <span>Logout</span>
+          <span>⇦</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="dashboard-main">
+       <header class="settings-header">
+  <h1 id="settingsTitle">Profile &amp; KYC</h1>
+  <p>Edit your professional details and save changes. Your updates will reflect on your dashboard and transactions.</p>
+</header>
+
+
+        <article class="profile-card">
+          <div class="profile-card-header">
+            <h2>Professional Details</h2>
+            <p>Update your contact details, practice area, and bio. Your Professional ID remains the same.</p>
+          </div>
+
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required placeholder="Surname Firstname Middlename" />
+              </div>
+
+              <div class="form-group">
+                <label for="profession">Profession</label>
+                <select id="profession" required>
+                  <option value="">Select profession</option>
+                  <option value="Lawyer">Lawyer</option>
+                  <option value="Surveyor">Surveyor</option>
+                  <option value="Valuer">Valuer</option>
+                  <option value="Realtor/Agent">Realtor / Agent</option>
+                  <option value="Architect">Architect</option>
+                  <option value="Engineer">Engineer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Professional Email</label>
+                <input type="email" id="email" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number (WhatsApp preferred)</label>
+                <input type="tel" id="phone" required placeholder="+234..." />
+              </div>
+
+              <div class="form-group">
+                <label for="experience">Years of Experience</label>
+                <input type="number" id="experience" min="0" max="60" required placeholder="e.g. 5" />
+              </div>
+
+              <div class="form-group">
+                <label for="practiceArea">Primary Practice Area</label>
+                <input type="text" id="practiceArea" required placeholder="e.g. Property law, Valuation, Structural design" />
+              </div>
+
+              <div class="form-group full-row">
+                <label for="officeAddress">Office Address</label>
+                <input type="text" id="officeAddress" required placeholder="Full office address (with city and state)" />
+              </div>
+
+              <div class="form-group full-row">
+                <label for="bio">Short Professional Bio</label>
+                <textarea id="bio" placeholder="Describe how you work, specialties, locations, and typical clients."></textarea>
+              </div>
+
+              <div class="form-group full-row">
+                <label for="certUploads">Update Certifications (optional)</label>
+                <div class="upload-box">
+                  <p>
+                    <strong>Upload updated certificates if anything has changed.</strong><br />
+                    Accepted: PDF, JPG, PNG. Multiple files allowed.
+                  </p>
+                  <input
+                    type="file"
+                    id="certUploads"
+                    multiple
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    style="margin-top:0.65rem;"
+                  />
+                  <small>Demo only – files are not sent to a server yet.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button type="button" class="btn-ghost-sm" id="cancelBtn">Cancel</button>
+              <button type="submit" class="btn-primary-sm">Save Profile</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </div>
+  </main>
+
+ <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const PRO_PROFILE_KEY = 'sb_pro_profile';
+    const PRO_ID_KEY = 'sb_pro_id';
+    const ASSIGNED_KEY = 'sb_assigned_properties';
+
+    function loadProProfile() {
+      try {
+        const raw = localStorage.getItem(PRO_PROFILE_KEY) || sessionStorage.getItem(PRO_PROFILE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Assigned count for sidebar
+      const rawAssigned = localStorage.getItem(ASSIGNED_KEY);
+      const assigned = rawAssigned ? JSON.parse(rawAssigned) : [];
+      const assignedCountEl = document.getElementById('assignedCount');
+      if (assignedCountEl) assignedCountEl.textContent = Array.isArray(assigned) ? assigned.length : 0;
+
+      const profile = loadProProfile();
+      if (profile) {
+        document.getElementById('fullName').value = profile.fullName || '';
+        document.getElementById('profession').value = profile.profession || '';
+        document.getElementById('email').value = profile.email || '';
+        document.getElementById('phone').value = profile.phone || '';
+        document.getElementById('experience').value = profile.experience || '';
+        document.getElementById('practiceArea').value = profile.practiceArea || '';
+        document.getElementById('officeAddress').value = profile.officeAddress || '';
+        document.getElementById('bio').value = profile.bio || '';
+      }
+
+// Replace "Login" in navbar with the professional's first name
+const loginLink = document.querySelector('.nav-links .nav-link[href="login.html"]');
+
+if (loginLink) {
+  if (profile && profile.fullName) {
+    const firstName = profile.fullName.trim().split(" ")[0] || "Account";
+    loginLink.textContent = firstName;
+    loginLink.href = "setting-dashboard-professional.html";
+  } else {
+    loginLink.textContent = "Login";
+    loginLink.href = "login.html";
+  }
+}
+
+// Update the page heading to display the full profile name
+const settingsTitle = document.getElementById('settingsTitle');
+
+if (settingsTitle) {
+  if (profile && profile.fullName) {
+    settingsTitle.textContent = profile.fullName;
+  } else {
+    settingsTitle.textContent = "KYC & Profile";
+  }
+}
+
+
+
+      const form = document.getElementById('settingsForm');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      cancelBtn.addEventListener('click', function () {
+        window.location.href = 'dashboard-professional.html';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const updatedProfile = {
+          fullName: document.getElementById('fullName').value.trim(),
+          profession: document.getElementById('profession').value,
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          experience: document.getElementById('experience').value.trim(),
+          practiceArea: document.getElementById('practiceArea').value.trim(),
+          officeAddress: document.getElementById('officeAddress').value.trim(),
+          bio: document.getElementById('bio').value.trim()
+        };
+
+        if (!updatedProfile.fullName || !updatedProfile.profession || !updatedProfile.email || !updatedProfile.phone) {
+          alert('Please fill all required fields: name, profession, email, phone.');
+          return;
+        }
+
+        // Keep existing Professional ID
+        const proId = localStorage.getItem(PRO_ID_KEY);
+        if (proId) {
+          updatedProfile.professionalId = proId;
+        }
+
+        localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(updatedProfile));
+        sessionStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(updatedProfile));
+
+        alert('Profile updated successfully.');
+        window.location.href = 'dashboard-professional.html';
+      });
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

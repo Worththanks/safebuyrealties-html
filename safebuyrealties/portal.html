@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  
+  <style>
+    :root {
+      --sb-accent: #4fffb0;
+      --sb-bg-soft: #020617;
+      --sb-card: #0b1220;
+      --sb-border: #1f2937;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #020617 0%, #000 55%, #020617 100%);
+    }
+
+    .portal-hero {
+      padding: 6rem 0 2rem;
+      text-align: left;
+    }
+
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(79, 255, 176, 0.18);
+      color: var(--sb-accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .portal-title {
+      font-size: 2.4rem;
+      margin-bottom: 0.4rem;
+      color: var(--sb-text);
+    }
+
+    .portal-sub {
+      color: var(--sb-muted);
+      max-width: 640px;
+      font-size: 0.98rem;
+    }
+
+    .portal-role-label {
+      font-weight: 600;
+      color: var(--sb-accent);
+    }
+
+    .portal-layout {
+      padding: 2rem 0 4rem;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.2fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portal-card {
+      background: var(--sb-card);
+      border-radius: 1.5rem;
+      border: 1px solid var(--sb-border);
+      padding: 1.75rem 1.75rem 1.6rem;
+      color: var(--sb-text);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .portal-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .portal-card p {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      margin-bottom: 1rem;
+    }
+
+    .portal-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .portal-kpi {
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--sb-border);
+      background: radial-gradient(circle at top left, rgba(79,255,176,0.18), transparent 55%);
+      font-size: 0.86rem;
+    }
+
+    .portal-kpi-label {
+      color: var(--sb-muted);
+      margin-bottom: 0.25rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .portal-kpi-value {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .portal-secondary {
+      font-size: 0.86rem;
+      margin-top: 1.5rem;
+      border-top: 1px dashed var(--sb-border);
+      padding-top: 1rem;
+      color: var(--sb-muted);
+    }
+
+    .portal-secondary ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+    }
+
+    .portal-secondary li {
+      margin-bottom: 0.3rem;
+    }
+
+    .portal-secondary a {
+      color: var(--sb-accent);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .portal-secondary a:hover {
+      text-decoration: underline;
+    }
+
+    .portal-sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .portal-sidebar-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--sb-border);
+      font-size: 0.88rem;
+      color: var(--sb-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .portal-chip {
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79,255,176,0.6);
+      color: var(--sb-accent);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .portal-view {
+      display: none;
+    }
+
+    .portal-view.active {
+      display: block;
+    }
+
+    .portal-role-switch {
+      margin-top: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--sb-muted);
+    }
+
+    .portal-role-switch a {
+      color: var(--sb-accent);
+      text-decoration: none;
+    }
+
+    .portal-role-switch a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (same style as others) -->
+ <div id="navbar"></div>
+
+  <!-- PORTAL HERO -->
+  <section class="section">
+    <div class="container portal-hero">
+      <div class="portal-badge">
+        <span>Safe Buy Secure Portal</span>
+      </div>
+      <h1 class="portal-title">
+        Welcome to your <span class="portal-role-label" id="portalRoleLabel">Buyer</span> portal
+      </h1>
+      <p class="portal-sub">
+        Manage everything in one place – from verified documents and compliance to offers,
+        inspections, and professional reports. This is your trusted control center on Safe Buy Realties.
+      </p>
+
+      <div class="portal-role-switch">
+        Not the right role?
+        <a href="portal.html?role=buyer">Buyer</a> ·
+        <a href="portal.html?role=seller">Seller</a> ·
+        <a href="portal.html?role=professional">Professional</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN PORTAL LAYOUT -->
+  <section class="section">
+    <div class="container portal-layout">
+
+      <!-- SELLER PORTAL -->
+      <div id="sellerPortal" class="portal-view">
+        <div class="portal-grid">
+          <!-- Left main card -->
+          <div class="portal-card">
+            <h3>Seller Overview</h3>
+            <p>
+              Track all your listed properties, document verification status, and incoming offers
+              from one secure dashboard.
+            </p>
+
+            <div class="portal-kpi-grid">
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Active Listings</div>
+                <div class="portal-kpi-value">3</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Pending Verifications</div>
+                <div class="portal-kpi-value">1</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">New Offers</div>
+                <div class="portal-kpi-value">2</div>
+              </div>
+            </div>
+
+            <div class="portal-actions">
+              <a href="list-property.html" class="btn-primary">List a New Property</a>
+              <a href="my-listings.html" class="btn-outline">View My Listings</a>
+              <a href="documents.html" class="btn-outline">Upload / Manage Documents</a>
+            </div>
+
+            <div class="portal-secondary">
+              <strong>Next recommended steps:</strong>
+              <ul>
+                <li><a href="#">Complete KYC for your profile</a></li>
+                <li><a href="#">Finish verification for “4-Bed Duplex – Lekki Phase 1”</a></li>
+                <li><a href="#">Review latest offers and counter-offer securely</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right sidebar -->
+          <div class="portal-card">
+            <h3>Recent Activity</h3>
+            <p>Latest events on your seller account.</p>
+            <ul class="portal-sidebar-list">
+              <li>
+                Offer received on “Lekki Duplex”
+                <span class="portal-chip">New</span>
+              </li>
+              <li>
+                Title documents uploaded for “Ibeju Land”
+                <span class="portal-chip">Docs</span>
+              </li>
+              <li>
+                Buyer requested inspection – Saturday 3:00 PM
+                <span class="portal-chip">Visit</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUYER PORTAL -->
+      <div id="buyerPortal" class="portal-view">
+        <div class="portal-grid">
+          <!-- Left main card -->
+          <div class="portal-card">
+            <h3>Buyer Overview</h3>
+            <p>
+              Save properties, request verifications, and follow every step of the Safe Buy
+              process from search to handover.
+            </p>
+
+            <div class="portal-kpi-grid">
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Saved Properties</div>
+                <div class="portal-kpi-value">5</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Ongoing Checks</div>
+                <div class="portal-kpi-value">2</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Upcoming Tours</div>
+                <div class="portal-kpi-value">1</div>
+              </div>
+            </div>
+
+            <div class="portal-actions">
+              <a href="listings.html" class="btn-primary">Browse Verified Listings</a>
+              <a href="verify-property.html" class="btn-outline">Verify a Property Code</a>
+              <a href="saved.html" class="btn-outline">View Saved Properties</a>
+            </div>
+
+            <div class="portal-secondary">
+              <strong>Shortcuts:</strong>
+              <ul>
+                <li><a href="#">Book a physical inspection</a></li>
+                <li><a href="#">Chat with a Safe Buy advisor</a></li>
+                <li><a href="#">Download sample purchase agreement</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right sidebar -->
+          <div class="portal-card">
+            <h3>Next for You</h3>
+            <p>Suggested actions based on your activity.</p>
+            <ul class="portal-sidebar-list">
+              <li>
+                Property “Ocean-View Apartment, Ikoyi” is under review
+                <span class="portal-chip">In Progress</span>
+              </li>
+              <li>
+                Upload proof of funds to speed up offers
+                <span class="portal-chip">Secure</span>
+              </li>
+              <li>
+                Explore similar homes in Lekki Phase 1
+                <span class="portal-chip">Explore</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFESSIONAL PORTAL -->
+      <div id="professionalPortal" class="portal-view">
+        <div class="portal-grid">
+          <!-- Left main card -->
+          <div class="portal-card">
+            <h3>Professional Overview</h3>
+            <p>
+              View assigned cases, upload reports, and collaborate with Safe Buy to deliver
+              clean, trusted transactions for buyers and sellers.
+            </p>
+
+            <div class="portal-kpi-grid">
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Open Cases</div>
+                <div class="portal-kpi-value">4</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Reports Due</div>
+                <div class="portal-kpi-value">1</div>
+              </div>
+              <div class="portal-kpi">
+                <div class="portal-kpi-label">Completed This Month</div>
+                <div class="portal-kpi-value">6</div>
+              </div>
+            </div>
+
+            <div class="portal-actions">
+              <a href="cases.html" class="btn-primary">View Assigned Cases</a>
+              <a href="upload-report.html" class="btn-outline">Upload New Report</a>
+              <a href="profile-professional.html" class="btn-outline">Update Professional Profile</a>
+            </div>
+
+            <div class="portal-secondary">
+              <strong>Compliance & Quality:</strong>
+              <ul>
+                <li><a href="#">Review Safe Buy professional guidelines</a></li>
+                <li><a href="#">Update your license & certifications</a></li>
+                <li><a href="#">Check pending sign-offs</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right sidebar -->
+          <div class="portal-card">
+            <h3>Recent Case Updates</h3>
+            <p>Latest changes across your assigned work.</p>
+            <ul class="portal-sidebar-list">
+              <li>
+                Title search requested for “Magodo Plot 14”
+                <span class="portal-chip">New</span>
+              </li>
+              <li>
+                Survey upload pending signature
+                <span class="portal-chip">Pending</span>
+              </li>
+              <li>
+                Legal review passed for “Ibeju Beachfront”
+                <span class="portal-chip">Cleared</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+   <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    // Simple auth gate (works with your current sessionStorage approach)
+    const isAuthed = sessionStorage.getItem('sb_authenticated') === 'true';
+    if (!isAuthed) {
+      // If not authenticated, push them back to register
+      window.location.href = 'register.html';
+    }
+
+    // Role handling: ?role=buyer or #buyer etc.
+    const params = new URLSearchParams(window.location.search);
+    let role = params.get('role') || window.location.hash.replace('#', '') || 'buyer';
+
+    const roleLabelMap = {
+      buyer: 'Buyer',
+      seller: 'Seller',
+      professional: 'Professional'
+    };
+
+    const sellerPortal = document.getElementById('sellerPortal');
+    const buyerPortal = document.getElementById('buyerPortal');
+    const professionalPortal = document.getElementById('professionalPortal');
+    const roleLabelEl = document.getElementById('portalRoleLabel');
+
+    function setActivePortal(r) {
+      // normalize
+      r = r.toLowerCase();
+      if (!['buyer', 'seller', 'professional'].includes(r)) r = 'buyer';
+
+      // set label
+      if (roleLabelEl) {
+        roleLabelEl.textContent = roleLabelMap[r] || 'User';
+      }
+
+      // show only relevant portal
+      [sellerPortal, buyerPortal, professionalPortal].forEach(el => {
+        if (!el) return;
+        el.classList.remove('active');
+      });
+
+      if (r === 'seller' && sellerPortal) sellerPortal.classList.add('active');
+      if (r === 'buyer' && buyerPortal) buyerPortal.classList.add('active');
+      if (r === 'professional' && professionalPortal) professionalPortal.classList.add('active');
+    }
+
+    setActivePortal(role);
+
+    // Dynamic year
+    const yearSpan = document.getElementById('year');
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

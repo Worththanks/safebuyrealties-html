@@ -1,0 +1,13 @@
+[
+  {
+    "id": "TXN-2001",
+    "propertyId": "PROP-1739201837456",
+    "buyerId": "BUYER-1001",
+    "sellerId": "SELLER-2001",
+    "amount": 850000000,
+    "platformFee": 21250000,
+    "status": "completed",
+    "date": "2025-12-15T09:00:00Z",
+    "escrowBank": "ZENITH"
+  }
+]

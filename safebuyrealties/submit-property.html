@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Property — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .submit-wrapper { flex: 1; max-width: 1200px; margin: 3rem auto; padding: 0 2rem; }
+
+    .submit-header {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .submit-header h1 {
+      font-size: 3.5rem; margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .submit-header p { color: var(--muted); font-size: 1.3rem; max-width: 700px; margin: 1.5rem auto 0; }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      display: flex; justify-content: center; align-items: center; gap: 2rem;
+      margin-bottom: 4rem; position: relative;
+    }
+    .progress-step { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; z-index: 2; }
+    .progress-circle {
+      width: 60px; height: 60px; border-radius: 50%; background: var(--border);
+      color: var(--muted); display: grid; place-items: center; font-size: 1.4rem; font-weight: 700;
+      transition: all 0.5s ease;
+    }
+    .progress-circle.active { background: var(--accent); color: black; box-shadow: 0 0 0 8px rgba(0,212,161,0.3); }
+    .progress-circle.done { background: var(--success); color: white; }
+    .progress-label { font-size: 1rem; color: var(--muted); }
+    .progress-label.active { color: var(--accent); font-weight: 600; }
+
+    .progress-line { position: absolute; top: 30px; left: 80px; right: 80px; height: 4px; background: var(--border); z-index: 1; }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.6s ease; }
+
+    .submit-form-container {
+      background: var(--card); border-radius: 32px; padding: 4rem;
+      border: 1px solid var(--border); box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+
+    .form-step { display: none; opacity: 0; transform: translateX(50px); transition: all 0.6s ease; }
+    .form-step.active { display: block; opacity: 1; transform: translateX(0); }
+
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .form-field label { font-size: 1.05rem; font-weight: 600; }
+    .form-field input, .form-field textarea, .form-field select {
+      padding: 1.3rem; border-radius: 18px; border: 1px solid var(--border);
+      background: rgba(30,41,59,0.6); color: var(--text); font-size: 1rem; outline: none;
+      transition: all 0.3s ease;
+    }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 4px rgba(0,212,161,0.2);
+    }
+
+    /* AMENITIES GRID */
+    .amenities-section {
+      margin: 3rem 0;
+    }
+    .amenities-search {
+      margin-bottom: 1.5rem;
+    }
+    .amenities-search input {
+      width: 100%; padding: 1rem 1.5rem; border-radius: 18px; border: 1px solid var(--border);
+      background: rgba(30,41,59,0.6); color: var(--text); font-size: 1rem;
+    }
+    .amenities-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem;
+    }
+    .amenity-item {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.3rem;
+      background: rgba(30,41,59,0.5); border-radius: 16px; border: 1px solid var(--border);
+      transition: all 0.3s ease; cursor: pointer;
+    }
+    .amenity-item:hover {
+      background: rgba(0,212,161,0.1); border-color: var(--accent);
+    }
+    .amenity-item input[type="checkbox"] {
+      width: 22px; height: 22px; accent-color: var(--accent); cursor: pointer;
+    }
+    .amenity-item label {
+      flex: 1; cursor: pointer; font-size: 0.98rem;
+    }
+
+    .file-upload {
+      border: 3px dashed var(--border); border-radius: 24px; padding: 3rem;
+      text-align: center; cursor: pointer; transition: all 0.4s ease;
+    }
+    .file-upload:hover, .file-upload.dragover { border-color: var(--accent); background: rgba(0,212,161,0.08); }
+    .file-upload i { font-size: 4rem; color: var(--accent); margin-bottom: 1rem; }
+
+    .image-preview {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; margin-top: 1.5rem;
+    }
+    .preview-item {
+      position: relative; border-radius: 12px; overflow: hidden; border: 2px solid var(--border);
+    }
+    .preview-item img { width: 100%; height: 100px; object-fit: cover; }
+    .preview-remove {
+      position: absolute; top: 5px; right: 5px; background: var(--danger); color: white;
+      width: 24px; height: 24px; border-radius: 50%; font-size: 0.8rem; cursor: pointer;
+      display: grid; place-items: center;
+    }
+
+    .form-actions {
+      display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 2rem 0; border-top: 1px solid var(--border);
+    }
+    .btn {
+      padding: 1.2rem 2.8rem; border-radius: 999px; font-weight: 700; cursor: pointer;
+      transition: all 0.4s ease; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 0.8rem;
+    }
+    .btn-primary { background: var(--accent); color: black; border: none; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0,212,161,0.4); }
+
+    .success-screen {
+      text-align: center; padding: 5rem 2rem; display: none;
+    }
+    .success-screen.show { display: block; animation: fadeIn 1s ease; }
+    .success-screen i { font-size: 6rem; color: var(--success); margin-bottom: 2rem; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="submit-wrapper">
+    <div class="submit-header">
+      <h1>Submit Property</h1>
+      <p>List your property in 3 simple steps. Our team will verify and publish within 48 hours.</p>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-step active" data-step="1">
+        <div class="progress-circle active">1</div>
+        <div class="progress-label active">Basic Info</div>
+      </div>
+      <div class="progress-step" data-step="2">
+        <div class="progress-circle">2</div>
+        <div class="progress-label">Media & Amenities</div>
+      </div>
+      <div class="progress-step" data-step="3">
+        <div class="progress-circle">3</div>
+        <div class="progress-label">Review</div>
+      </div>
+    </div>
+
+    <div class="submit-form-container">
+      <form id="submitForm">
+
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step1">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Title *</label>
+              <input type="text" id="title" placeholder="e.g. 5-Bedroom Duplex in Ikoyi" required />
+            </div>
+            <div class="form-field">
+              <label>Type *</label>
+              <select id="type" required>
+                <option value="">Select Type</option>
+                <option>Apartment</option>
+                <option>House</option>
+                <option>Land</option>
+                <option>Commercial</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Location *</label>
+              <input type="text" id="location" placeholder="Bourdillon, Ikoyi, Lagos" required />
+            </div>
+            <div class="form-field">
+              <label>Price (₦) *</label>
+              <input type="number" id="price" placeholder="850000000" required />
+            </div>
+            <div class="form-field">
+              <label>Bedrooms</label>
+              <input type="number" id="bedrooms" placeholder="5" />
+            </div>
+            <div class="form-field">
+              <label>Bathrooms</label>
+              <input type="number" id="bathrooms" placeholder="5" />
+            </div>
+            <div class="form-field">
+              <label>Size (sqm)</label>
+              <input type="number" id="size" placeholder="450" />
+            </div>
+            <div class="form-field" style="grid-column:1/-1;">
+              <label>Description *</label>
+              <textarea id="description" rows="6" placeholder="Describe features..." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <div></div>
+            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step2">
+          <div style="text-align:center;margin-bottom:3rem;">
+            <h3>Upload Media & Select Amenities</h3>
+          </div>
+
+          <div class="file-upload" id="imageUpload">
+            <i class="fas fa-images"></i>
+            <h3>Property Photos (max 10)</h3>
+            <p>Drag & drop or click</p>
+            <input type="file" id="images" multiple accept="image/*" />
+          </div>
+          <div class="image-preview" id="imagePreview"></div>
+
+          <div class="file-upload" id="docUpload" style="margin-top:2rem 0;">
+            <i class="fas fa-file-contract"></i>
+            <h3>Title Documents</h3>
+            <p>C of O, Deed, Survey (PDF/DOC)</p>
+            <input type="file" id="documents" multiple accept=".pdf,.doc,.docx" />
+          </div>
+
+          <!-- AMENITIES SECTION -->
+          <div class="amenities-section">
+            <h3 style="margin:2rem 0 1rem;color:var(--accent);">Select Amenities (Optional)</h3>
+            <div class="amenities-search">
+              <input type="text" id="amenitySearch" placeholder="Search amenities..." onkeyup="filterAmenities()" />
+            </div>
+            <div class="amenities-grid" id="amenitiesGrid">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="nextStep(1)">Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" id="step3">
+          <div style="text-align:center;margin-bottom:3rem;">
+            <h3>Review & Submit</h3>
+          </div>
+          <div id="reviewContent" style="background:rgba(30,41,59,0.6);padding:2.5rem;border-radius:20px;"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="nextStep(2)">Back</button>
+            <button type="submit" class="btn btn-primary">Submit for Review</button>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-screen" id="successScreen">
+          <i class="fas fa-check-circle"></i>
+          <h2>Property Submitted!</h2>
+          <p>Your listing is under review. You'll be notified when it's live.</p>
+          <button class="btn btn-primary" onclick="location.href='dashboard-seller.html'">
+            Go to Dashboard
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script>
+    const PENDING_KEY = 'sb_pending_properties';
+    let currentStep = 1;
+    let imageFiles = [];
+    let docFiles = [];
+    let selectedAmenities = [];
+
+    const amenitiesList = [
+      "Air Conditioning", "Swimming Pool", "Gym/Fitness Center", "24/7 Security",
+      "CCTV Surveillance", "Concierge Service", "Elevator", "Rooftop Terrace",
+      "Garden/Landscaping", "Children Playground", "Backup Generator", "Solar Power",
+      "Borehole/Water Treatment", "Intercom System", "Smart Home System", "WiFi",
+      "Cable TV", "Guest Parking", "Staff Quarters", "Laundry Room",
+      "Walk-in Closet", "Balcony/Terrace", "En-suite Bathrooms", "Modern Kitchen",
+      "Pantry", "Wine Cellar", "Home Office", "Cinema Room", "Game Room",
+      "Sauna/Steam Room", "Jacuzzi", "Barbecue Area", "Tennis Court", "Basketball Court",
+      "Golf Course Access", "Marina/Boating", "Helipad", "Pet Friendly", "Gated Estate",
+      "Club House", "High-Speed Internet", "Fire Alarm", "Smoke Detector", "Wardrobes",
+      "Study Room", "Guest Toilet", "Storage Room", "Carport", "Garage"
+    ];
+
+    function renderAmenities() {
+      const grid = document.getElementById('amenitiesGrid');
+      grid.innerHTML = amenitiesList.map((amenity, i) => `
+        <div class="amenity-item">
+          <input type="checkbox" id="amenity${i}" value="${amenity}" onchange="toggleAmenity('${amenity}', this.checked)">
+          <label for="amenity${i}">${amenity}</label>
+        </div>
+      `).join('');
+    }
+
+    function filterAmenities() {
+      const query = document.getElementById('amenitySearch').value.toLowerCase();
+      document.querySelectorAll('.amenity-item').forEach(item => {
+        const label = item.querySelector('label').textContent.toLowerCase();
+        item.style.display = label.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleAmenity(amenity, checked) {
+      if (checked) {
+        if (!selectedAmenities.includes(amenity)) selectedAmenities.push(amenity);
+      } else {
+        selectedAmenities = selectedAmenities.filter(a => a !== amenity);
+      }
+    }
+
+    function updateProgress() {
+      document.querySelectorAll('.progress-step').forEach((s, i) => {
+        const circle = s.querySelector('.progress-circle');
+        const label = s.querySelector('.progress-label');
+        if (i + 1 < currentStep) {
+          circle.classList.add('done'); circle.classList.remove('active');
+          label.classList.remove('active');
+        } else if (i + 1 === currentStep) {
+          circle.classList.add('active'); circle.classList.remove('done');
+          label.classList.add('active');
+        } else {
+          circle.classList.remove('active', 'done');
+          label.classList.remove('active');
+        }
+      });
+      document.getElementById('progressFill').style.width = `${(currentStep - 1) * 50}%`;
+    }
+
+    function nextStep(n) {
+      if (n > currentStep && currentStep === 1) {
+        const title = document.getElementById('title').value.trim();
+        const location = document.getElementById('location').value.trim();
+        const price = document.getElementById('price').value;
+        if (!title || !location || !price) return alert('Fill required fields.');
+      }
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      document.getElementById(`step${n}`).classList.add('active');
+      currentStep = n;
+      updateProgress();
+      if (n === 3) renderReview();
+    }
+
+    function renderReview() {
+      const data = {
+        title: document.getElementById('title').value,
+        type: document.getElementById('type').value,
+        location: document.getElementById('location').value,
+        price: Number(document.getElementById('price').value || 0),
+        bedrooms: document.getElementById('bedrooms').value,
+        bathrooms: document.getElementById('bathrooms').value,
+        size: document.getElementById('size').value,
+        description: document.getElementById('description').value,
+        amenities: selectedAmenities
+      };
+
+      document.getElementById('reviewContent').innerHTML = `
+        <h3 style="color:var(--accent);margin-bottom:1.5rem;">${data.title}</h3>
+        <p><strong>Type:</strong> ${data.type || 'N/A'}</p>
+        <p><strong>Location:</strong> ${data.location}</p>
+        <p><strong>Price:</strong> ₦${data.price.toLocaleString()}</p>
+        <p><strong>Bedrooms:</strong> ${data.bedrooms || 'N/A'}</p>
+        <p><strong>Bathrooms:</strong> ${data.bathrooms || 'N/A'}</p>
+        <p><strong>Size:</strong> ${data.size ? data.size + ' sqm' : 'N/A'}</p>
+        <p><strong>Description:</strong><br>${data.description || 'None'}</p>
+        <p><strong>Amenities:</strong> ${data.amenities.length ? data.amenities.join(', ') : 'None selected'}</p>
+        <p><strong>Images:</strong> ${imageFiles.length} uploaded</p>
+        <p><strong>Documents:</strong> ${docFiles.length} uploaded</p>
+      `;
+    }
+
+    // File handling
+    ['imageUpload', 'docUpload'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => el.querySelector('input').click());
+      el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+      el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+      el.addEventListener('drop', e => {
+        e.preventDefault(); el.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files, id === 'imageUpload');
+      });
+    });
+
+    document.getElementById('images').addEventListener('change', e => handleFiles(e.target.files, true));
+    document.getElementById('documents').addEventListener('change', e => handleFiles(e.target.files, false));
+
+    function handleFiles(files, isImage) {
+      const arr = isImage ? imageFiles : docFiles;
+      const preview = isImage ? document.getElementById('imagePreview') : null;
+
+      for (let file of files) {
+        if (isImage && !file.type.startsWith('image/')) continue;
+        if (!isImage && !['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(file.type)) continue;
+
+        const reader = new FileReader();
+        reader.onload = e => {
+          if (isImage) {
+            arr.push(e.target.result);
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.innerHTML = `<img src="${e.target.result}">
+              <div class="preview-remove" onclick="this.parentElement.remove(); imageFiles = imageFiles.filter(f => f !== '${e.target.result}')">×</div>`;
+            preview.appendChild(div);
+          } else {
+            arr.push({ name: file.name, data: e.target.result });
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Submit
+    document.getElementById('submitForm').onsubmit = e => {
+      e.preventDefault();
+
+      const property = {
+        id: 'PROP-' + Date.now(),
+        title: document.getElementById('title').value.trim(),
+        type: document.getElementById('type').value,
+        location: document.getElementById('location').value.trim(),
+        price: Number(document.getElementById('price').value),
+        bedrooms: Number(document.getElementById('bedrooms').value) || null,
+        bathrooms: Number(document.getElementById('bathrooms').value) || null,
+        size: Number(document.getElementById('size').value) || null,
+        description: document.getElementById('description').value.trim(),
+        amenities: selectedAmenities,
+        images: imageFiles,
+        documents: docFiles,
+        status: 'pending',
+        submittedAt: new Date().toISOString(),
+        sellerId: 'seller-demo'
+      };
+
+      let pending = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]');
+      pending.push(property);
+      localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+
+      document.querySelector('.submit-form-container').style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateProgress();
+      renderAmenities(); // Now called!
+
+      const user = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const name = user.name || 'Seller';
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name, avatar: name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2) }
+      }));
+    });
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "platform": "SafeBuy Realties",
+  "version": "5.0",
+  "currency": "NGN",
+  "fees": {
+    "platform": 2.5,
+    "legal": 1.5,
+    "verification": 50000
+  },
+  "stats": {
+    "totalRevenue": 0,
+    "totalProperties": 0,
+    "totalBuyers": 0,
+    "totalSellers": 0,
+    "totalSold": 0,
+    "pendingCases": 0
+  },
+  "superAdmins": [
+    {
+      "id": "ADMIN-001",
+      "name": "Super Admin",
+      "email": "admin@safebuyrealties.com",
+      "role": "super_admin",
+      "createdAt": "2025-12-11"
+    }
+  ],
+  "autoBackup": true,
+  "backupIntervalMinutes": 3
+}

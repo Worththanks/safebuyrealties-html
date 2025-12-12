@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Setup – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-accent: #4fffb0;
+      --sb-border: #1f2937;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #020617 52%);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setup-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    .setup-card {
+      background: var(--sb-card);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 2.4rem 2rem 2.6rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 26px 60px rgba(0,0,0,0.6);
+    }
+
+    .setup-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .setup-card h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .setup-card p {
+      font-size: 0.95rem;
+      color: var(--sb-muted);
+      margin-bottom: 1.7rem;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: #020617;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #4fffb0, #0f172a 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 2px solid rgba(148,163,184,0.85);
+    }
+
+    .spinner-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 3px solid rgba(148,163,184,0.3);
+      border-top-color: var(--sb-accent);
+      animation: spin 0.9s linear infinite;
+    }
+
+    .spinner-text {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+    }
+
+    .hint {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--sb-muted);
+    }
+
+    .hint a {
+      color: var(--sb-accent);
+    }
+
+    
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+
+  <!-- SETUP CONTENT -->
+  <main class="setup-shell">
+    <section class="setup-card">
+      <div class="setup-pill">
+        <span>Buyer Setup</span>
+        <span>•</span>
+        <span>Safe Buy Realties</span>
+      </div>
+
+      <h1 id="buyerWelcome">Preparing your Buyer console</h1>
+      <p>
+        We’re loading your account details and curating your first property.
+        You’ll be redirected to your Buyer Dashboard automatically.
+      </p>
+
+      <div class="user-chip">
+        <div class="user-avatar" id="buyerAvatar">BY</div>
+        <div>
+          <div id="buyerName" style="font-size:0.86rem;">Buyer</div>
+          <div style="font-size:0.76rem; color:#9ca3af;">ROLE: BUYER</div>
+        </div>
+      </div>
+
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <div class="spinner-text">Connecting you to dashboard-buyer.html…</div>
+      </div>
+
+      <div class="hint">
+        Not redirected? <a href="dashboard-buyer.html">Click here to open Buyer Dashboard</a>.
+      </div>
+    </section>
+  </main>
+
+   <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const ACCOUNT_KEY = 'sb_account';
+    const BUY_PROFILE_KEY = 'sb_buyer_profile';
+
+    function initialsFromName(name) {
+      if (!name) return 'BY';
+      const parts = name.trim().split(' ');
+      const first = parts[0] || '';
+      const last = parts[1] || '';
+      const combo = (first[0] || '') + (last[0] || '');
+      return (combo || first[0] || 'B').toUpperCase();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Auth guard
+      const isAuth = sessionStorage.getItem('sb_authenticated') === 'true';
+      const role = sessionStorage.getItem('sb_role');
+
+      if (!isAuth || (role && role !== 'buyer')) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      let displayName = 'Buyer';
+
+      try {
+        const profileRaw = localStorage.getItem(BUY_PROFILE_KEY) || sessionStorage.getItem(BUY_PROFILE_KEY);
+        if (profileRaw) {
+          const profile = JSON.parse(profileRaw);
+          if (profile && profile.fullName) displayName = profile.fullName;
+        } else {
+          const accountRaw = localStorage.getItem(ACCOUNT_KEY) || sessionStorage.getItem(ACCOUNT_KEY);
+          if (accountRaw) {
+            const account = JSON.parse(accountRaw);
+            if (account && account.fullName) displayName = account.fullName;
+          }
+        }
+      } catch (e) {
+        // fallback to default
+      }
+
+      const nameEl = document.getElementById('buyerName');
+      const avatarEl = document.getElementById('buyerAvatar');
+      const welcomeEl = document.getElementById('buyerWelcome');
+
+      if (nameEl) nameEl.textContent = displayName;
+      if (avatarEl) avatarEl.textContent = initialsFromName(displayName);
+      if (welcomeEl) welcomeEl.textContent = `Welcome, ${displayName.split(' ')[0]} – loading your Buyer console`;
+
+      // Auto-redirect to dashboard
+      setTimeout(function () {
+        window.location.href = 'dashboard-buyer.html';
+      }, 1200);
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <!-- Removed broken stray "/>" -->
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-wrapper {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      max-width: 1480px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    @media (max-width: 1024px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; padding: 1rem; }
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar-header h2 { font-size: 1.5rem; margin: 1rem 0 0.5rem; }
+    .sidebar-header p { color: var(--muted); font-size: 0.95rem; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      border-radius: 16px; color: var(--muted); text-decoration: none;
+      font-weight: 500; transition: all 0.3s ease; margin-bottom: 0.5rem;
+    }
+    .sidebar-link i { font-size: 1.3rem; width: 24px; }
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(0,212,161,0.12); color: var(--accent);
+      border: 1px solid rgba(0,212,161,0.3);
+    }
+    .sidebar-link .badge {
+      margin-left: auto; background: var(--accent); color: black;
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;
+    }
+    .sidebar-stats {
+      background: rgba(30,41,59,0.6); border-radius: 16px; padding: 1.2rem;
+      text-align: center; margin-top: 2rem; border: 1px solid var(--border);
+    }
+    .sidebar-stats h4 { font-size: 1rem; margin: 0 0 0.6rem; }
+    .sidebar-stats span { font-size: 2rem; font-weight: 700; color: var(--accent); }
+
+    /* MAIN */
+    .main-content {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--border);
+    }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .page-header h1 {
+      font-size: 2.8rem; margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header p { color: var(--muted); font-size: 1.1rem; max-width: 600px; }
+    .avatar-large {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900;
+      color: black; border: 5px solid rgba(244,196,48,0.4);
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin: 3rem 0;
+    }
+    .stat-card {
+      background: rgba(30,41,59,0.6); border-radius: 20px; padding: 1.8rem;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .stat-card h3 { font-size: 2.4rem; margin: 0; color: var(--accent); }
+    .stat-card p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .section-title {
+      font-size: 1.8rem; margin: 3rem 0 1.5rem; color: var(--text);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-title i { color: var(--accent); }
+
+    .properties-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+    .property-card {
+      background: rgba(15,23,42,0.8); border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border); transition: all 0.4s ease;
+    }
+    .property-card:hover {
+      transform: translateY(-12px); box-shadow: 0 30px 80px rgba(0,212,161,0.25);
+    }
+    .property-image {
+      height: 220px; background: #1e293b center/cover no-repeat; position: relative;
+    }
+    .property-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.8));
+    }
+    .property-image .tour-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(0,0,0,0.7); color: white; padding: 0.5rem 1rem;
+      border-radius: 999px; font-size: 0.85rem; backdrop-filter: blur(8px);
+    }
+    .property-content { padding: 1.8rem; }
+    .property-content h3 { font-size: 1.4rem; margin: 0 0 0.8rem; }
+    .property-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .property-price { font-size: 2rem; font-weight: 800; color: var(--gold); margin: 1rem 0; }
+    .property-status {
+      display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.2rem;
+      border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+    }
+    .status-escrow { background: rgba(0,212,161,0.2); color: var(--accent); border: 1px solid var(--accent); }
+
+    .property-actions {
+      display: flex; gap: 1rem; margin-top: 1.8rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.8rem 1.8rem; border-radius: 999px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary { background: var(--accent); color: black; border: none; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { transform: translateY(-4px); }
+
+    .empty-state {
+      text-align: center; padding: 5rem 2rem; border: 2px dashed var(--border);
+      border-radius: 24px; color: var(--muted); font-size: 1.2rem;
+    }
+    .empty-state i { font-size: 4rem; margin-bottom: 1rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>My Account</h2>
+        <p>Welcome back, <span id="sidebarName">Buyer</span></p>
+      </div>
+
+      <div class="sidebar-menu">
+        <a href="setting-dashboard-buyer.html" class="sidebar-link">
+          <i class="fas fa-user-cog"></i> Profile & KYC
+        </a>
+        <a href="dashboard-buyer.html" class="sidebar-link active">
+          <i class="fas fa-home"></i> My Properties <span class="badge" id="propertyCount">0</span>
+        </a>
+        <a href="saved-properties.html" class="sidebar-link">
+          <i class="fas fa-heart"></i> Saved Properties
+        </a>
+        <a href="dash-notification.html" class="sidebar-link">
+          <i class="fas fa-bell"></i> Notifications <span class="badge">3</span>
+        </a>
+        <a href="buyer-account-access.html" class="sidebar-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+
+      <div class="sidebar-stats">
+        <h4>Total Investment</h4>
+        <span id="totalInvestment">₦0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>My Dashboard</h1>
+          <p>Manage your purchases, track title perfection, and stay updated on your real estate journey with SafeBuy.</p>
+        </div>
+        <div class="avatar-large" id="buyerAvatar">BY</div>
+      </div>
+
+      <!-- Missing element FIXED -->
+      <span id="buyerName" style="display:none;"></span>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="totalProperties">0</h3>
+          <p>Properties Owned</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalSpent">₦0</h3>
+          <p>Total Investment</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="activeEscrow">0</h3>
+          <p>Active in Escrow</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Escrow Protected</p>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2><i class="fas fa-building"></i> My Properties</h2>
+      </div>
+
+      <div id="propertiesContainer" class="properties-grid"></div>
+
+      <div id="emptyState" class="empty-state">
+        <i class="fas fa-home"></i>
+        <h3>No Properties Yet</h3>
+        <p>Your purchased properties will appear here after payment and account setup.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script>
+    const PROPERTIES_KEY = 'sb_buyer_properties';
+    const PAYMENT_DONE_KEY = 'payment_completed';
+    const NEW_PROP_KEY = 'new_property_for_dashboard';
+
+    function initials(name) {
+      if (!name) return 'BY';
+      return name.trim().split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    function formatPrice(num) {
+      return '₦' + Number(num || 0).toLocaleString('en-NG');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // === LOAD BUYER DATA ===
+      const buyerInfo = JSON.parse(localStorage.getItem('buyer_info') || '{}');
+      const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const fullName = buyerInfo.name || userData.name || 'Buyer';
+
+      if (document.getElementById('buyerName'))
+        document.getElementById('buyerName').textContent = fullName.split(' ')[0];
+
+      const sidebarNameEl = document.getElementById('sidebarName');
+      if (sidebarNameEl) sidebarNameEl.textContent = fullName.split(' ')[0];
+
+      const avatar = initials(fullName);
+      document.getElementById('buyerAvatar').textContent = avatar;
+
+      // NAVBAR UPDATE
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name: fullName, avatar }
+      }));
+
+      // === PROPERTY LOGIC ===
+      let properties = JSON.parse(localStorage.getItem(PROPERTIES_KEY) || '[]');
+      const paymentDone = localStorage.getItem(PAYMENT_DONE_KEY) === 'true';
+      const newProp = JSON.parse(localStorage.getItem(NEW_PROP_KEY) || '{}');
+
+      if (paymentDone && newProp && newProp.id) {
+        const exists = properties.some(p => p.id === newProp.id);
+        if (!exists) {
+          const purchased = {
+            id: newProp.id,
+            title: newProp.name || 'Luxury Property',
+            location: newProp.location || 'Lagos',
+            price: Number(newProp.price) || 850000000,
+            image: newProp.images?.[0] || 'assets/images/properties/default.jpg',
+            status: 'escrow',
+            statusText: 'In Escrow — Title Perfection in Progress',
+            purchasedAt: new Date().toLocaleDateString(),
+            servicePackage: localStorage.getItem('selected_package') || 'Premium',
+            escrowAgent: 'Goldrush Partners LP'
+          };
+          properties.unshift(purchased);
+          localStorage.setItem(PROPERTIES_KEY, JSON.stringify(properties));
+          localStorage.removeItem(NEW_PROP_KEY);
+          localStorage.removeItem(PAYMENT_DONE_KEY);
+        }
+      }
+
+      // === RENDER DASHBOARD ===
+      const container = document.getElementById('propertiesContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('propertyCount');
+      const totalEl = document.getElementById('totalInvestment');
+      const totalPropsEl = document.getElementById('totalProperties');
+      const escrowCountEl = document.getElementById('activeEscrow');
+
+      if (!properties.length) {
+        emptyState.style.display = 'block';
+        countEl.textContent = '0';
+        totalEl.textContent = '₦0';
+        totalPropsEl.textContent = '0';
+        escrowCountEl.textContent = '0';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      countEl.textContent = properties.length;
+      totalPropsEl.textContent = properties.length;
+      escrowCountEl.textContent = properties.filter(p => p.status === 'escrow').length;
+
+      const total = properties.reduce((s, p) => s + Number(p.price || 0), 0);
+      totalEl.textContent = formatPrice(total);
+
+      container.innerHTML = properties.map(p => `
+        <div class="property-card">
+          <div class="property-image" style="background-image:url('${p.image}')">
+            <div class="tour-badge">3D Tour</div>
+          </div>
+          <div class="property-content">
+            <h3>${p.title}</h3>
+            <div class="property-meta">${p.location}</div>
+            <div class="property-price">${formatPrice(p.price)}</div>
+            <div class="property-status status-escrow">
+              <i class="fas fa-shield-alt"></i> ${p.statusText}
+            </div>
+            <div style="font-size:0.95rem;color:var(--muted);margin:1.2rem 0;">
+              Purchased: ${p.purchasedAt}<br>
+              Package: ${p.servicePackage}<br>
+              Escrow: ${p.escrowAgent}
+            </div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick="viewProperty('${p.id}')">View Details</button>
+              <button class="btn btn-outline" onclick="trackEscrow('${p.id}')">Track Progress</button>
+              <button class="btn btn-outline" onclick="downloadReceipt('${p.id}')">Receipt</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    function viewProperty(id) { alert('View: ' + id); }
+    function trackEscrow(id) { alert('Track: ' + id); }
+    function downloadReceipt(id) { alert('Receipt: ' + id); }
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

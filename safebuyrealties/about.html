@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Safe Buy Realties | Nigeria's Most Trusted Real Estate Platform</title>
+
+  <meta name="description" content="Safe Buy Realties: Fully supervised, legally verified property sales, leases & rentals in Nigeria. Zero fraud since 2017." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-accent: #00d4a1;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HERO — CLEAN, NO IMAGE */
+    .hero {
+      padding: 10rem 0 5rem;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(79,255,176,0.08), transparent 60%);
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #4fffb0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .underline {
+      width: 120px;
+      height: 5px;
+      background: var(--sb-accent);
+      margin: 1.6rem auto;
+      border-radius: 4px;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    .soft-bg {
+      background: var(--sb-bg-soft);
+    }
+
+    /* ABOUT GRID */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .about-img {
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 212, 161, 0.25);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    ul.checks {
+      list-style: none;
+      margin-top: 1.5rem;
+      padding-left: 0;
+    }
+
+    ul.checks li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    ul.checks li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--sb-accent);
+    }
+
+    /* STAT COUNTERS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 2.2rem 1rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transition: 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--sb-accent);
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--sb-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card p {
+      color: var(--sb-muted);
+      font-size: 1.1rem;
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .team-card {
+      background: var(--sb-card);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      min-height: 360px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      transition: 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .team-img {
+      width: 40%;
+      min-width: 260px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-info {
+      width: 60%;
+      padding: 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .team-info h3 {
+      font-size: 2rem;
+      color: var(--sb-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .team-info .role {
+      font-style: italic;
+      color: #aab4c8;
+      margin-bottom: 1rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .team-card {
+        flex-direction: column;
+      }
+      .team-img {
+        width: 100%;
+        height: 300px;
+      }
+      .team-info {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>About Safe Buy Realties</h1>
+      <div class="underline"></div>
+      <p style="font-size:1.3rem; max-width:850px; margin:0 auto;">
+        Nigeria’s #1 Fraud-Proof Real Estate Platform · Safe, Supervised & Verified Transactions Since 2017
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section" id="statsSection">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 class="stat-number" data-target="8">0</h3>
+          <p>Years Active</p>
+        </div>
+
+        <div class="stat-card">
+          <h3 class="stat-number" data-target="1200">0</h3>
+          <p>Verified Listings</p>
+        </div>
+
+        <div class="stat-card">
+          <h3 class="stat-number" data-target="650">0</h3>
+          <p>Properties Sold</p>
+        </div>
+
+        <div class="stat-card">
+          <h3 class="stat-number" data-target="80">0</h3>
+          <p>Professional Partners</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- ABOUT MAIN -->
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">Our Values</h2>
+
+        <p>
+          Safe Buy Realties operates on four pillars: <strong>pragmatism, excellence, integrity, and professionalism.</strong>
+          Every service we deliver is built around trust, transparency, and verified real estate processes that protect buyers and sellers.
+        </p>
+
+        <p>
+          Our platform — <strong>safebuyrealties.com</strong> — was created in 2017 to eliminate real estate fraud, prevent loss, and supervise every transaction with legal and technical experts.
+        </p>
+
+        <h3 style="margin-top:1.5rem; color:var(--sb-accent);">Nigeria’s Safest Real Estate Platform</h3>
+
+        <ul class="checks">
+          <li>Lawyer-led due diligence</li>
+          <li>Escrow-style supervised payment</li>
+          <li>Post-sale title perfection</li>
+          <li>Mandatory physical or virtual inspection</li>
+        </ul>
+
+        <a href="register.html" class="btn-primary" style="margin-top:2rem; display:inline-block;">
+          Start Safe Transaction Now
+        </a>
+      </div>
+
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1581093458791-9d6f0d7963ee?auto=format&fit=crop&q=85" alt="Safe Buy Team">
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section soft-bg">
+    <div class="container">
+      <h2 class="section-title">Meet Our Leadership</h2>
+
+      <div class="team-grid">
+
+        <!-- FEMI -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="assets/images/management/femi.jpg" alt="Femi Adisa-Isikalu – CEO">
+          </div>
+          <div class="team-info">
+            <h3>Femi Adisa-Isikalu</h3>
+            <p class="role">Founder & Managing Director / CEO</p>
+            <p>
+              A seasoned property-law expert with 20+ years of experience in due diligence, land verification, and high-value real estate transactions.  
+              Alumni of Obafemi Awolowo University & University of Lagos.  
+              A respected author and legal advisor with memberships including the Nigerian Bar Association and NIALS.
+            </p>
+          </div>
+        </div>
+
+        <!-- ISOKEN -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="assets/images/management/isoken.jpg" alt="Isoken Adisa-Isikalu – General Manager">
+          </div>
+          <div class="team-info">
+            <h3>Isoken Adisa-Isikalu</h3>
+            <p class="role">General Manager</p>
+            <p>
+              A brilliant negotiator and relationship specialist with over a decade in real estate practice.  
+              A trained lawyer from University of Benin, she has built regulatory partnerships and manages client satisfaction at the highest standard.
+            </p>
+          </div>
+        </div>
+
+        <!-- AKIN -->
+        <div class="team-card">
+          <div class="team-img">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80">
+          </div>
+          <div class="team-info">
+            <h3>Akin Olatunji</h3>
+            <p class="role">General Manager, Legal</p>
+            <p>
+              A senior lawyer with banking, compliance, and large-scale real estate experience.  
+              Expert in title perfection, regulatory filings, contract drafting, and negotiation.  
+              Graduate of OAU & UNILAG, and associate of Negotiation & Conflict Management Group.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="container">
+      <h2 class="section-title">Join Nigeria’s Safest Real Estate Platform</h2>
+      <p style="font-size:1.3rem; max-width:820px; margin:2rem auto;">
+        Zero fraud. Full supervision. Complete peace of mind.
+      </p>
+      <a href="register.html" class="btn-primary">Register Free Today</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- GLOBAL SCRIPT -->
+  <script defer src="assets/js/script.js"></script>
+
+</body>
+</html>

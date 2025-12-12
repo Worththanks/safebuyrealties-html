@@ -1,0 +1,98 @@
+[
+  {
+    "code": "ZENITH",
+    "name": "Zenith Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "Zenith Bank Escrow Services"
+  },
+  {
+    "code": "GTB",
+    "name": "Guaranty Trust Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "GTBank Asset Custody & Escrow"
+  },
+  {
+    "code": "ACCESS",
+    "name": "Access Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "Access Bank Escrow Unit"
+  },
+  {
+    "code": "FIRSTBANK",
+    "name": "First Bank of Nigeria Ltd",
+    "country": "Nigeria",
+    "escrowUnit": "FirstBank Trust & Escrow Services"
+  },
+  {
+    "code": "UBA",
+    "name": "United Bank for Africa Plc",
+    "country": "Nigeria",
+    "escrowUnit": "UBA Escrow & Custody Services"
+  },
+  {
+    "code": "FCMB",
+    "name": "First City Monument Bank",
+    "country": "Nigeria",
+    "escrowUnit": "FCMB Escrow Desk"
+  },
+  {
+    "code": "STANBIC",
+    "name": "Stanbic IBTC Bank",
+    "country": "Nigeria",
+    "escrowUnit": "Stanbic IBTC Escrow Services"
+  },
+  {
+    "code": "FIDELITY",
+    "name": "Fidelity Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "Fidelity Escrow & Trust"
+  },
+  {
+    "code": "STERLING",
+    "name": "Sterling Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "Sterling Escrow Services"
+  },
+  {
+    "code": "WEMA",
+    "name": "Wema Bank Plc",
+    "country": "Nigeria",
+    "escrowUnit": "Wema Escrow Unit"
+  },
+  {
+    "code": "JPMORGAN",
+    "name": "JPMorgan Chase Bank",
+    "country": "USA",
+    "escrowUnit": "JPMorgan Private Client Escrow"
+  },
+  {
+    "code": "BOA",
+    "name": "Bank of America",
+    "country": "USA",
+    "escrowUnit": "Bank of America Escrow Services"
+  },
+  {
+    "code": "HSBC",
+    "name": "HSBC Bank Plc",
+    "country": "UK",
+    "escrowUnit": "HSBC Global Escrow Solutions"
+  },
+  {
+    "code": "BARCLAYS",
+    "name": "Barclays Bank",
+    "country": "UK",
+    "escrowUnit": "Barclays Escrow & Custody"
+  },
+  {
+    "code": "RBC",
+    "name": "Royal Bank of Canada",
+    "country": "Canada",
+    "escrowUnit": "RBC Escrow Services"
+  },
+  {
+    "code": "TD",
+    "name": "TD Canada Trust",
+    "country": "Canada",
+    "escrowUnit": "TD Escrow & Trust Services"
+  }
+]

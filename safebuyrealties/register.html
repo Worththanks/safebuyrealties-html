@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-accent: #4fffb0;
+      --sb-border: #1f2937;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #020617 52%);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    .auth-grid {
+      max-width: 980px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auth-left {
+      padding: 2.2rem 2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at top left, rgba(79,255,176,0.22), rgba(15,23,42,0.95));
+      box-shadow: 0 26px 60px rgba(0,0,0,0.6);
+    }
+
+    .auth-left h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .auth-left p {
+      color: var(--sb-muted);
+      max-width: 26rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .auth-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      margin-top: 0.8rem;
+    }
+
+    .auth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .auth-right {
+      background: var(--sb-card);
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      border: 1px solid var(--sb-border);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.6);
+    }
+
+    .auth-right h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .auth-right p {
+      color: var(--sb-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group label {
+      font-weight: 500;
+    }
+
+    .form-group small {
+      font-size: 0.78rem;
+      color: var(--sb-muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      border-radius: 14px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--sb-text);
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.5);
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 0.9rem 1.4rem;
+      border: none;
+      background: var(--sb-accent);
+      color: #020617;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.98rem;
+      box-shadow: 0 14px 35px rgba(34,197,94,0.6);
+      margin-top: 0.7rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(34,197,94,0.7);
+    }
+
+    /* Google button */
+    .btn-google {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 999px;
+      border: none;
+      width: 100%;
+      padding: 0.9rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .btn-google svg {
+      flex-shrink: 0;
+    }
+
+    .auth-divider {
+      text-align: center;
+      margin: 0.8rem 0 1.2rem;
+      position: relative;
+      font-size: 0.8rem;
+      color: var(--sb-muted);
+    }
+
+    .auth-divider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(148,163,184,0.35);
+    }
+
+    .auth-divider span {
+      position: relative;
+      padding: 0 0.8rem;
+      background: var(--sb-card);
+    }
+
+    .auth-footnote {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--sb-muted);
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (shared) -->
+  <div id="navbar"></div>
+
+  <!-- REGISTER WRAPPER -->
+  <main class="auth-wrapper">
+    <div class="auth-grid container">
+      <section class="auth-left">
+        <div class="auth-pill">
+          <span>Safe Buy Realties</span>
+          <span>•</span>
+          <span>Secure Property Deals</span>
+        </div>
+        <h1>Create your Safe Buy account</h1>
+        <p>
+          One account, three roles. Start as a buyer, seller, or professional.
+          You can always add more roles later from your dashboard.
+        </p>
+
+        <div class="auth-stat">
+          <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></span>
+          Transactions only proceed with verified documents and professionals.
+        </div>
+        <div class="auth-stat">
+          <span style="width:8px;height:8px;border-radius:50%;background:#facc15;"></span>
+          Your email is used to send updates and verification alerts.
+        </div>
+      </section>
+
+      <section class="auth-right">
+        <h2>Sign up to get started</h2>
+        <p>Select how you want to use Safe Buy. Professionals will complete an extra verification step.</p>
+
+        <!-- Google sign up -->
+        <button type="button" class="btn-google" id="googleSignUp">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Sign up with Google</span>
+        </button>
+
+        <div class="auth-divider">
+          <span>or with email</span>
+        </div>
+
+        <form id="registerForm" class="auth-form">
+          <div class="form-group" id="nameGroup">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required placeholder="Surname Firstname Middlename" />
+          </div>
+
+          <div class="form-group" id="emailGroup">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group" id="passwordGroup">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Minimum 6 characters" />
+          </div>
+
+          <div class="form-group">
+            <label for="regRole">Register As</label>
+            <select id="regRole" required>
+              <option value="">Select role</option>
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller</option>
+              <option value="professional">Professional</option>
+            </select>
+            <small>For Google sign up, just choose a role — we’ll log you in automatically (demo mode).</small>
+          </div>
+
+          <button type="submit" class="btn-primary">Create Account</button>
+
+          <div class="auth-footnote">
+            By continuing, you agree to our
+            <a href="terms.html" style="color:var(--sb-accent);">Terms</a> &
+            <a href="privacy.html" style="color:var(--sb-accent);">Privacy Policy</a>.
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+   <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const ACCOUNT_KEY = 'sb_account';
+    const PRO_PROFILE_KEY = 'sb_pro_profile';
+    const BUY_PROFILE_KEY = 'sb_buyer_profile';
+    const SELL_PROFILE_KEY = 'sb_seller_profile';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const form = document.getElementById('registerForm');
+      const googleBtn = document.getElementById('googleSignUp');
+      const roleSelect = document.getElementById('regRole');
+
+      const nameGroup = document.getElementById('nameGroup');
+      const emailGroup = document.getElementById('emailGroup');
+      const passwordGroup = document.getElementById('passwordGroup');
+
+      const nameInput = document.getElementById('regName');
+      const emailInput = document.getElementById('regEmail');
+      const passwordInput = document.getElementById('regPassword');
+
+      let isGoogleFlow = false;
+
+      function generateRandomIdentity() {
+        const firstNames = ['Chinedu', 'Amaka', 'Kunle', 'Fatima', 'Tosin', 'Ngozi', 'Michael', 'Aisha'];
+        const lastNames  = ['Okafor', 'Balogun', 'Ibrahim', 'Eze', 'Olawale', 'Mohammed', 'Nwosu', 'Adams'];
+
+        const f = firstNames[Math.floor(Math.random() * firstNames.length)];
+        const l = lastNames[Math.floor(Math.random() * lastNames.length)];
+        const fullName = `${f} ${l}`;
+
+        const suffix = Math.floor(Math.random() * 9000) + 1000;
+        const handle = (f + '.' + l).toLowerCase().replace(/[^a-z0-9.]+/g, '');
+        const email = `${handle}${suffix}@google-user.safebuy.demo`;
+
+        return { fullName, email };
+      }
+
+      function completeGoogleSignup(role) {
+        const { fullName, email } = generateRandomIdentity();
+
+        const account = {
+          fullName,
+          email,
+          password: 'GOOGLE_AUTH_DEMO',
+          role,
+          createdAt: new Date().toISOString(),
+          provider: 'google'
+        };
+
+        // Save base account
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        sessionStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        sessionStorage.setItem('sb_authenticated', 'true');
+        sessionStorage.setItem('sb_role', role);
+
+        // Seed role-specific starter profiles
+        if (role === 'professional') {
+          const proProfile = {
+            fullName,
+            email,
+            phone: '',
+            profession: '',
+            experience: '',
+            practiceArea: '',
+            officeAddress: '',
+            bio: ''
+          };
+          localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(proProfile));
+          sessionStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(proProfile));
+          alert(`Google sign up (demo): Logged in as ${fullName} (${email}) as PROFESSIONAL.`);
+          window.location.href = 'professional.html';
+        } else if (role === 'seller') {
+          const sellerProfile = {
+            fullName,
+            email,
+            phone: '',
+            company: '',
+            officeAddress: '',
+            bio: ''
+          };
+          localStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(sellerProfile));
+          sessionStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(sellerProfile));
+          alert(`Google sign up (demo): Logged in as ${fullName} (${email}) as SELLER.`);
+          window.location.href = 'seller.html';
+        } else if (role === 'buyer') {
+          const buyerProfile = {
+            fullName,
+            email,
+            phone: '',
+            preferredLocations: '',
+            budgetRange: '',
+            bio: ''
+          };
+          localStorage.setItem(BUY_PROFILE_KEY, JSON.stringify(buyerProfile));
+          sessionStorage.setItem(BUY_PROFILE_KEY, JSON.stringify(buyerProfile));
+          alert(`Google sign up (demo): Logged in as ${fullName} (${email}) as BUYER.`);
+          window.location.href = 'buyer.html';
+        }
+      }
+
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function () {
+          isGoogleFlow = true;
+
+          // Hide manual fields for Google flow
+          if (nameGroup) nameGroup.style.display = 'none';
+          if (emailGroup) emailGroup.style.display = 'none';
+          if (passwordGroup) passwordGroup.style.display = 'none';
+
+          alert('Google sign up (demo mode): please select your role below. We’ll auto-generate your name and email and log you in.');
+
+          if (roleSelect) roleSelect.focus();
+        });
+      }
+
+      // When role changes in Google flow, immediately complete signup
+      if (roleSelect) {
+        roleSelect.addEventListener('change', function () {
+          if (isGoogleFlow && this.value) {
+            completeGoogleSignup(this.value);
+          }
+        });
+      }
+
+      // Normal email/password signup
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (isGoogleFlow) {
+          alert('You are in Google sign up mode. Just choose a role to continue.');
+          return;
+        }
+
+        const fullName = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const role = roleSelect.value;
+
+        if (!role) {
+          alert('Please select what you are registering as.');
+          return;
+        }
+
+        const account = {
+          fullName,
+          email,
+          password,
+          role,
+          createdAt: new Date().toISOString(),
+          provider: 'email'
+        };
+
+        // Save base account
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        sessionStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        sessionStorage.setItem('sb_authenticated', 'true');
+        sessionStorage.setItem('sb_role', role);
+
+        // Seed role-specific starter profiles
+        if (role === 'professional') {
+          const proProfile = {
+            fullName,
+            email,
+            phone: '',
+            profession: '',
+            experience: '',
+            practiceArea: '',
+            officeAddress: '',
+            bio: ''
+          };
+          localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(proProfile));
+          sessionStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(proProfile));
+          window.location.href = 'professional.html';
+        } else if (role === 'seller') {
+          const sellerProfile = {
+            fullName,
+            email,
+            phone: '',
+            company: '',
+            officeAddress: '',
+            bio: ''
+          };
+          localStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(sellerProfile));
+          sessionStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(sellerProfile));
+          window.location.href = 'seller.html';
+        } else if (role === 'buyer') {
+          const buyerProfile = {
+            fullName,
+            email,
+            phone: '',
+            preferredLocations: '',
+            budgetRange: '',
+            bio: ''
+          };
+          localStorage.setItem(BUY_PROFILE_KEY, JSON.stringify(buyerProfile));
+          sessionStorage.setItem(BUY_PROFILE_KEY, JSON.stringify(buyerProfile));
+          window.location.href = 'buyer.html';
+        }
+      });
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

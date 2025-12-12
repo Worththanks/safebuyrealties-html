@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- All your original meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Buy Realties – Verified Properties in Nigeria</title>
+
+  <meta name="description" content="100% verified real estate in Nigeria. Dual-layer title check by lawyers & surveyors. Zero fraud. Buy & sell safely in Lagos, Abuja, Port Harcourt." />
+  <link rel="canonical" href="https://www.safebuyrealties.com" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="verified property Nigeria, safe real estate Lagos, fraud-free property, diaspora buyers, C of O Lagos, Governor's Consent Abuja" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Safe Buy Realties – Verified & Supervised Real Estate in Nigeria" />
+  <meta property="og:description" content="Every property verified by registered lawyers & surveyors. Zero tolerance for fraud since 2023." />
+  <meta property="og:image" content="https://www.safebuyrealties.com/assets/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://www.safebuyrealties.com" />
+  <meta property="og:site_name" content="Safe Buy Realties" />
+  <meta property="og:locale" content="en_NG" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Safe Buy Realties – Verified Properties in Nigeria" />
+  <meta name="twitter:description" content="100% verified titles. Zero fraud. Buy Nigerian property from anywhere in the world." />
+  <meta name="twitter:image" content="https://www.safebuyrealties.com/assets/images/og-image.jpg" />
+  <meta name="twitter:site" content="@SafeBuyRealties" />
+
+  <!-- FAVICONS (FIXED + CLEANED) -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/icons/maskable_icon_x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/maskable_icon_x72.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/maskable_icon_x192.png">
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#22c55e">
+
+  <!-- Preload Hero Image -->
+  <link rel="preload" href="assets/images/hero-desktop.jpg" as="image">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+
+  <!-- INLINE STYLE VARIABLES -->
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-accent: #00d4a1;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:var(--sb-bg);color:var(--sb-text);line-height:1.6;}
+    .container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
+
+    /* HERO */
+    .hero{padding:8rem 0 6rem;background:linear-gradient(rgba(2,6,23,0.65),rgba(2,6,23,0.75)),url("assets/images/hero-desktop.jpg") center/cover no-repeat;color:white;}
+    .hero-content-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:center;}
+    .hero-kicker{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:#a8e6cf;margin-bottom:0.75rem;}
+    .hero-heading{font-size:3.4rem;line-height:1.1;background:linear-gradient(90deg,#fff,#4fffb0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;}
+    .hero-subtitle{font-size:1.1rem;max-width:620px;opacity:0.9;}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:2rem;}
+    .stat-item{background:rgba(15,23,42,0.7);border-radius:1.1rem;padding:1rem 1.4rem;min-width:150px;}
+    .stat-item h3{color:#4fffb0;margin:0 0 0.2rem;}
+    .hero-card-glass{background:rgba(15,23,42,0.7);backdrop-filter:blur(16px);border-radius:1.5rem;border:1px solid rgba(148,163,184,0.4);padding:2rem;box-shadow:0 18px 40px rgba(15,23,42,0.7);}
+
+    /* PROPERTY CARD */
+    .property-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;padding:40px 0;}
+    .property-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.1);transition:0.3s;}
+    .property-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(0,212,161,0.15);}
+    .property-image{position:relative;height:240px;overflow:hidden;}
+    .property-image img{width:100%;height:100%;object-fit:cover;transition:0.4s;}
+    .property-card:hover .property-image img{transform:scale(1.08);}
+    .status-badge{position:absolute;top:16px;left:16px;padding:8px 16px;border-radius:50px;color:white;font-weight:700;font-size:0.9rem;z-index:2;}
+    .verified{background:#00d4a1;}
+    .under-offer{background:#ffba00;color:#000;}
+    .sold{background:#e74c3c;}
+    .property-body{padding:24px;text-align:center;}
+    .property-body h3{margin:0 0 8px;font-size:1.4rem;color:#0f3d2e;}
+    .property-location{color:#00a07a;font-weight:600;margin-bottom:8px;}
+    .property-price{font-size:1.8rem;font-weight:800;color:#00d4a1;margin:12px 0;}
+    .property-meta{color:#666;font-size:0.95rem;margin-bottom:16px;}
+    .btn-secondary{background:#e6f9f3;color:#00a07a;padding:12px 24px;border:none;border-radius:50px;font-weight:600;text-decoration:none;display:inline-block;transition:0.3s;}
+    .btn-secondary:hover{background:#00d4a1;color:white;}
+    .sold .property-price{color:#e74c3c;text-decoration:line-through;}
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float{
+      position:fixed;bottom:20px;right:20px;background:#25D366;width:60px;height:60px;border-radius:50%;
+      display:grid;place-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);z-index:1000;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- Navbar will be injected here via navbar.js -->
+<div id="navbar"></div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-actions-main">
+
+     
+      <div>
+        <p class="hero-kicker">www.safebuyrealties.com</p>
+        <h1 class="hero-heading">Secured & Supervised Real Estate</h1>
+        <p class="hero-subtitle">
+          Every property in Lagos, Abuja,  and across Nigeria is reviewed by licensed lawyers and surveyors.
+          Dual-layer title checks. Zero fraud. Buy or lease with total confidence.
+        </p>
+        
+</div>
+  </div>
+
+        <div class="hero-stats">
+          <div class="stat-item" >
+            <h1>Why Nigerians Trust Safe Buy</h1>
+            <h3 style="color:#a8e6cf; margin:0.5rem 0 1rem;">
+              Trusted • Supervised • Documented
+            </h3>
+
+            <ul style="list-style:none; padding:0; color:#e5e7eb; font-size:0.95rem;">
+              <li style="margin-bottom:0.7rem; padding-left:1.4rem; position:relative;">
+                ✓ Title verification – no fake documents or double sale scams.
+              </li>
+              <li style="margin-bottom:0.7rem; padding-left:1.4rem; position:relative;">
+                ✓ Expert review – every deal supervised by licensed lawyers and surveyors.
+              </li>
+              <li style="margin-bottom:0.7rem; padding-left:1.4rem; position:relative;">
+                ✓ Verified survey plans, C of O, Governor’s Consent.
+              </li>
+              <li style="margin-bottom:0.7rem; padding-left:1.4rem; position:relative;">
+                ✓ Diaspora-friendly, fully documented process.
+              </li>
+              <li style="margin-bottom:0.7rem; padding-left:1.4rem; position:relative;">
+                ✓ Escrow-backed process for safer transactions.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+<!-- STATS SECTION -->
+<section class="section" id="statsSection">
+  <div class="container" style="text-align:center;"></div>>
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <h3 class="stat-number" data-target="8">0</h3>
+        <p>Years Active</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="stat-number" data-target="1200">0</h3>
+        <p>Verified Listings</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="stat-number" data-target="650">0</h3>
+        <p>Properties Sold</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="stat-number" data-target="100">0</h3>
+        <p>Professional and Align Services</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section>
+ 
+<!-- WHO USES -->
+<section style="padding:4rem 0;">
+  <div class="container" style="text-align:center;">
+    
+    <h2 style="font-size:2.8rem; margin-bottom:1rem; color:#fff;">
+      Who Uses Safe Buy Realties?
+    </h2>
+
+    <p style="color:#4fffb0; margin-bottom:2rem;">
+      A trusted, fraud-free platform for every serious real estate participant.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem;">
+
+      <!-- SELLERS / AGENTS -->
+      <div class="stat-item" style="background:rgba(15,23,42,0.7); padding:2.5rem; border-radius:16px;">
+        <h3 style="font-size:1.6rem; margin-bottom:1rem; color:#00d4a1;">Owners & Registered Agents</h3>
+        <p style="margin-bottom:1.5rem; color:#fff;">
+          List safely with full legal supervision and verified titles from day one.
+        </p>
+        <a href="register.html#seller" 
+           style="background:#00d4a1; color:#020617; padding:1rem 2rem;
+                  border-radius:50px; font-weight:600; text-decoration:none;">
+          Start Here...
+        </a>
+      </div>
+
+      <!-- BUYERS -->
+      <div class="stat-item" style="background:rgba(15,23,42,0.7); padding:2.5rem; border-radius:16px;">
+        <h3 style="font-size:1.6rem; margin-bottom:1rem; color:#00d4a1;">Buyers & Customers</h3>
+        <p style="margin-bottom:1.5rem; color:#fff;">
+          Buy any property with verified documents, expert supervision, and zero fraud risk.
+        </p>
+        <a href="listings.html" 
+           style="background:#00d4a1; color:#020617; padding:1rem 2rem;
+                  border-radius:50px; font-weight:600; text-decoration:none;">
+          View Listings...
+        </a>
+      </div>
+
+      <!-- PROFESSIONALS -->
+      <div class="stat-item" style="background:rgba(15,23,42,0.7); padding:2.5rem; border-radius:16px;">
+        <h3 style="font-size:1.6rem; margin-bottom:1rem; color:#00d4a1;">Professionals & Allied Services</h3>
+        <p style="margin-bottom:1.5rem; color:#fff;">
+          Lawyers, surveyors & valuers get verified, trusted, high-value assignments.
+        </p>
+        <a href="register.html#professional" 
+           style="background:#00d4a1; color:#020617; padding:1rem 2rem;
+                  border-radius:50px; font-weight:600; text-decoration:none;">
+          Become a Partner...
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+         </section>     
+  </div>
+</section>
+  <!-- SEARCH BAR -->
+  <section style="padding:4rem 0; background:var(--sb-bg-soft); text-align:center;">
+    <div class="container">
+      <h2 style="font-size:2.8rem; color:white;">Find Your Perfect Property in Nigeria</h2>
+      <p style="color:#a8e6cf; margin:1rem 0 2rem;">100% verified listings • Lawyer & Surveyor checked • Zero fraud</p>
+        <form class="search-form" action="listings.html" method="GET">
+        <!-- Location -->
+        <div class="select-wrapper">
+          <select name="location" required>
+            <option value="">All Locations</option>
+            <option>Lekki</option>
+            <option>Ikoyi</option>
+            <option>Victoria Island</option>
+            <option>Banana Island</option>
+            <option>Ikeja</option>
+            <option>Ajah</option>
+            <option>Magodo</option>
+            <option>Abuja (Maitama, Asokoro, Wuse)</option>
+            <option>Port Harcourt</option>
+            <option>Nationwide</option>
+          </select>
+        </div>
+
+        <!-- Property Type -->
+        <div class="select-wrapper">
+          <select name="type">
+            <option value="">All Property Types</option>
+            <option>House</option>
+            <option>Duplex</option>
+            <option>Apartment / Flat</option>
+            <option>Terraced Duplex</option>
+            <option>Land (C of O)</option>
+            <option>Commercial Property</option>
+            <option>Mini Estate</option>
+          </select>
+        </div>
+
+        <!-- Budget -->
+        <div class="select-wrapper">
+          <select name="price">
+            <option value="">Any Budget</option>
+            <option>Under ₦50 million</option>
+            <option>₦50m – ₦150m</option>
+            <option>₦150m – ₦300m</option>
+            <option>₦300m – ₦500m</option>
+            <option>₦500m – ₦1 billion</option>
+            <option>Above ₦1 billion</option>
+          </select>
+        </div>
+
+        <!-- Keyword -->
+        <input type="text" name="keyword" placeholder="e.g. 5 bedroom, waterfront, C of O..." class="search-field" />         <!-- Submit -->
+        <button type="submit" class="btn-search">
+          Search Verified Properties
+        </button>
+      </form>
+      </form>
+       <div style="margin-top: 2.5rem; display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span style="width: 16px; height: 16px; background: #4fffb0; border-radius: 4px; display: inline-block;"></span>
+            <span style="color: #a8e6cf; font-size: 1.1rem;">Every listing verified before you see it</span>
+          </div>
+        </div>
+
+    </div>
+  </section>
+</section>
+  <main>
+
+  <!-- FEATURED PROPERTIES (from new, expanded to 8, with schema, lazy loading) -->
+    <section style="background:var(--sb-bg-soft); padding:60px 0;">
+      <div class="container">
+        <h2 style="text-align:center; font-size:3rem; color:white; margin-bottom:1rem;">Featured Verified Properties</h2>
+        <p style="text-align:center; color:#94a3b8; margin-bottom:3rem;">
+          Every listing verified by lawyers & surveyors • View details for more Information
+        </p>
+
+        <div class="property-grid" id="propertyGrid">
+          <!-- Property 1 (with JSON-LD schema example) -->
+          <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "Residence",
+            "name": "5-Bedroom Luxury Apartment",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ikoyi",
+              "addressRegion": "Lagos",
+              "addressCountry": "NG"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "850000000",
+              "priceCurrency": "NGN"
+            }
+          }
+          </script>
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/5-bedroom-oceanview-bourdillon/ikoyioceanviewhero.jpg" alt="Luxury 5-bedroom ocean-view apartment in Ikoyi, Lagos">
+              <div class="status-badge under-offer">Under Offer</div>
+            </div>
+            <div class="property-body">
+              <h3>5-Bedroom Luxury Apartment</h3>
+              <p class="property-location">Bourdillon, Ikoyi</p>
+              <div class="property-price">₦850,000,000</div>
+              <p class="property-meta">Federal Title • No Encumbrance • Penthouse</p>
+              <a href="property-bourdillon-ikoyi.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 2 -->
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/4-bedroom-terrace-bq/4-bedroom-terrace-duplex.jpg" alt="4-Bedroom Terrace Duplex with BQ in Lekki Phase 1, Lagos">
+              <div class="status-badge verified">Verified</div>
+            </div>
+            <div class="property-body">
+              <h3>4-Bedroom Terrace Duplex + BQ</h3>
+              <p class="property-location">Lekki Phase 1</p>
+              <div class="property-price">₦195,000,000</div>
+              <p class="property-meta">C of O • Swimming Pool • BQ • Serviced Estate</p>
+              <a href="property-lekki-duplex.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 3 (Sold) -->
+          <div class="property-card sold">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/7-bedroom-waterfront-mansion/banana-island-mansion.jpg" alt="7-Bedroom Waterfront Mansion in Banana Island, Lagos">
+              <div class="status-badge sold">Sold</div>
+            </div>
+            <div class="property-body">
+              <h3>7-Bedroom Waterfront Mansion</h3>
+              <p class="property-location">Banana Island, Lagos</p>
+              <div class="property-price">₦2,800,000,000</div>
+              <p class="property-meta">Governor's Consent • Private Jetty • Cinema</p>
+              <a href="property-banana-mansion.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 4 -->
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/maitama-residence.webp" alt="6-Bedroom Ambassadorial Residence in Maitama, Abuja">
+              <div class="status-badge verified">Verified</div>
+            </div>
+            <div class="property-body">
+              <h3>6-Bedroom Ambassadorial Residence</h3>
+              <p class="property-location">Maitama, Abuja</p>
+              <div class="property-price">₦1,200,000,000</div>
+              <p class="property-meta">R of O • Diplomatic Zone • Fully Detached</p>
+              <a href="property-maitama-residence.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 5 -->
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/vi-commercial.webp" alt="12-Floor Commercial Tower in Victoria Island, Lagos">
+              <div class="status-badge verified">Verified</div>
+            </div>
+            <div class="property-body">
+              <h3>12-Floor Commercial Tower</h3>
+              <p class="property-location">Akin Adesola, VI</p>
+              <div class="property-price">₦3,500,000,000</div>
+              <p class="property-meta">C of O • High ROI • Elevator • Parking</p>
+              <a href="property-vi-tower.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 6 -->
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/asokoro-penthouse.webp" alt="4-Bedroom Penthouse in Asokoro, Abuja">
+              <div class="status-badge under-offer">Under Offer</div>
+            </div>
+            <div class="property-body">
+              <h3>4-Bedroom Penthouse</h3>
+              <p class="property-location">Asokoro, Abuja</p>
+              <div class="property-price">₦520,000,000</div>
+              <p class="property-meta">C of O • Rooftop Terrace • Gym</p>
+              <a href="property-asokoro-penthouse.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 7 (New addition) -->
+          <div class="property-card">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/gra-ph-duplex.jpg" alt="5-Bedroom Duplex in GRA Phase 2, Port Harcourt">
+              <div class="status-badge verified">Verified</div>
+            </div>
+            <div class="property-body">
+              <h3>5-Bedroom Duplex</h3>
+              <p class="property-location">GRA Phase 2, Port Harcourt</p>
+              <div class="property-price">₦350,000,000</div>
+              <p class="property-meta">C of O • Serviced • Security</p>
+              <a href="property-ph-duplex.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+
+          <!-- Property 8 (New addition) -->
+          <div class="property-card sold">
+            <div class="property-image">
+              <img loading="lazy" src="assets/images/properties/magodo-land.jpg" alt="Residential Land in Magodo Phase 2, Lagos">
+              <div class="status-badge sold">Sold</div>
+            </div>
+            <div class="property-body">
+              <h3>Residential Land (1200 sqm)</h3>
+              <p class="property-location">Magodo Phase 2</p>
+              <div class="property-price">₦250,000,000</div>
+              <p class="property-meta">C of O • Gated Estate • Dry Land</p>
+              <a href="property-magodo-land.html" class="btn-secondary">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:50px;">
+          <a href="listings.html" style="font-size:1.4rem; font-weight:700; color:#00d4a1; text-decoration:none;">
+            View All 1200+ Verified Properties →
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+ <!-- APP PROMO -->
+    <section style="padding:4rem 0; background:var(--sb-bg-soft); text-align:center;">
+      <div class="container">
+        <h2 style="font-size:2.8rem; color:white; margin-bottom:1rem;">Get the Safe Buy App</h2>
+        <p style="color:#94a3b8; margin-bottom:2rem;">Browse verified properties on the go. Save searches, get alerts, chat with agents.</p>
+        <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+          <a href="https://play.google.com/store/apps" target="_blank" style="background:#00d4a1; color:#020617; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none;">
+            Download on Android
+          </a>
+          <a href="https://apps.apple.com" target="_blank" style="background:#00d4a1; color:#020617; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none;">
+            Download on iOS
+          </a>
+        </div>
+      </div>
+    </section>
+
+<section>
+
+
+  <!-- CTA -->
+  <section style="padding:4rem 0; background:var(--sb-bg-soft); text-align:center;">
+    <div class="container">
+      <h2 style="font-size:3rem; margin-bottom:1rem; color:white;">Ready to Transact with Confidence?</h2>
+      <p style="font-size:1.3rem; color:#94a3b8; margin-bottom:2rem;">Join Nigerians at home and abroad buying and selling property safely.</p>
+      <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+        <a href="register.html#seller" style="background:#00d4a1; color:#020617; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none;">Owners / Registered Agents</a>
+        <a href="register.html#buyer" style="background:#00d4a1; color:#020617; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none;">Buyers / Customers</a>
+        <a href="register.html#professional" style="background:#00d4a1; color:#020617; padding:1rem 2rem; border-radius:50px; font-weight:600; text-decoration:none;">Professionals & Allied Services </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+  <!-- Floating WhatsApp Button (always last so it's on top) -->
+  <a href="https://wa.me/2348063134500?text=Hi%2C%20I'm%20interested%20in%20your%20verified%20properties%20on%20Safe%20Buy%20Realties." 
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="white">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.77.72 5.47 2.1 7.87L.5 31.5l7.8-2.05A15.4 15.4 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28c-2.42 0-4.77-.63-6.84-1.83l-.49-.28-4.63 1.22 1.24-4.51-.32-.51A12.4 12.4 0 1 1 16 28.5zm7.2-8.41c-.39-.2-2.3-1.13-2.65-1.26s-.61-.2-.86.2c-.26.39-1 1.26-1.22 1.51-.22.26-.44.29-.83.1s-1.62-.6-3.08-1.92c-1.14-1.02-1.92-2.29-2.15-2.68-.22-.39-.02-.6.17-.8.17-.17.39-.44.56-.65.19-.22.25-.39.39-.65.13-.26.06-.49-.03-.68-.1-.2-.86-2.08-1.18-2.84-.31-.74-.63-.64-.86-.65l-.73-.02c-.26 0-.68.1-1.04.49-.35.39-1.36 1.33-1.36 3.25 0 1.92 1.39 3.78 1.59 4.04.19.26 2.73 4.17 6.63 5.85.93.4 1.65.63 2.22.8.93.3 1.78.26 2.45.16.75-.11 2.3-.94 2.63-1.85.33-.91.33-1.69.23-1.85-.1-.17-.36-.26-.75-.46z"/>
+    </svg>
+  </a>
+  
+<!-- FOOTER -->
+    <div id="footer"></div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" onclick="this.classList.remove('active')">
+    <img src="" alt="">
+  </div>
+
+  <!-- MASTER ENGINE -->
+  <script src="assets/js/purchase-flow.js" defer></script>
+
+  <!-- NAVBAR & FOOTER INJECTION -->
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+
+</body>
+</html>

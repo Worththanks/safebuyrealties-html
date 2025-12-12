@@ -1,0 +1,76 @@
+<!-- =========================================================
+ SAFE BUY REALTIES — NAVBAR (components/navbar.html)
+ - Floating when user scrolls, returns to normal at top
+ - Mobile fullscreen overlay (scrollable)
+ - Register dropdown (desktop) + expandable mobile dropdown
+ - Theme switcher
+ - Account wrapper (script injects avatar/menu)
+ - Mobile hamburger added & perfectly positioned
+ - FULLY FIXED: Dropdown now appears correctly (no clipping, hover & mobile)
+ - Enhanced: Smooth animations, better accessibility, proper ARIA
+========================================================= -->
+<header class="navbar" role="banner">
+  <div class="container nav-content">
+
+    <!-- LOGO -->
+    <a href="index.html" class="logo" aria-label="Safe Buy Realties Home">
+      <img src="assets/images/logo/maskable_icon.png" alt="Safe Buy Realties Logo" class="logo-img" width="40" height="40" />
+      <span class="logo-text">SafeBuy<span style="color:#00d4a1;">Realties</span></span>
+    </a>
+
+    <!-- MOBILE HAMBURGER -->
+    <button class="nav-toggle" 
+            aria-expanded="false" 
+            aria-controls="nav-links" 
+            aria-label="Toggle navigation menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+
+      <!-- Primary Links -->
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="listings.html" class="nav-link">Listings</a>
+      <a href="how-it-works.html" class="nav-link">How It Works</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="/blog/" class="nav-link">Blog</a>
+
+      <!-- REGISTER DROPDOWN — FULLY FIXED -->
+      <div class="nav-item dropdown" data-dropdown>
+        <button class="dropdown-toggle nav-link" type="button" aria-expanded="false" aria-haspopup="true">
+          Register
+          <span class="dropdown-caret" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+        </button>
+
+        <div class="dropdown-menu" role="menu" aria-hidden="true">
+          <a role="menuitem" href="register-buyer.html">
+            <i class="fas fa-home"></i> As Buyer
+          </a>
+          <a role="menuitem" href="register-seller.html">
+            <i class="fas fa-building"></i> As Seller
+          </a>
+          <a role="menuitem" href="register-professional.html">
+            <i class="fas fa-briefcase"></i> As Professional
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <a href="contact.html" class="nav-link">Contact</a>
+
+      <!-- ACCOUNT AREA -->
+      <div class="nav-account-wrapper">
+        <a href="login.html" class="nav-login btn-outline" data-login-link>Login</a>
+      </div>
+
+      <!-- THEME TOGGLER -->
+      <button class="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle Theme">
+        <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+        <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+      </button>
+    </nav>
+  </div>
+</header>

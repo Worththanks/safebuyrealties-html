@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 2: Buyer Information & KYC — SafeBuy Realties</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Secure KYC with 256-bit encryption. NDPR-compliant. Takes 60 seconds." />
+  <meta property="og:title" content="Secure KYC — SafeBuy Realties" />
+  <meta property="og:description" content="Upload ID, add next of kin, proceed to payment safely." />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a33;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --success: #22c55e;
+      --border: #1e293b;
+      --glow: 0 0 60px rgba(0,212,161,0.5);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      padding-top: 140px;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 0;
+      background: rgba(11,16,28,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,212,161,0.2);
+      z-index: 9999;
+    }
+
+    .progress-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .step {
+      flex: 1;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .step-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 1.3s ease;
+    }
+
+    .step:nth-child(1) .step-fill { width: 100%; }
+    .step:nth-child(2).active .step-fill { width: 100%; animation: pulse 3s infinite; }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 20px rgba(0,212,161,0.4); }
+      50% { box-shadow: 0 0 60px rgba(0,212,161,0.9); }
+    }
+
+    .step-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: .8rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .step-label:nth-child(1),
+    .step-label:nth-child(2) {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .hero-card {
+      background: var(--card);
+      border-radius: 48px;
+      padding: 70px;
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(0,212,161,0.12);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.25);
+    }
+
+    .hero-card h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 4rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+     background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* For Firefox */
+  color: transparent;
+  letter-spacing: -0.5px;
+    }
+
+    .lead {
+      font-size: 1.4rem;
+      max-width: 850px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    /* FORM GRID */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 20px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      transition: all .35s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0,212,161,.3);
+    }
+
+    /* FILE UPLOAD */
+    .upload-zone {
+      border: 5px dashed var(--accent);
+      padding: 70px 50px;
+      border-radius: 40px;
+      text-align: center;
+      background: rgba(0,212,161,0.05);
+      cursor: pointer;
+      transition: .4s ease;
+    }
+
+    .upload-zone.dragover {
+      background: rgba(0,212,161,0.12);
+      transform: scale(1.02);
+    }
+
+    .upload-icon {
+      font-size: 5rem;
+      margin-bottom: 25px;
+      color: var(--accent);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .upload-progress {
+      height: 12px;
+      background: var(--border);
+      border-radius: 6px;
+      margin: 30px 0;
+      display: none;
+    }
+
+    .upload-progress.active {
+      display: block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width .6s ease;
+    }
+
+    .file-preview {
+      background: var(--card);
+      padding: 35px;
+      margin-top: 40px;
+      border-radius: 30px;
+      display: none;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .file-preview.active { display: block; }
+
+    .success-ring {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: var(--success);
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      color: black;
+    }
+
+    .remove-file {
+      background: #ef4444;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+      transition: .3s ease;
+    }
+
+    .remove-file:hover {
+      transform: scale(1.1) rotate(90deg);
+      background: #dc2626;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .file-details h4 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .file-details p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* NEXT OF KIN */
+    .kin-card {
+      margin: 80px 0;
+      padding: 55px;
+      border-radius: 40px;
+      background: rgba(0,212,161,0.08);
+      border: 2px solid rgba(0,212,161,0.25);
+    }
+
+    /* CTA */
+    .final-btn {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border: none;
+      color: black;
+      padding: 30px 120px;
+      font-size: 2rem;
+      font-weight: 900;
+      border-radius: 70px;
+      cursor: pointer;
+      transition: .5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-btn:hover { transform: translateY(-10px); }
+    .final-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: translateX(-100%);
+      transition: .6s ease;
+    }
+    .final-btn:hover::after { transform: translateX(100%); }
+  </style>
+</head>
+
+<body data-step="2">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-container">
+    <div class="progress-bar">
+      <div class="step"><div class="step-fill"></div></div>
+      <div class="step active"><div class="step-fill"></div></div>
+      <div class="step"><div class="step-fill"></div></div>
+      <div class="step"><div class="step-fill"></div></div>
+      <div class="step"><div class="step-fill"></div></div>
+      <div class="step"><div class="step-fill"></div></div>
+      <div class="step"><div class="step-fill"></div></div>
+    </div>
+
+    <div class="step-labels">
+      <div class="step-label">1. Property</div>
+      <div class="step-label active">2. Buyer Info</div>
+      <div class="step-label">3. Services</div>
+      <div class="step-label">4. Summary</div>
+      <div class="step-label">5. Payment</div>
+      <div class="step-label">6. Documents</div>
+      <div class="step-label">7. Complete</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-card">
+      <h1>Complete Your Secure KYC</h1>
+      <p class="lead">Your data is encrypted with 256-bit SSL • NDPR compliant • Never shared</p>
+
+      <form id="buyerForm">
+        <!-- PERSONAL INFO -->
+        <div class="form-grid">
+          <div>
+            <label>Full Legal Name *</label>
+            <input id="fullName" required>
+          </div>
+
+          <div>
+            <label>Phone Number *</label>
+            <input id="phone" required>
+          </div>
+
+          <div>
+            <label>Email *</label>
+            <input id="email" type="email" required>
+          </div>
+
+          <div>
+            <label>Residential Address *</label>
+            <textarea id="address" rows="3" required></textarea>
+          </div>
+
+          <div>
+            <label>Occupation</label>
+            <input id="occupation">
+          </div>
+
+          <div>
+            <label>BVN (Optional)</label>
+            <input id="bvn" maxlength="11" oninput="this.value=this.value.replace(/\\D/g,'')">
+          </div>
+        </div>
+
+        <!-- FILE UPLOAD -->
+        <div class="upload-master">
+          <div class="upload-zone" id="dropZone">
+            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+            <h3 class="upload-title">Upload Government ID</h3>
+            <p class="upload-subtitle">Click or drag & drop</p>
+            <p class="upload-hint">NIN • Licence • Passport • Voter’s Card • Max 10MB</p>
+            <input type="file" id="idUpload" accept="image/*,.pdf" hidden>
+          </div>
+
+          <div class="upload-progress" id="progressContainer">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="file-preview" id="filePreview">
+            <button type="button" class="remove-file" onclick="removeFile()">×</button>
+            <div class="success-ring"><i class="fas fa-check"></i></div>
+
+            <div class="file-info">
+              <div id="fileThumbnail"></div>
+              <div class="file-details">
+                <h4 id="fileName">document.pdf</h4>
+                <p id="fileSize">0 MB • Verified</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEXT OF KIN -->
+        <div class="kin-card">
+          <h3 style="text-align:center;font-family:'Playfair Display';font-size:3rem;">Next of Kin</h3>
+
+          <div class="form-grid">
+            <div>
+              <label>Full Name *</label>
+              <input id="kinName" required>
+            </div>
+
+            <div>
+              <label>Relationship *</label>
+              <select id="kinRelationship" required>
+                <option value="">Select...</option>
+                <option>Spouse</option>
+                <option>Parent</option>
+                <option>Sibling</option>
+                <option>Child</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Phone *</label>
+              <input id="kinPhone" required>
+            </div>
+
+            <div>
+              <label>Email</label>
+              <input id="kinEmail" type="email">
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align:center;margin:90px 0;">
+          <button class="final-btn" type="submit">
+            <i class="fas fa-lock"></i> Securely Submit & Continue
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script src="../assets/js/master-db.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/navbar.js" defer></script>
+  <script src="../assets/js/footer.js" defer></script>
+
+  <script>
+    /* INIT */
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("idUpload");
+    const preview = document.getElementById("filePreview");
+    const thumbnail = document.getElementById("fileThumbnail");
+    const fileNameEl = document.getElementById("fileName");
+    const fileSizeEl = document.getElementById("fileSize");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+
+    let currentFile = null;
+
+    /* DROP ZONE */
+    dropZone.addEventListener("click", () => fileInput.click());
+
+    dropZone.addEventListener("dragenter", e => { e.preventDefault(); dropZone.classList.add("dragover") });
+    dropZone.addEventListener("dragover",  e => { e.preventDefault(); dropZone.classList.add("dragover") });
+    dropZone.addEventListener("dragleave", e => { e.preventDefault(); dropZone.classList.remove("dragover") });
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+      if (!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type))
+        return alert("Only images or PDF allowed");
+      if (file.size > 10 * 1024 * 1024)
+        return alert("Max 10MB");
+
+      currentFile = file;
+
+      progressContainer.classList.add("active");
+      let p = 0;
+      const int = setInterval(() => {
+        p += 10;
+        progressFill.style.width = p + "%";
+        if (p >= 100) {
+          clearInterval(int);
+          setTimeout(showPreview, 350);
+        }
+      }, 80);
+    }
+
+    function showPreview() {
+      progressContainer.classList.remove("active");
+      progressFill.style.width = "0%";
+      preview.classList.add("active");
+
+      fileNameEl.textContent = currentFile.name;
+      fileSizeEl.textContent = (currentFile.size / 1024 / 1024).toFixed(2) + " MB";
+
+      thumbnail.innerHTML = "";
+      if (currentFile.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(currentFile);
+        img.alt = "Uploaded ID";
+        img.style.maxWidth = "200px";
+        img.style.borderRadius = "16px";
+        thumbnail.appendChild(img);
+      } else {
+        thumbnail.innerHTML = '<i class="fas fa-file-pdf" style="font-size:4rem;color:var(--accent)"></i>';
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem("buyer_id_document", reader.result);
+        localStorage.setItem("buyer_id_filename", currentFile.name);
+      };
+      reader.readAsDataURL(currentFile);
+    }
+
+    function removeFile() {
+      currentFile = null;
+      fileInput.value = "";
+      preview.classList.remove("active");
+      localStorage.removeItem("buyer_id_document");
+      localStorage.removeItem("buyer_id_filename");
+    }
+
+    /* FORM SUBMIT */
+    document.getElementById("buyerForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      const data = {
+        fullName: fullName.value.trim(),
+        phone: phone.value.trim(),
+        email: email.value.trim(),
+        address: address.value.trim(),
+        occupation: occupation.value.trim(),
+        bvn: bvn.value.trim(),
+        kin: {
+          name: kinName.value.trim(),
+          relationship: kinRelationship.value,
+          phone: kinPhone.value.trim(),
+          email: kinEmail.value.trim()
+        },
+        idDocument: localStorage.getItem("buyer_id_document") || null,
+        idFileName: localStorage.getItem("buyer_id_filename") || null,
+        timestamp: new Date().toISOString()
+      };
+
+      if (!data.idDocument) return alert("Please upload your ID.");
+
+      localStorage.setItem("buyer_information", JSON.stringify(data));
+      localStorage.setItem("kyc_step_completed", "true");
+
+      window.location.href = "poa.html";
+    });
+  </script>
+</body>
+</html>

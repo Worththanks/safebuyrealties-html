@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-wrapper {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      max-width: 1480px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    @media (max-width: 1024px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; padding: 1rem; }
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar-header h2 { font-size: 1.5rem; margin: 1rem 0 0.5rem; }
+    .sidebar-header p { color: var(--muted); font-size: 0.95rem; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      border-radius: 16px; color: var(--muted); text-decoration: none;
+      font-weight: 500; transition: all 0.3s ease; margin-bottom: 0.5rem;
+    }
+    .sidebar-link i { font-size: 1.3rem; width: 24px; }
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(0,212,161,0.12); color: var(--accent);
+      border: 1px solid rgba(0,212,161,0.3);
+    }
+    .sidebar-link .badge {
+      margin-left: auto; background: var(--accent); color: black;
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;
+    }
+
+    .main-content {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--border);
+    }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .page-header h1 {
+      font-size: 2.8rem; margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .avatar-large {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900;
+      color: black; border: 5px solid rgba(244,196,48,0.4);
+    }
+
+    .notification-controls {
+      display: flex; gap: 1rem; margin-bottom: 2rem;
+    }
+    .btn {
+      padding: 0.8rem 1.6rem; border-radius: 999px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease; border: none;
+    }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: white; }
+
+    .notifications-list {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .notification {
+      background: rgba(30,41,59,0.6); border-radius: 20px;
+      padding: 1.8rem; border: 1px solid var(--border);
+      display: flex; gap: 1.5rem; transition: all 0.3s ease;
+    }
+    .notification:hover { transform: translateX(8px); box-shadow: 0 15px 40px rgba(0,212,161,0.15); }
+    .notification.unread { border-left: 5px solid var(--accent); background: rgba(0,212,161,0.08); }
+    .notif-icon {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--accent); color: black; display: grid; place-items: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .notif-icon.success { background: var(--success); }
+    .notif-icon.warning { background: var(--warning); }
+    .notif-content { flex: 1; }
+    .notif-content h3 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+    .notif-content p { margin: 0.5rem 0; color: var(--muted); }
+    .notif-time { font-size: 0.85rem; color: var(--muted); }
+
+    .empty-state {
+      text-align: center; padding: 5rem 2rem; border: 2px dashed var(--border);
+      border-radius: 24px; color: var(--muted); font-size: 1.2rem;
+    }
+    .empty-state i { font-size: 4rem; margin-bottom: 1rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="dashboard-wrapper">
+
+     <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>My Account</h2>
+        <p>Welcome back, <span id="sidebarName">Buyer</span></p>
+      </div>
+
+      <div class="sidebar-menu">
+        <a href="setting-dashboard-buyer.html" class="sidebar-link">
+          <i class="fas fa-user-cog"></i> My Profile
+        </a>
+        <a href="dashboard-buyer.html" class="sidebar-link">
+          <i class="fas fa-home"></i> My Properties <span class="badge" id="propertyCount">0</span>
+        </a>
+        <a href="dash-notification.html" class="sidebar-link active">
+          <i class="fas fa-bell"></i> Notifications <span class="badge" id="notifBadge">0</span>
+        </a>
+        <a href="buyer-account-access.html" class="sidebar-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Notifications</h1>
+          <p>Stay updated on your purchases, inquiries, and escrow progress.</p>
+        </div>
+        <div class="avatar-large" id="buyerAvatar">BY</div>
+      </div>
+
+      <div class="notification-controls">
+        <button class="btn btn-outline" id="markAllRead">Mark All as Read</button>
+        <button class="btn btn-danger" id="clearAll">Clear All</button>
+      </div>
+
+      <div id="notificationsList" class="notifications-list">
+        <!-- Notifications injected here -->
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <i class="fas fa-bell-slash"></i>
+        <h3>All Caught Up!</h3>
+        <p>No new notifications. You're all set.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script>
+    const NOTIFICATIONS_KEY = 'sb_notifications';
+
+    function timeAgo(date) {
+      const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+      if (seconds < 60) return 'Just now';
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `${minutes}m ago`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours}h ago`;
+      const days = Math.floor(hours / 24);
+      return `${days}d ago`;
+    }
+
+    function getIcon(type) {
+      switch(type) {
+        case 'payment': return '<i class="fas fa-credit-card"></i>';
+        case 'inquiry': return '<i class="fas fa-question-circle"></i>';
+        case 'escrow': return '<i class="fas fa-shield-alt"></i>';
+        case 'document': return '<i class="fas fa-file-contract"></i>';
+        default: return '<i class="fas fa-bell"></i>';
+      }
+    }
+
+    function renderNotifications() {
+      let notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY) || '[]');
+      const list = document.getElementById('notificationsList');
+      const empty = document.getElementById('emptyState');
+      const badge = document.getElementById('notifBadge');
+
+      const unreadCount = notifications.filter(n => !n.read).length;
+      badge.textContent = unreadCount;
+
+      if (!notifications.length) {
+        empty.style.display = 'block';
+        list.innerHTML = '';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      list.innerHTML = notifications.map(notif => `
+        <div class="notification ${notif.read ? '' : 'unread'}" data-id="${notif.id}">
+          <div class="notif-icon ${notif.type || ''}">${getIcon(notif.type)}</div>
+          <div class="notif-content">
+            <h3>${notif.title || 'Notification'}</h3>
+            <p>${notif.body || ''}</p>
+            <div class="notif-time">${timeAgo(notif.timestamp)}</div>
+          </div>
+          ${!notif.read ? '<button class="btn btn-outline btn-sm" onclick="markRead(\'' + notif.id + '\')">Mark Read</button>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function markRead(id) {
+      let notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY) || '[]');
+      notifications = notifications.map(n => n.id === id ? { ...n, read: true } : n);
+      localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+      renderNotifications();
+    }
+
+    document.getElementById('markAllRead').onclick = () => {
+      let notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY) || '[]');
+      notifications.forEach(n => n.read = true);
+      localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+      renderNotifications();
+    };
+
+    document.getElementById('clearAll').onclick = () => {
+      if (confirm('Clear all notifications?')) {
+        localStorage.removeItem(NOTIFICATIONS_KEY);
+        renderNotifications();
+      }
+    };
+
+    // Auto-load buyer name
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const buyer = JSON.parse(localStorage.getItem('buyer_info') || '{}');
+      const name = user.name || buyer.name || 'Buyer';
+      document.getElementById('sidebarName').textContent = name.split(' ')[0];
+      document.getElementById('buyerAvatar').textContent = name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+
+      renderNotifications();
+
+      // Navbar injection
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name, avatar: name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2) }
+      }));
+    });
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

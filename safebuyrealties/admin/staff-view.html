@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SafeBuy — Staff Management</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root{--bg:#081026;--card:#0f172a;--muted:#94a3b8;--accent:#00d4a1;--danger:#ff6b6b}
+    body{font-family:Poppins,system-ui; margin:0; background:linear-gradient(180deg,#071025 0%, #07182a 100%); color:#e6eef7}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    h1{font-size:1.2rem;margin:0}
+    .topbar {display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#041018;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .container{max-width:1200px;margin:28px auto;padding:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    .controls{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .input, .select{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.95rem}
+    th{color:var(--muted);font-weight:600}
+    tr:hover td{background:rgba(255,255,255,0.01)}
+    .role-badge{padding:6px 8px;border-radius:999px;font-weight:700;font-size:0.8rem}
+    .role-super{background:#fde68a;color:#7a4a00}
+    .role-junior{background:#bfdbfe;color:#08306b}
+    .role-staff{background:#bbf7d0;color:#064e3b}
+    .role-sales{background:#f0abfc;color:#4a0072}
+    .actions button{margin-right:6px}
+    .muted{color:var(--muted)}
+    .note{font-size:0.9rem;color:var(--muted);margin-top:10px}
+    footer{padding:14px 28px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03);margin-top:18px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:16px}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} .topbar{flex-direction:column;align-items:flex-start} }
+    /* small modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999}
+    .modal{background:var(--card);border-radius:12px;padding:18px;width:100%;max-width:640px;border:1px solid rgba(255,255,255,0.03)}
+    .form-row{display:flex;gap:8px}
+    .form-field{flex:1;margin-bottom:10px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex;gap:12px;align-items:center">
+      <img src="/assets/images/logo/maskable_icon.png" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover">
+      <div>
+        <h1>Staff Management</h1>
+        <div class="muted" style="font-size:0.9rem">Manage internal staff & sales reps · Add / Edit / Reset / Export</div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <nav style="display:flex;gap:8px;align-items:center">
+        <a href="/admin/staff-view.html" class="btn ghost">Staff</a>
+        <a href="/admin/buyer-view.html" class="btn ghost">Buyers</a>
+        <a href="/admin/sellers-view.html" class="btn ghost">Sellers</a>
+        <a href="/admin/professionals-view.html" class="btn ghost">Professionals</a>
+        <a href="/admin/properties-view.html" class="btn ghost">Properties</a>
+        <a href="/admin/support-view.html" class="btn ghost">Support</a>
+        <a href="/admin/system-setting.html" class="btn ghost">System</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px;margin-left:12px">
+        <button id="btnExportCSV" class="btn ghost" title="Export current table">Export CSV</button>
+        <button id="btnDownloadUsers" class="btn">Download users.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- LEFT: staff table -->
+      <div class="card">
+        <div class="controls" style="justify-content:space-between">
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="q" class="input" placeholder="Search name, email or username" style="width:320px">
+            <select id="filterRole" class="select">
+              <option value="">All roles (staff + sales)</option>
+              <option value="super_admin">Super Admin</option>
+              <option value="junior_admin">Junior Admin</option>
+              <option value="staff">Staff</option>
+              <option value="sales_rep">Sales Rep</option>
+            </select>
+            <button id="btnRefresh" class="btn ghost">Refresh</button>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <button id="btnAdd" class="btn">Add Staff</button>
+            <button id="btnSave" class="btn">Save Changes</button>
+          </div>
+        </div>
+
+        <div style="overflow:auto;max-height:520px;margin-top:6px">
+          <table id="staffTable">
+            <thead>
+              <tr>
+                <th style="width:36px">#</th>
+                <th>Name / Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <strong>Note:</strong> Changes are saved by calling <code>DB.save('users.json', users)</code>.
+          That will download an updated <code>users.json</code> file to your machine (current platform behavior). To make updates centralised on the server, deploy a small API (Netlify/Serverless) to accept POST updates. See recommendations below.
+        </div>
+      </div>
+
+      <!-- RIGHT: details / help -->
+      <aside class="card">
+        <h3 style="margin-top:0">Quick actions</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <button id="btnImport" class="btn ghost">Import users.json</button>
+          <button id="btnSyncAdmins" class="btn ghost">Sync super_admins → config.json</button>
+          <button id="btnResetAllPW" class="btn ghost" title="Reset all demo passwords">Reset demo passwords</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+
+        <h4>How to publish changes</h4>
+        <ol style="color:var(--muted);font-size:0.95rem">
+          <li>Click <strong>Save Changes</strong> (triggers download of users.json).</li>
+          <li>Replace `/data/users.json` on your hosting (upload to the server or commit to repo & redeploy) to make changes live.</li>
+          <li>For centralised workflow, create a small API for DB.save to call (I can help generate it).</li>
+        </ol>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+
+        <h4>References</h4>
+        <div class="muted" style="font-size:0.9rem">
+          Uses your <code>auth.js</code> for hashing/login and <code>database.js</code> for load/save operations. :contentReference[oaicite:2]{index=2} :contentReference[oaicite:3]{index=3}
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">SafeBuy Realties — Staff Management</div>
+      <div class="muted">Last backup: <span id="lastBackup">Not yet</span></div>
+    </div>
+  </footer>
+
+  <!-- MODAL TEMPLATE -->
+  <div id="modalRoot" style="display:none"></div>
+
+<script>
+/* Admin Staff Manager
+   - Shows staff + sales_rep from users.json
+   - Add/Edit/Delete/Reset PW/Promote/Demote
+   - Persists via DB.save('users.json', users) and DB.save('config.json', config) if needed
+   - IMPORTANT: DB.save currently downloads the updated JSON (browser). For real central storage, implement an API.
+*/
+
+/* ---------- Helpers & state ---------- */
+let state = {
+  users: [],
+  config: { superAdmins: [] },
+  filtered: []
+};
+
+const STAFF_ROLES = ['super_admin','junior_admin','staff','sales_rep'];
+
+/* awaiting DB & auth objects */
+async function ready() {
+  for (let i=0;i<40;i++) {
+    if (window.DB && window.auth) return;
+    await new Promise(r=>setTimeout(r,100));
+  }
+  throw new Error('DB or auth not available.');
+}
+
+/* load users & config */
+async function loadAll() {
+  await ready();
+  try {
+    // load users.json — this returns array (see database.js). :contentReference[oaicite:4]{index=4}
+    state.users = Array.isArray(await DB.load('users.json')) ? await DB.load('users.json') : [];
+  } catch (err) {
+    console.error('Failed loading users.json', err);
+    state.users = [];
+  }
+
+  try {
+    state.config = await DB.load('config.json') || state.config;
+  } catch (err) {
+    // config.json may not exist in older setups
+    state.config = state.config;
+  }
+
+  renderTable();
+}
+
+/* ---------- Rendering ---------- */
+function renderTable() {
+  const tbody = document.querySelector('#staffTable tbody');
+  tbody.innerHTML = '';
+
+  const q = (document.getElementById('q').value || '').toLowerCase();
+  const filter = document.getElementById('filterRole').value;
+
+  // select only staff + sales_rep + junior_admin + super_admin from users.json
+  const rows = state.users.filter(u => {
+    const role = (u.role||'').toLowerCase();
+    if (!STAFF_ROLES.includes(role)) return false;
+    if (filter && role !== filter) return false;
+    if (!q) return true;
+    const hay = (u.name + ' ' + (u.username||'') + ' ' + (u.email||'')).toLowerCase();
+    return hay.includes(q);
+  });
+
+  rows.forEach((u, idx) => {
+    const tr = document.createElement('tr');
+
+    const roleLabel = roleBadge(u.role);
+
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td><div style="font-weight:700">${escapeHtml(u.name||'')}</div><div class="muted" style="font-size:0.85rem">@${escapeHtml(u.username||u.email||'')}</div></td>
+      <td>${escapeHtml(u.email||'')}</td>
+      <td>${roleLabel}</td>
+      <td class="muted">${u.joinedAt ? (new Date(u.joinedAt)).toLocaleString() : ''}</td>
+      <td class="actions">
+        <button class="btn ghost" data-action="edit" data-user="${escapeHtml(u.id)}">Edit</button>
+        <button class="btn ghost" data-action="reset" data-user="${escapeHtml(u.id)}">Reset PW</button>
+        <button class="btn ghost" data-action="promote" data-user="${escapeHtml(u.id)}">Promote</button>
+        <button class="btn ghost" data-action="delete" data-user="${escapeHtml(u.id)}" style="color:var(--danger)">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('lastBackup').textContent = state.users.length ? state.users[state.users.length-1].joinedAt || '—' : 'No users';
+}
+
+/* role badge */
+function roleBadge(role) {
+  const r = (role||'').toLowerCase();
+  if (r === 'super_admin') return `<span class="role-badge role-super">SUPER</span>`;
+  if (r === 'junior_admin') return `<span class="role-badge role-junior">JUNIOR</span>`;
+  if (r === 'staff') return `<span class="role-badge role-staff">STAFF</span>`;
+  if (r === 'sales_rep') return `<span class="role-badge role-sales">SALES</span>`;
+  return `<span class="role-badge">${escapeHtml(role)}</span>`;
+}
+
+/* escape helper */
+function escapeHtml(s='') { return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+/* ---------- Actions ---------- */
+
+/* show add/edit modal */
+function showStaffModal(user) {
+  const isEdit = !!user;
+  const html = document.createElement('div');
+  html.className = 'modal-backdrop';
+  html.innerHTML = `
+    <div class="modal" role="dialog">
+      <h3>${isEdit ? 'Edit Staff' : 'Add Staff'}</h3>
+      <div style="margin-top:12px">
+        <div class="form-row">
+          <div class="form-field"><input id="m_name" class="input" placeholder="Full name" value="${escapeHtml(user?.name||'')}" /></div>
+          <div class="form-field"><input id="m_username" class="input" placeholder="Username (unique)" value="${escapeHtml(user?.username||'')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><input id="m_email" class="input" placeholder="Email" value="${escapeHtml(user?.email||'')}" /></div>
+          <div class="form-field"><select id="m_role" class="select">
+            <option value="staff">Staff</option>
+            <option value="sales_rep">Sales Rep</option>
+            <option value="junior_admin">Junior Admin</option>
+            <option value="super_admin">Super Admin</option>
+          </select></div>
+        </div>
+
+        <div style="margin-top:8px">
+          <input id="m_password" class="input" placeholder="${isEdit ? 'Leave blank to keep existing password' : 'Password (minimum 6 chars)'}" />
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+          <button id="m_cancel" class="btn ghost">Cancel</button>
+          <button id="m_save" class="btn">${isEdit ? 'Save changes' : 'Create account'}</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  html.querySelector('#m_role').value = user?.role || 'staff';
+
+  document.body.appendChild(html);
+  document.getElementById('m_cancel').onclick = () => html.remove();
+
+  document.getElementById('m_save').onclick = async () => {
+    const name = document.getElementById('m_name').value.trim();
+    const username = document.getElementById('m_username').value.trim().toLowerCase();
+    const email = document.getElementById('m_email').value.trim().toLowerCase();
+    const role = document.getElementById('m_role').value;
+    const password = document.getElementById('m_password').value;
+
+    if (!name || !email) return alert('Name & email are required');
+    if (!validateEmail(email)) return alert('Email invalid');
+
+    // uniqueness checks
+    const existsEmail = state.users.find(u => u.email.toLowerCase() === email && u.id !== (user?.id));
+    if (existsEmail) return alert('Email already in use');
+
+    let finalUsername = username || email.split('@')[0];
+    // ensure username unique
+    const usernameSet = new Set(state.users.map(u => (u.username||'').toLowerCase()));
+    let suffix = 1;
+    while (usernameSet.has(finalUsername) && (!user || user.username?.toLowerCase() !== finalUsername)) {
+      finalUsername = `${username}${suffix}`;
+      suffix++;
+    }
+
+    if (user) {
+      // update existing
+      user.name = name;
+      user.username = finalUsername;
+      user.email = email;
+      user.role = role;
+      if (password && password.length >= 6) {
+        user.passwordHash = (typeof auth.hashPassword === 'function') ? auth.hashPassword(password) : simpleHash(password);
+        user.lastPasswordChange = new Date().toISOString();
+      }
+      user.updatedAt = new Date().toISOString();
+    } else {
+      if (!password || password.length < 6) return alert('Please provide a password of 6+ characters for new user');
+      const newUser = {
+        id: 'USER-' + Date.now() + '-' + Math.floor(Math.random()*9999),
+        name,
+        username: finalUsername,
+        email,
+        passwordHash: (typeof auth.hashPassword === 'function') ? auth.hashPassword(password) : simpleHash(password),
+        role,
+        joinedAt: new Date().toISOString(),
+        suspended: false
+      };
+      state.users.push(newUser);
+    }
+
+    html.remove();
+    renderTable();
+  };
+}
+
+/* delete user */
+async function deleteUser(id) {
+  if (!confirm('Delete this user? This action cannot be undone.')) return;
+  state.users = state.users.filter(u => u.id !== id);
+  renderTable();
+}
+
+/* reset password modal */
+function showResetModal(user) {
+  const html = document.createElement('div');
+  html.className = 'modal-backdrop';
+  html.innerHTML = `
+    <div class="modal">
+      <h3>Reset Password — ${escapeHtml(user.name)}</h3>
+      <div style="margin-top:12px">
+        <input id="r_pw" class="input" placeholder="New password (6+ chars)"/>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button id="r_cancel" class="btn ghost">Cancel</button>
+          <button id="r_save" class="btn">Reset Password</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(html);
+  document.getElementById('r_cancel').onclick = () => html.remove();
+  document.getElementById('r_save').onclick = async () => {
+    const p = document.getElementById('r_pw').value;
+    if (!p || p.length < 6) return alert('Password too short');
+    user.passwordHash = (typeof auth.hashPassword === 'function') ? auth.hashPassword(p) : simpleHash(p);
+    user.lastPasswordChange = new Date().toISOString();
+    renderTable();
+    html.remove();
+    alert('Password reset locally. Click Save Changes to persist.');
+  };
+}
+
+/* promote/demote */
+function promoteUser(id) {
+  const user = state.users.find(u => u.id === id);
+  if (!user) return;
+  // cycle roles: staff -> junior_admin -> super_admin
+  if (user.role === 'staff') user.role = 'junior_admin';
+  else if (user.role === 'junior_admin') user.role = 'super_admin';
+  else if (user.role === 'sales_rep') user.role = 'junior_admin';
+  else if (user.role === 'super_admin') {
+    // demote to staff
+    if (!confirm('User is super_admin. Demote to junior_admin?')) return;
+    user.role = 'junior_admin';
+  }
+  renderTable();
+}
+
+/* validate email */
+function validateEmail(e){ return /\S+@\S+\.\S+/.test(e); }
+
+/* save users.json using DB.save (downloads updated file) */
+async function saveUsers() {
+  await ready();
+  try {
+    await DB.save('users.json', state.users);
+    // Optionally update config.superAdmins (keep config synced)
+    // Write config.json if we have super_admins
+    const superAdmins = state.users.filter(u => u.role === 'super_admin').map(u => ({ id: 'ADMIN-' + Math.floor(Math.random()*9999), name:u.name, email:u.email, role:'super_admin', createdAt:u.joinedAt || new Date().toISOString() }));
+    if (superAdmins.length) {
+      const cfg = state.config || {};
+      cfg.superAdmins = superAdmins;
+      await DB.save('config.json', cfg);
+      state.config = cfg;
+    }
+    alert('Saved users.json (download triggered). To publish: replace /data/users.json on server with this file.');
+  } catch (err) {
+    console.error('Save failed', err);
+    alert('Save failed: ' + err.message);
+  }
+}
+
+/* import users.json from local file (replace state.users) */
+function importUsersFile() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const text = await f.text();
+    try {
+      const data = JSON.parse(text);
+      if (!Array.isArray(data)) return alert('Invalid users.json file');
+      state.users = data;
+      renderTable();
+      alert('Imported users.json successfully (local only). Click Save Changes to download updated file.');
+    } catch (err) {
+      alert('Invalid JSON: ' + err.message);
+    }
+  };
+  input.click();
+}
+
+/* export CSV from filtered table */
+function exportCSV() {
+  const rows = Array.from(document.querySelectorAll('#staffTable tbody tr'));
+  if (!rows.length) return alert('No rows to export');
+  const csv = [['name','username','email','role','joinedAt']];
+  rows.forEach(r => {
+    const cols = r.querySelectorAll('td');
+    const name = cols[1].querySelector('div')?.textContent?.trim() || '';
+    const username = cols[1].querySelectorAll('div')[1]?.textContent?.trim().replace('@','') || '';
+    const email = cols[2].textContent.trim();
+    const role = cols[3].textContent.trim();
+    const joined = cols[4].textContent.trim();
+    csv.push([name, username, email, role, joined]);
+  });
+  const blob = new Blob([csv.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'staff-export.csv'; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* simple hash fallback */
+function simpleHash(s) { let h=0; for (let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i); h|=0;} return 'sb_'+Math.abs(h).toString(36); }
+
+/* ---------- Event wiring ---------- */
+document.getElementById('btnRefresh').addEventListener('click', loadAll);
+document.getElementById('q').addEventListener('input', renderTable);
+document.getElementById('filterRole').addEventListener('change', renderTable);
+document.getElementById('btnAdd').addEventListener('click', ()=> showStaffModal(null));
+document.getElementById('btnSave').addEventListener('click', saveUsers);
+document.getElementById('btnImport').addEventListener('click', importUsersFile);
+document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
+document.getElementById('btnDownloadUsers').addEventListener('click', saveUsers);
+document.getElementById('btnSyncAdmins').addEventListener('click', async ()=>{
+  // sync super_admin list to config.json
+  const superAdmins = state.users.filter(u=>u.role==='super_admin').map(u=>({ id:'ADMIN-'+Math.floor(Math.random()*99999), name:u.name, email:u.email, role:'super_admin', createdAt:u.joinedAt||new Date().toISOString() }));
+  state.config.superAdmins = superAdmins;
+  await DB.save('config.json', state.config);
+  alert('config.json saved with super_admin list (downloaded).');
+});
+document.getElementById('btnResetAllPW').addEventListener('click', ()=>{
+  if (!confirm('Reset all demo passwords to SafeBuy2025.? This will overwrite passwordHash for staff & sales reps in memory. Click Save Changes to persist.')) return;
+  state.users.forEach(u => {
+    if (STAFF_ROLES.includes((u.role||'').toLowerCase())) {
+      const newHash = (typeof auth.hashPassword === 'function') ? auth.hashPassword('Safebuy2025.') : simpleHash('Safebuy2025.');
+      u.passwordHash = newHash;
+      u.lastPasswordChange = new Date().toISOString();
+    }
+  });
+  renderTable();
+  alert('Demo passwords reset in-memory. Click Save Changes to persist.');
+});
+
+/* delegated actions on table (edit/delete/reset/promote) */
+document.querySelector('#staffTable tbody').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.user;
+  if (!action || !id) return;
+  const user = state.users.find(u => u.id === id);
+  if (!user) return alert('User not found');
+
+  if (action === 'edit') showStaffModal(user);
+  if (action === 'delete') { deleteUser(id); }
+  if (action === 'reset') showResetModal(user);
+  if (action === 'promote') { promoteUser(id); }
+});
+
+/* ---------- init ---------- */
+loadAll();
+
+</script>
+</body>
+</html>

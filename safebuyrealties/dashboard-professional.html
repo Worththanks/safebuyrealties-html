@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Dashboard – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+      --sb-accent: #4fffb0;
+      --sb-gold: #d4af37;
+    }
+
+    body {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-shell {
+      padding: 3rem 0 4rem;
+      flex: 1;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SIDEBAR */
+    .dashboard-sidebar {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 1.8rem 1.5rem;
+    }
+
+    .sidebar-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--sb-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-link.active {
+      background: linear-gradient(135deg, rgba(79,255,176,0.22), rgba(15,23,42,1));
+      color: #a7f3d0;
+      border: 1px solid rgba(52,211,153,0.8);
+    }
+
+    .sidebar-footer {
+      margin-top: 1.6rem;
+      font-size: 0.84rem;
+      color: var(--sb-muted);
+    }
+
+    /* MAIN */
+    .dashboard-main {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 2rem 1.8rem 2.4rem;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.6rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .header-left h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    .summary-role {
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .summary-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.86);
+      background: rgba(24,20,3,0.9);
+      font-size: 0.8rem;
+      color: #fef9c3;
+    }
+
+    .summary-id code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.78rem;
+    }
+
+    .header-left p {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      margin-top: 0.5rem;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.7rem;
+    }
+
+    @media (max-width: 780px) {
+      .header-right {
+        align-items: flex-start;
+      }
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #4fffb0, #0f172a 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: 2px solid rgba(148,163,184,0.85);
+    }
+
+    .btn-ghost-sm {
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: #9ca3af;
+    }
+
+    /* ASSIGNED PROPERTIES */
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.1rem;
+    }
+
+    .section-heading span {
+      font-size: 0.86rem;
+      color: var(--sb-muted);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .property-card {
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid var(--sb-border);
+      padding: 1.2rem 1rem 1.3rem;
+      font-size: 0.9rem;
+    }
+
+    .property-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .property-meta {
+      font-size: 0.82rem;
+      color: var(--sb-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .property-meta span {
+      display: inline-block;
+    }
+
+    .property-meta span.price {
+      font-weight: 600;
+      color: #facc15;
+    }
+
+    .property-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(52,211,153,0.5);
+      background: rgba(22,163,74,0.12);
+      color: #bbf7d0;
+      margin-bottom: 0.8rem;
+    }
+
+    .property-docs-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--sb-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .property-docs-list {
+      font-size: 0.82rem;
+      color: var(--sb-muted);
+      margin-bottom: 0.8rem;
+      padding-left: 1rem;
+    }
+
+    .property-docs-list li {
+      margin-bottom: 0.18rem;
+    }
+
+    .property-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .btn-view {
+      border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-view:hover {
+      border-color: var(--sb-accent);
+    }
+
+    .empty-state {
+      border-radius: 16px;
+      border: 1px dashed #374151;
+      padding: 1.6rem 1.3rem;
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      text-align: center;
+      background: rgba(2,6,23,0.7);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <!-- DASHBOARD -->
+  <main class="dashboard-shell">
+    <div class="container dashboard-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-badge">Account</div>
+        <h3>Professional Console</h3>
+
+        <a href="setting-dashboard-professional.html" class="sidebar-link">
+          <span>Profile &amp; KYC</span>
+          <span>›</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <span>Verification Status</span>
+          <span>•</span>
+        </a>
+        <a href="dashboard-professional.html" class="sidebar-link active">
+          <span>Assigned Properties</span>
+          <span id="assignedCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <span>Notifications</span>
+          <span>3</span>
+        </a>
+        <a href="setting-dashboard-professional.html" class="sidebar-link">
+          <span>Settings</span>
+          <span>⚙</span>
+        </a>
+        <a href="login.html" class="sidebar-link">
+          <span>Logout</span>
+          <span>⇦</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="dashboard-main">
+        <header class="header-bar">
+          <div class="header-left">
+            <h1 id="proNameDisplay">Professional</h1>
+            <div class="summary-row">
+              <span class="summary-role" id="proRoleDisplay">ROLE: —</span>
+              <span class="summary-id">
+                Pro ID:
+                <code id="proIdDisplay">SBR-XXXX-XXX-XXXX</code>
+              </span>
+            </div>
+            <p>
+              These properties are currently assigned to you for verification, documentation, or advisory.
+            </p>
+          </div>
+
+          <div class="header-right">
+            <div class="avatar" id="avatarCircle">PR</div>
+            <button class="btn-ghost-sm" type="button" id="editProfileBtn">Edit Profile</button>
+          </div>
+        </header>
+
+        <section>
+          <div class="section-heading">
+            <h2>Assigned Properties</h2>
+            <span id="assignedSummary">No properties assigned yet.</span>
+          </div>
+
+          <div id="propertiesContainer">
+            <!-- Cards or empty state will be injected here -->
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+   <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const PRO_PROFILE_KEY = 'sb_pro_profile';
+    const PRO_ID_KEY = 'sb_pro_id';
+    const ASSIGNED_KEY = 'sb_assigned_properties';
+
+    function initialsFromName(name) {
+      if (!name) return 'PR';
+      const parts = name.trim().split(' ');
+      const first = parts[0] || '';
+      const last = parts[1] || '';
+      const combo = (first[0] || '') + (last[0] || '');
+      return (combo || first[0] || 'P').toUpperCase();
+    }
+
+    // Documents required per profession for the Bourdillon default property
+    function getRoleDocs(role) {
+      const r = (role || '').toLowerCase();
+
+      if (r.includes('lawyer')) {
+        return [
+          'Title search report on Bourdillon, Ikoyi property (Land Registry)',
+          'Review of existing Deed of Assignment / Certificate of Occupancy',
+          'Draft Contract of Sale with special clauses for high-value assets',
+          'Legal opinion on encumbrances, litigation risk, and proper parties',
+          'Guidance on Governor’s Consent / perfection of title (where applicable)'
+        ];
+      }
+
+      if (r.includes('surveyor')) {
+        return [
+          'Verification of registered survey plan against site coordinates',
+          'Re-confirmation of beacons, boundaries, and offsets on Bourdillon axis',
+          'Brief site inspection notes on topography and access roads',
+          'Report on overlaps, excisions, or government acquisitions (if any)',
+          'Confirmation of plot size consistency with title documents'
+        ];
+      }
+
+      if (r.includes('valuer')) {
+        return [
+          'Full valuation report for market value (forced sale & open market)',
+          'Breakdown of comparables for Bourdillon, Ikoyi high-end apartments',
+          'Rental yield analysis and projected ROI for HNI investors',
+          'Condition assessment and depreciation commentary (if applicable)',
+          'Summary suitable for bank / mortgage or investment memos'
+        ];
+      }
+
+      if (r.includes('realtor') || r.includes('agent')) {
+        return [
+          'On-ground inspection notes with photo/video evidence',
+          'Client viewing schedule and feedback log for this apartment',
+          'Summary of potential buyer profile and negotiation range',
+          'Report on access, parking, service charge and building management',
+          'Red-flag checklist for clients (noise, traffic, restrictions, etc.)'
+        ];
+      }
+
+      if (r.includes('architect')) {
+        return [
+          'Assessment of building layout, ventilation, and natural lighting',
+          'Basic space efficiency review for luxury apartment living',
+          'Recommendations for interior reconfiguration or upgrades (if any)',
+          'Quick compliance check with Lagos planning standards (high-level)',
+          'Ideas to improve value perception for premium buyers'
+        ];
+      }
+
+      if (r.includes('engineer')) {
+        return [
+          'Structural integrity quick review based on visible elements',
+          'Notes on building services (power, water, drainage, lifts, etc.)',
+          'Red flags on structural or maintenance concerns (if observed)',
+          'High-level recommendation on long-term durability and upkeep',
+          'Summary suitable for technical advisory to HNI buyers'
+        ];
+      }
+
+      // Fallback (general professional)
+      return [
+        'Independent review of core property documents provided on Safe Buy',
+        'Short professional opinion on risk and suitability for HNI buyers',
+        'Key questions you recommend buyers should ask before closing',
+        'Any red flags or concerns specific to Bourdillon, Ikoyi corridor',
+        'Clear, written recommendation: Proceed / Proceed with caution / Do not proceed'
+      ];
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+
+
+      // Load profile
+      let profile = null;
+      try {
+        const raw = localStorage.getItem(PRO_PROFILE_KEY) || sessionStorage.getItem(PRO_PROFILE_KEY);
+        profile = raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        profile = null;
+      }
+
+      const proId = localStorage.getItem(PRO_ID_KEY);
+
+      const nameEl = document.getElementById('proNameDisplay');
+      const roleEl = document.getElementById('proRoleDisplay');
+      const avatarEl = document.getElementById('avatarCircle');
+      const proIdEl = document.getElementById('proIdDisplay');
+
+      if (profile) {
+        const fullName = profile.fullName || 'Professional User';
+
+        if (nameEl) nameEl.textContent = fullName;
+
+        if (roleEl) {
+          const roleLabel = profile.profession
+            ? `ROLE: ${profile.profession.toUpperCase()}`
+            : 'ROLE: PROFESSIONAL';
+          roleEl.textContent = roleLabel;
+        }
+
+        if (avatarEl) avatarEl.textContent = initialsFromName(fullName);
+      } else {
+        if (nameEl) nameEl.textContent = 'Professional User';
+        if (roleEl) roleEl.textContent = 'ROLE: PROFESSIONAL';
+      }
+
+      if (proId && proIdEl) {
+        proIdEl.textContent = proId;
+      }
+
+            // Replace "Login" in navbar with professional name when available
+      const loginLink = document.querySelector('.nav-links .nav-link[href="login.html"]');
+      if (loginLink) {
+        if (profile && profile.fullName) {
+          const firstName = profile.fullName.trim().split(' ')[0] || 'Account';
+          loginLink.textContent = firstName;
+          loginLink.href = 'setting-dashboard-professional.html';
+        } else {
+          loginLink.textContent = 'Login';
+          loginLink.href = 'login.html';
+        }
+      }
+
+
+      // Assigned properties (with default Bourdillon apartment)
+      const rawAssigned = localStorage.getItem(ASSIGNED_KEY);
+      let assigned = [];
+      try {
+        assigned = rawAssigned ? JSON.parse(rawAssigned) : [];
+      } catch (e) {
+        assigned = [];
+      }
+
+      // If no assigned properties yet, auto-add Bourdillon default for every professional
+      if (!Array.isArray(assigned) || assigned.length === 0) {
+        const defaultBourdillon = {
+          id: 'BOURDILLON-001',
+          title: '5-Bedroom Luxury Apartment',
+          location: 'Bourdillon, Ikoyi, Lagos',
+          price: '₦850,000,000',
+          reference: 'SBR-IKY-BOU-001',
+          status: 'Awaiting Your Professional Input',
+          isDefaultBourdillon: true
+        };
+        assigned = [defaultBourdillon];
+        localStorage.setItem(ASSIGNED_KEY, JSON.stringify(assigned));
+      }
+
+      const assignedCountEl = document.getElementById('assignedCount');
+      const assignedSummaryEl = document.getElementById('assignedSummary');
+      const container = document.getElementById('propertiesContainer');
+
+      const count = Array.isArray(assigned) ? assigned.length : 0;
+      if (assignedCountEl) assignedCountEl.textContent = count;
+
+      const roleForDocs = profile && profile.profession ? profile.profession : '';
+
+      if (!Array.isArray(assigned) || assigned.length === 0) {
+        if (assignedSummaryEl) assignedSummaryEl.textContent = 'No properties assigned yet.';
+        container.innerHTML = `
+          <div class="empty-state">
+            No properties have been assigned to you yet. Once the Safe Buy team allocates
+            files to your console, they will appear here with status and actions.
+          </div>
+        `;
+      } else {
+        if (assignedSummaryEl) {
+          assignedSummaryEl.textContent = `${assigned.length} propert${assigned.length === 1 ? 'y' : 'ies'} assigned to you.`;
+        }
+
+        const cardsHtml = assigned.map(function (prop) {
+          const isBourdillon = !!prop.isDefaultBourdillon;
+          const docs = isBourdillon ? getRoleDocs(roleForDocs) : [];
+
+          return `
+            <article class="property-card">
+              <h3>${prop.title || 'Untitled Property'}</h3>
+              <div class="property-meta">
+                <span>${prop.location || 'Location not specified'}</span><br/>
+                <span>Ref: ${prop.reference || 'N/A'}</span><br/>
+                ${prop.price ? `<span class="price">${prop.price}</span>` : ''}
+              </div>
+              <div class="property-status">
+                <span>${prop.status || 'Pending Review'}</span>
+              </div>
+
+              ${
+                isBourdillon
+                  ? `
+              <div class="property-docs">
+                <div class="property-docs-title">
+                  What Safe Buy needs from you ${roleForDocs ? `as ${roleForDocs}` : ''}:
+                </div>
+                <ul class="property-docs-list">
+                  ${docs.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+              </div>
+              `
+                  : ''
+              }
+
+              <div class="property-actions">
+                <button type="button" class="btn-view" onclick="window.location.href='property-bourdillon-ikoyi.html'">
+                  View Details
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.innerHTML = `<div class="properties-grid">${cardsHtml}</div>`;
+      }
+
+      // Edit Profile → settings page
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      if (editProfileBtn) {
+        editProfileBtn.addEventListener('click', function () {
+          window.location.href = 'setting-dashboard-professional.html';
+        });
+      }
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

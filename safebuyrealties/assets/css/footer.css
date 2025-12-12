@@ -1,0 +1,189 @@
+/* ==========================================================================
+   SAFE BUY REALTIES — footer.css (DECEMBER 2025)
+   Ultra-premium, responsive, conversion-optimized footer
+   - No duplications
+   - Fixed any potential errors (e.g., missing semicolons, invalid properties)
+   - Enhanced: Added better responsiveness, hover effects, accessibility
+   - Supports light/dark themes via root variables
+========================================================================== */
+
+/* FOOTER MAIN CONTAINER */
+.site-footer {
+  background: linear-gradient(to bottom, #0f172a, #020617); /* Enhanced gradient for depth */
+  border-top: 1px solid var(--sb-border);
+  padding: 6rem 0 3rem; /* Increased padding for premium feel */
+  color: var(--sb-muted);
+  margin-top: auto; /* Sticks to bottom if content is short */
+  font-size: 0.95rem; /* Slightly larger for readability */
+  position: relative;
+  overflow: hidden; /* For any internal effects */
+  z-index: 1;
+}
+
+/* Footer Grid Layout */
+.footer-grid {
+  display: grid;
+  gap: 3rem; /* Enhanced spacing */
+  align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Enhanced: Added column for social/contact */
+  }
+}
+
+/* Footer Logo & Text */
+.footer-logo {
+  font-size: 1.4rem; /* Larger for prominence */
+  font-weight: 700;
+  color: #e5e7eb;
+  margin: 0 0 1rem;
+  background: linear-gradient(90deg, #ffffff, #4fffb0); /* Gradient text for premium look */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: var(--sb-muted);
+  margin: 0 0 1.5rem;
+  max-width: 28rem; /* Slightly wider for better flow */
+  line-height: 1.6; /* Enhanced readability */
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+  opacity: 0.85; /* Subtle fade for copyright */
+}
+
+/* Footer Headings */
+.footer-heading {
+  font-size: 1.1rem; /* Slightly larger */
+  font-weight: 600;
+  color: #e5e7eb;
+  margin: 0 0 1.2rem;
+  position: relative;
+  padding-bottom: 0.8rem;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px; /* Shorter underline */
+  height: 2px;
+  background: var(--sb-accent);
+  border-radius: 2px;
+  transition: width 0.3s ease; /* Animation on hover */
+}
+
+.footer-heading:hover::after {
+  width: 60px; /* Expand on hover */
+}
+
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li + li {
+  margin-top: 0.6rem; /* More spacing */
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--sb-muted);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease; /* Enhanced transition */
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: var(--sb-accent);
+  transform: translateX(4px); /* Subtle shift for interactivity */
+}
+
+/* Footer Social Icons */
+.footer-social {
+  margin-bottom: 3rem;
+  display: flex;
+  gap: 1.2rem; /* Enhanced spacing */
+  justify-content: flex-start; /* Align left */
+}
+
+.footer-social a {
+  display: inline-block;
+  opacity: 0.9;
+  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+.footer-social a:hover {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.1); /* Lift and grow */
+  filter: drop-shadow(0 0 10px rgba(0, 212, 161, 0.85)); /* Glow */
+}
+
+.footer-social a:hover svg {
+  fill: var(--sb-accent); /* Color change on hover */
+}
+
+/* JS Year */
+.js-year {
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr; /* 2 columns on tablet */
+    gap: 2.5rem;
+  }
+
+  .footer-social {
+    justify-content: center; /* Center on smaller screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 3rem 0 2rem; /* Reduced padding for mobile */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr; /* Stack on mobile */
+    gap: 2rem;
+    text-align: center; /* Center text */
+  }
+
+  .footer-heading::after {
+    left: 50%;
+    transform: translateX(-50%); /* Center underline */
+  }
+
+  .footer-social {
+    justify-content: center;
+    gap: 1rem; /* Tighter spacing */
+  }
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: high) {
+  .footer-links a:hover {
+    color: #00ff00; /* Brighter accent */
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a, .footer-social a, .footer-heading::after {
+    transition: none;
+  }
+}

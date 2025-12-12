@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Settings — Safe Buy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+      --sb-accent: #00d4a1;
+      --sb-gold: #d4af37;
+      --sb-success: #22c55e;
+    }
+
+    body {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-shell { padding: 3rem 0 4rem; flex: 1; }
+    .dashboard-layout { display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 960px) { .dashboard-layout { grid-template-columns: 1fr; } }
+
+    /* SIDEBAR */
+    .dashboard-sidebar {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 2rem 1.5rem;
+    }
+    .sidebar-badge { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sb-muted); margin-bottom: 0.5rem; }
+    .dashboard-sidebar h3 { font-size: 1.3rem; margin-bottom: 1.8rem; }
+    .sidebar-link {
+      display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem;
+      border-radius: 14px; text-decoration: none; color: var(--sb-muted); font-size: 0.95rem; margin-bottom: 0.4rem;
+      transition: all 0.3s ease;
+    }
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(0,212,161,0.15); color: #a7f3d0; border: 1px solid rgba(0,212,161,0.6);
+    }
+
+    /* MAIN */
+    .dashboard-main {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 3rem;
+    }
+    .dashboard-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .dashboard-title h1 { font-size: 2.6rem; margin: 0; }
+    .badge-role {
+      padding: 0.5rem 1.2rem; border-radius: 999px; border: 1px solid var(--sb-accent);
+      background: rgba(0,212,161,0.15); font-size: 0.9rem; font-weight: 600; color: var(--sb-accent);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .avatar-circle {
+      width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--sb-accent), var(--sb-gold));
+      color: black; display: grid; place-items: center; font-weight: 900; font-size: 1.8rem;
+      border: 4px solid rgba(244,196,48,0.4);
+    }
+
+    .profile-card {
+      background: var(--sb-card); border-radius: 28px; padding: 3rem; border: 1px solid var(--sb-border);
+    }
+    .profile-card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;
+    }
+    .profile-card-header h2 { font-size: 2rem; margin: 0; }
+    .profile-card-header p { font-size: 1rem; color: var(--sb-muted); margin: 0.6rem 0 0; }
+
+    .profile-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+    }
+    .profile-field {
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .profile-field label {
+      font-size: 0.98rem; font-weight: 600; color: var(--sb-text);
+    }
+    .profile-field input,
+    .profile-field textarea {
+      border-radius: 18px; border: 1px solid var(--sb-border); background: #020617;
+      color: var(--sb-text); padding: 1.1rem 1.3rem; font-size: 1rem; outline: none;
+      transition: all 0.3s ease;
+    }
+    .profile-field input:focus,
+    .profile-field textarea:focus {
+      border-color: var(--sb-accent); box-shadow: 0 0 0 4px rgba(0,212,161,0.2);
+    }
+    .profile-field textarea { min-height: 120px; resize: vertical; }
+
+    .profile-actions {
+      display: flex; justify-content: flex-end; gap: 1.2rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1rem 2rem; border-radius: 999px; font-weight: 600; cursor: pointer;
+      transition: all 0.3s ease; font-size: 1rem;
+    }
+    .btn-secondary { background: transparent; color: var(--sb-text); border: 1px solid var(--sb-border); }
+    .btn-primary { background: var(--sb-accent); color: black; border: none; }
+    .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,161,0.3); }
+
+    .success-banner {
+      background: rgba(34,197,94,0.15); border: 2px solid var(--sb-success); color: var(--sb-success);
+      border-radius: 20px; padding: 1.5rem; text-align: center; margin-bottom: 2rem;
+      display: none; font-weight: 600;
+    }
+    .success-banner.show { display: block; animation: fadeIn 0.6s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <main class="dashboard-shell">
+    <div class="dashboard-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-badge">Account</div>
+        <h3>Buyer Console</h3>
+
+        <a href="setting-dashboard-buyer.html" class="sidebar-link active">
+          <i class="fas fa-user-cog"></i> My Profile
+        </a>
+        <a href="dashboard-buyer.html" class="sidebar-link">
+          <i class="fas fa-home"></i> My Properties <span class="badge" id="propertyCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i class="fas fa-bell"></i> Notifications <span class="badge">3</span>
+        </a>
+        <a href="buyer-account-access.html" class="sidebar-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+
+        <div class="sidebar-footer" style="margin-top:2.5rem; font-size:0.9rem; color:var(--sb-muted);">
+          Keep your profile updated so we can serve you better.
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <section class="dashboard-main">
+        <div class="dashboard-header">
+          <div class="dashboard-title">
+            <h1 id="welcomeName">Buyer Settings</h1>
+            <p>Update your details. All data is securely stored and used to personalize your property journey.</p>
+            <div class="badge-role">ROLE: BUYER</div>
+          </div>
+          <div>
+            <div class="avatar-circle" id="avatarCircle">BY</div>
+          </div>
+        </div>
+
+        <!-- Success Banner -->
+        <div class="success-banner" id="successBanner">
+          <i class="fas fa-check-circle"></i> Profile updated successfully!
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div>
+              <h2>Personal & Contact Information</h2>
+              <p>All fields auto-filled from your purchase & KYC. Edit as needed.</p>
+            </div>
+            <button class="btn btn-secondary" id="resetBtn">Reset Form</button>
+          </div>
+
+          <form id="buyerProfileForm">
+            <div class="profile-grid">
+              <div class="profile-field">
+                <label for="buyerFullName">Full Legal Name *</label>
+                <input type="text" id="buyerFullName" placeholder="Chinedu Okeke" required />
+              </div>
+              <div class="profile-field">
+                <label for="buyerEmail">Email Address *</label>
+                <input type="email" id="buyerEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="profile-field">
+                <label for="buyerPhone">Phone Number *</label>
+                <input type="tel" id="buyerPhone" placeholder="+234 803 000 0000" required />
+              </div>
+              <div class="profile-field">
+                <label for="buyerAddress">Residential Address</label>
+                <input type="text" id="buyerAddress" placeholder="No. 12 Admiralty Way, Lekki" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerOccupation">Occupation</label>
+                <input type="text" id="buyerOccupation" placeholder="e.g. Tech Entrepreneur" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerBvn">BVN (Optional)</label>
+                <input type="text" id="buyerBvn" maxlength="11" placeholder="22123456789" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerKin">Next of Kin</label>
+                <input type="text" id="buyerKin" placeholder="Aisha Okeke (Sister)" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerBudget">Target Budget</label>
+                <input type="text" id="buyerBudget" placeholder="₦850,000,000" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerLocations">Preferred Locations</label>
+                <input type="text" id="buyerLocations" placeholder="Ikoyi, VI, Lekki Phase 1" />
+              </div>
+              <div class="profile-field">
+                <label for="buyerTimeline">Purchase Timeline</label>
+                <input type="text" id="buyerTimeline" placeholder="30–60 days" />
+              </div>
+              <div class="profile-field" style="grid-column:1/-1;">
+                <label for="buyerNotes">Additional Notes / Non-Negotiables</label>
+                <textarea id="buyerNotes" rows="5" placeholder="e.g. Must have ocean view, 2 parking spaces, low service charge..."></textarea>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save as Draft</button>
+              <button type="submit" class="btn btn-primary">Save & Update Profile</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    const PROFILE_KEY = 'sb_buyer_profile';
+
+    function initials(name) {
+      if (!name) return 'BY';
+      return name.trim().split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+    }
+
+    function showSuccess() {
+      const banner = document.getElementById('successBanner');
+      banner.classList.add('show');
+      setTimeout(() => banner.classList.remove('show'), 5000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const buyerInfo = JSON.parse(localStorage.getItem('buyer_info') || '{}');
+      const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const savedProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+
+      const profile = { ...userData, ...buyerInfo, ...savedProfile };
+
+      // Auto-fill
+      document.getElementById('buyerFullName').value = profile.fullName || profile.name || '';
+      document.getElementById('buyerEmail').value = profile.email || '';
+      document.getElementById('buyerPhone').value = profile.phone || '';
+      document.getElementById('buyerAddress').value = profile.address || '';
+      document.getElementById('buyerOccupation').value = profile.occupation || '';
+      document.getElementById('buyerBvn').value = profile.bvn || '';
+      document.getElementById('buyerKin').value = profile.kin?.name ? `${profile.kin.name} (${profile.kin.relationship || ''})`.trim() : '';
+      document.getElementById('buyerBudget').value = profile.budget || '';
+      document.getElementById('buyerLocations').value = profile.locations || '';
+      document.getElementById('buyerTimeline').value = profile.timeline || '';
+      document.getElementById('buyerNotes').value = profile.notes || '';
+
+      // Header & Avatar
+      const fullName = profile.fullName || profile.name || 'Buyer';
+      document.getElementById('welcomeName').textContent = fullName;
+      document.getElementById('avatarCircle').textContent = initials(fullName);
+
+      // Navbar injection
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name: fullName, avatar: initials(fullName) }
+      }));
+
+      // Property count
+      const props = JSON.parse(localStorage.getItem('sb_buyer_properties') || '[]');
+      document.getElementById('propertyCount').textContent = props.length;
+
+      // Save profile
+      const form = document.getElementById('buyerProfileForm');
+      form.onsubmit = (e) => {
+        e.preventDefault();
+
+        const updated = {
+          fullName: document.getElementById('buyerFullName').value.trim(),
+          email: document.getElementById('buyerEmail').value.trim(),
+          phone: document.getElementById('buyerPhone').value.trim(),
+          address: document.getElementById('buyerAddress').value.trim(),
+          occupation: document.getElementById('buyerOccupation').value.trim(),
+          bvn: document.getElementById('buyerBvn').value.trim(),
+          kin: {
+            name: document.getElementById('buyerKin').value.split(' (')[0]?.trim() || '',
+            relationship: document.getElementById('buyerKin').value.match(/\((.*?)\)/)?.[1] || ''
+          },
+          budget: document.getElementById('buyerBudget').value.trim(),
+          locations: document.getElementById('buyerLocations').value.trim(),
+          timeline: document.getElementById('buyerTimeline').value.trim(),
+          notes: document.getElementById('buyerNotes').value.trim()
+        };
+
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+        localStorage.setItem('user_data', JSON.stringify(updated));
+
+        showSuccess();
+
+        document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+          detail: { name: updated.fullName, avatar: initials(updated.fullName) }
+        }));
+      };
+
+      document.getElementById('saveDraftBtn').onclick = () => form.dispatchEvent(new Event('submit'));
+
+      document.getElementById('resetBtn').onclick = () => {
+        if (confirm('Reset all fields to original data?')) {
+          localStorage.removeItem(PROFILE_KEY);
+          location.reload();
+        }
+      };
+    });
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

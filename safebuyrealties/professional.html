@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Setup – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-accent: #4fffb0;
+      --sb-border: #1f2937;
+    }
+
+    body {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      padding: 5rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.4rem;
+    }
+
+    .page-header p {
+      color: var(--sb-muted);
+      max-width: 640px;
+      margin: 0.9rem auto 0;
+    }
+
+    .badge-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.8);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 0.9rem;
+      color: var(--sb-muted);
+    }
+
+    .layout {
+      padding-bottom: 4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 2.4rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      border-radius: 24px;
+      padding: 2.1rem 2rem;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: radial-gradient(circle at top left, rgba(79,255,176,0.16), rgba(15,23,42,0.96));
+      box-shadow: 0 24px 55px rgba(0,0,0,0.6);
+    }
+
+    .info-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-card p {
+      font-size: 0.92rem;
+      color: var(--sb-muted);
+    }
+
+    .info-list {
+      margin-top: 1.4rem;
+      display: grid;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(74,222,128,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: #4ade80;
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      border-radius: 24px;
+      padding: 2.1rem 2rem;
+      border: 1px solid var(--sb-border);
+      background: var(--sb-card);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.7);
+    }
+
+    .form-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card p {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.3rem 1.6rem;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group label {
+      font-weight: 500;
+    }
+
+    .form-group small {
+      font-size: 0.78rem;
+      color: var(--sb-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border-radius: 14px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--sb-text);
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.5);
+    }
+
+    .full-row {
+      grid-column: 1 / -1;
+    }
+
+    .upload-box {
+      border-radius: 16px;
+      border: 1px dashed rgba(148,163,184,0.9);
+      padding: 1.2rem 1rem;
+      background: rgba(15,23,42,0.95);
+      font-size: 0.85rem;
+      color: var(--sb-muted);
+    }
+
+    .upload-box strong {
+      color: var(--sb-text);
+    }
+
+    .btn-row {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      padding: 0.8rem 1.4rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      background: var(--sb-accent);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(34,197,94,0.65);
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <div class="badge-step">Step 2 · Professional Profile &amp; KYC</div>
+      <h1>Set up your professional console</h1>
+      <p>
+        Select your profession, complete your profile, and upload key certifications.
+        We will generate a unique Safe Buy Professional ID that follows you across the platform.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="layout">
+    <div class="container grid">
+      <!-- LEFT: INFO -->
+      <article class="info-card">
+        <h2>Why we need these details</h2>
+        <p>
+          Safe Buy uses a dual-layer verification model. Your professional profile helps us
+          match you with high-quality cases and protect buyers and sellers from fraud.
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">ID</div>
+            <div>
+              <strong>Unique Professional ID</strong>
+              <p>
+                Generated from your name, profession, and signup history. This ID can be
+                used at login and whenever you speak with the Safe Buy team.
+              </p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">KYC</div>
+            <div>
+              <strong>Certifications &amp; Registry Numbers</strong>
+              <p>
+                Upload clear certificates and registry IDs (NBA, NIESV, NIA, NSE, etc.)
+                so our team can complete your internal verification.
+              </p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">TX</div>
+            <div>
+              <strong>Traceable Transaction History</strong>
+              <p>
+                Once active, your Professional ID will be attached to properties, reports,
+                and documents you work on within Safe Buy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT: FORM -->
+      <article class="form-card">
+        <h2>Professional Details</h2>
+        <p>Fill in the details below. You can always update them later from your dashboard.</p>
+
+        <form id="proForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" required placeholder="Surname Firstname Middlename" />
+            </div>
+
+            <div class="form-group">
+              <label for="profession">Profession</label>
+              <select id="profession" required>
+                <option value="">Select profession</option>
+                <option value="Lawyer">Lawyer</option>
+                <option value="Surveyor">Surveyor</option>
+                <option value="Valuer">Valuer</option>
+                <option value="Realtor/Agent">Realtor / Agent</option>
+                <option value="Architect">Architect</option>
+                <option value="Engineer">Engineer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Professional Email</label>
+              <input type="email" id="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number (WhatsApp preferred)</label>
+              <input type="tel" id="phone" required placeholder="+234..." />
+            </div>
+
+            <div class="form-group">
+              <label for="experience">Years of Experience</label>
+              <input type="number" id="experience" min="0" max="60" required placeholder="e.g. 5" />
+            </div>
+
+            <div class="form-group">
+              <label for="practiceArea">Primary Practice Area</label>
+              <input type="text" id="practiceArea" required placeholder="e.g. Property law, Valuation, Structural design" />
+            </div>
+
+            <div class="form-group full-row">
+              <label for="officeAddress">Office Address</label>
+              <input type="text" id="officeAddress" required placeholder="Full office address (with city and state)" />
+            </div>
+
+            <div class="form-group full-row">
+              <label for="bio">Short Professional Bio</label>
+              <textarea id="bio" placeholder="Describe how you work, specialties, locations, and typical clients."></textarea>
+            </div>
+
+            <div class="form-group full-row">
+              <label for="certUploads">Upload Certifications (Demo)</label>
+              <div class="upload-box">
+                <p>
+                  <strong>Upload clear scans of your core certifications.</strong><br />
+                  Accepted: PDF, JPG, PNG. You can select multiple files.
+                </p>
+                <input
+                  type="file"
+                  id="certUploads"
+                  multiple
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  style="margin-top:0.65rem;"
+                />
+                <small>
+                  Demo note: Files are not sent to a server yet. We only keep basic
+                  information in your browser.
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-outline" id="saveDraftBtn">Save Draft</button>
+            <button type="submit" class="btn-primary">Update Profile &amp; Continue</button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const ACCOUNT_KEY = 'sb_account';
+    const PRO_PROFILE_KEY = 'sb_pro_profile';
+    const PRO_ID_KEY = 'sb_pro_id';
+
+    function generateProfessionalId(profile) {
+      const namePart = (profile.fullName || 'PRO')
+        .split(' ')[0]
+        .toUpperCase()
+        .replace(/[^A-Z]/g, '')
+        .slice(0, 3) || 'PRO';
+
+      const rolePart = (profile.profession || 'GEN')
+        .toUpperCase()
+        .replace(/[^A-Z]/g, '')
+        .slice(0, 3) || 'GEN';
+
+      // tiny "site history" marker using createdAt or now
+      let createdAt = null;
+      try {
+        const accountRaw = localStorage.getItem(ACCOUNT_KEY);
+        const account = accountRaw ? JSON.parse(accountRaw) : null;
+        createdAt = account && account.createdAt ? new Date(account.createdAt).getTime() : Date.now();
+      } catch (e) {
+        createdAt = Date.now();
+      }
+
+      const timeSeed = createdAt.toString(36).toUpperCase(); // stable-ish
+      const randSeed = Math.floor(Math.random() * 9999).toString().padStart(4, '0');
+
+      // Example: SBR-LAW-EST-LO7Q1Q-4839
+      return `SBR-${rolePart}-${namePart}-${timeSeed}-${randSeed}`;
+    }
+
+    function loadAccount() {
+      try {
+        const raw = sessionStorage.getItem(ACCOUNT_KEY) || localStorage.getItem(ACCOUNT_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadProProfile() {
+      try {
+        const raw = localStorage.getItem(PRO_PROFILE_KEY) || sessionStorage.getItem(PRO_PROFILE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hydrateFromAccount() {
+      const acc = loadAccount();
+      if (!acc) return;
+
+      const nameEl = document.getElementById('fullName');
+      const emailEl = document.getElementById('email');
+
+      if (acc.fullName && nameEl && !nameEl.value) nameEl.value = acc.fullName;
+      if (acc.email && emailEl && !emailEl.value) emailEl.value = acc.email;
+    }
+
+    function hydrateFromProfile() {
+      const profile = loadProProfile();
+      if (!profile) return;
+
+      document.getElementById('fullName').value = profile.fullName || '';
+      document.getElementById('profession').value = profile.profession || '';
+      document.getElementById('email').value = profile.email || '';
+      document.getElementById('phone').value = profile.phone || '';
+      document.getElementById('experience').value = profile.experience || '';
+      document.getElementById('practiceArea').value = profile.practiceArea || '';
+      document.getElementById('officeAddress').value = profile.officeAddress || '';
+      document.getElementById('bio').value = profile.bio || '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // basic guard – if not logged in as professional, you can redirect if you want
+      const role = sessionStorage.getItem('sb_role');
+      if (role && role !== 'professional') {
+        // window.location.href = 'index.html';
+      }
+
+      hydrateFromAccount();
+      hydrateFromProfile();
+
+      const form = document.getElementById('proForm');
+      const saveDraftBtn = document.getElementById('saveDraftBtn');
+
+      saveDraftBtn.addEventListener('click', function () {
+        const profile = {
+          fullName: document.getElementById('fullName').value.trim(),
+          profession: document.getElementById('profession').value,
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          experience: document.getElementById('experience').value.trim(),
+          practiceArea: document.getElementById('practiceArea').value.trim(),
+          officeAddress: document.getElementById('officeAddress').value.trim(),
+          bio: document.getElementById('bio').value.trim(),
+        };
+
+        localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(profile));
+        sessionStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(profile));
+        alert('Draft saved on this device.');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const profile = {
+          fullName: document.getElementById('fullName').value.trim(),
+          profession: document.getElementById('profession').value,
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          experience: document.getElementById('experience').value.trim(),
+          practiceArea: document.getElementById('practiceArea').value.trim(),
+          officeAddress: document.getElementById('officeAddress').value.trim(),
+          bio: document.getElementById('bio').value.trim()
+        };
+
+        if (!profile.fullName || !profile.profession || !profile.email || !profile.phone) {
+          alert('Please fill all required fields: name, profession, email, phone.');
+          return;
+        }
+
+        let proId = localStorage.getItem(PRO_ID_KEY);
+        if (!proId) {
+          proId = generateProfessionalId(profile);
+          localStorage.setItem(PRO_ID_KEY, proId);
+        }
+
+        profile.professionalId = proId;
+
+        localStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(profile));
+        sessionStorage.setItem(PRO_PROFILE_KEY, JSON.stringify(profile));
+
+        window.location.href = 'dashboard-professional.html';
+      });
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

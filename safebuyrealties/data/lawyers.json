@@ -1,0 +1,112 @@
+[
+  {
+    "proId": "SBR-LAW-GLDR25A7-001",
+    "name": "Femi Adisa-Isikalu",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Managing Partner",
+    "phone": "+234 803 000 1001",
+    "email": "femi.adisa-isikalu@goldrushpartners.com",
+    "staffNumber": "001",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-002",
+    "name": "Isoken Adisa-Isikalu",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Managing Partner",
+    "phone": "+234 803 000 1002",
+    "email": "isoken.adisa-isikalu@goldrushpartners.com",
+    "staffNumber": "002",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-003",
+    "name": "Akin Olatunji",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Partner",
+    "phone": "+234 803 000 1003",
+    "email": "akin.olatunji@goldrushpartners.com",
+    "staffNumber": "003",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-004",
+    "name": "Chidinma Eze",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Senior Associate",
+    "phone": "+234 803 000 1004",
+    "email": "chidinma.eze@goldrushpartners.com",
+    "staffNumber": "004",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-005",
+    "name": "Tunde Adebayo",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Associate",
+    "phone": "+234 803 000 1005",
+    "email": "tunde.adebayo@goldrushpartners.com",
+    "staffNumber": "005",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-006",
+    "name": "Amaka Nwosu",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Senior Associate",
+    "phone": "+234 803 000 1006",
+    "email": "amaka.nwosu@goldrushpartners.com",
+    "staffNumber": "006",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-007",
+    "name": "Victor Okonkwo",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Partner",
+    "phone": "+234 803 000 1007",
+    "email": "victor.okonkwo@goldrushpartners.com",
+    "staffNumber": "007",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-008",
+    "name": "Fatima Yusuf",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Associate",
+    "phone": "+234 803 000 1008",
+    "email": "fatima.yusuf@goldrushpartners.com",
+    "staffNumber": "008",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-009",
+    "name": "Emeka Ibeh",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Senior Associate",
+    "phone": "+234 803 000 1009",
+    "email": "emeka.ibeh@goldrushpartners.com",
+    "staffNumber": "009",
+    "yearJoined": 2025
+  },
+  {
+    "proId": "SBR-LAW-GLDR25A7-010",
+    "name": "Chioma Okafor",
+    "firm": "Goldrush Partners LP",
+    "firmCode": "GLDR25A7",
+    "role": "Associate",
+    "phone": "+234 803 000 1010",
+    "email": "chioma.okafor@goldrushpartners.com",
+    "staffNumber": "010",
+    "yearJoined": 2025
+  }
+]

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Listings – Safe Buy Realties</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  <style>
+    .property-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:32px; padding:20px 0; }
+    .property-card { background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:0.3s; }
+    .property-card:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,212,161,0.15); }
+    .property-image { position:relative; height:240px; background:#ccc center/cover no-repeat; }
+    .status-badge { position:absolute; top:16px; left:16px; padding:8px 16px; border-radius:50px; color:white; font-weight:700; font-size:0.9rem; }
+    .verified { background:#00d4a1; }
+    .under-offer { background:#ffba00; }
+    .sold { background:#e74c3c; }
+    .pending { background:#8b5cf6; }
+    .property-body { padding:24px; text-align:center; }
+    .property-body h3 { margin:0 0 8px; font-size:1.4rem; color:#0f3d2e; }
+    .property-location { color:#00a07a; font-weight:600; }
+    .property-price { font-size:1.8rem; font-weight:800; color:#00d4a1; margin:12px 0; }
+    .property-meta { color:#666; font-size:0.95rem; margin-bottom:16px; }
+    .btn-secondary { background:#e6f9f3; color:#00a07a; padding:12px 24px; border:none; border-radius:50px; font-weight:600; cursor:pointer; transition:0.3s; }
+    .btn-secondary:hover { background:#00d4a1; color:white; }
+    .sold .property-price { color:#e74c3c; text-decoration:line-through; }
+
+    
+    
+
+    
+    
+  </style>
+</head>
+<body>
+
+ <!-- NAVBAR - Complete with dropdown -->
+  <div id="navbar"></div>
+
+
+
+
+  
+  <!-- PAGE HEADER -->
+  <section class="section soft-bg">
+    <div class="container section-header">
+      <h1>All Verified Property Listings</h1>
+      <p>Browse 1200+ carefully screened properties across Lagos & Abuja • Updated daily</p>
+    </div>
+  </section>
+
+  <!-- PROPERTY GRID – 30 PROPERTIES -->
+  <section class="section">
+    <div class="container">
+      <div class="property-grid">
+
+        <!-- 1 Under Offer Ikoyi -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/5-bedroom-oceanview-bourdillon/ikoyioceanviewhero.jpg');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>5-Bedroom Luxury Apartment</h3>
+            <p class="property-location">Bourdillon, Ikoyi</p>
+            <p class="property-price">₦850,000,000</p>
+            <a href="property-bourdillon-ikoyi.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 2 Verified Lekki -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/4-bedroom-terrace-bq/4-bedroom-terrace-duplex.jpg');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>4-Bedroom Terrace Duplex + BQ</h3>
+            <p class="property-location">Lekki Phase 1</p>
+            <p class="property-price">₦195,000,000</p>
+            <p class="property-meta">C of O • Fully Serviced • Swimming Pool</p>
+            <a href="property-1.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 3 Sold Banana Island -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/7-bedroom-waterfront-mansion/banana-island-mansion.jpg');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>7-Bedroom Waterfront Mansion</h3>
+            <p class="property-location">Banana Island</p>
+            <p class="property-price">₦2,800,000,000</p>
+            <a href="property-3.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 4 Verified Maitama -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/5-bedroom-oceanview-bourdillon/Ocean-view terrace1.jpg');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>6-Bedroom Ambassadorial Residence</h3>
+            <p class="property-location">Maitama, Abuja</p>
+            <p class="property-price">₦1,200,000,000</p>
+            <a href="property-4.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 5 Verified Victoria Island -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/5-bedroom-oceanview-bourdillon/driveway-and-parking-1.jpg');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>12-Floor Commercial Tower</h3>
+            <p class="property-location">Akin Adesola, VI</p>
+            <p class="property-price">₦3,500,000,000</p>
+            <a href="property-5.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 6 Under Offer Asokoro -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/5-bedroom-oceanview-bourdillon/front-elevation-2.jpg');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>4-Bedroom Penthouse</h3>
+            <p class="property-location">Asokoro, Abuja</p>
+            <p class="property-price">₦520,000,000</p>
+            <a href="property-6.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- FULL 30 PROPERTIES (Copy from here) -->
+        <!-- 7 Verified Ajah Land -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ajah-land.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>648 sqm Dry Land</h3>
+            <p class="property-location">Lekki-Epe, Ajah</p>
+            <p class="property-price">₦78,000,000</p>
+            <a href="property-7.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 8 Sold Magodo -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/magodo-duplex.webp');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>5-Bedroom Detached Duplex</h3>
+            <p class="property-location">Magodo GRA</p>
+            <p class="property-price">₦280,000,000</p>
+            <a href="property-8.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 9 Verified Ikeja -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ikeja-serviced.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>Brand New Serviced Apartment</h3>
+            <p class="property-location">Opebi, Ikeja</p>
+            <p class="property-price">₦110,000,000</p>
+            <a href="property-9.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 10 Under Offer Port Harcourt -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ph-old-gra.webp');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>5-Bedroom Detached House</h3>
+            <p class="property-location">Old GRA, Port Harcourt</p>
+            <p class="property-price">₦350,000,000</p>
+            <a href="property-10.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 11 Verified Lekki -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/lekki-phase2-duplex.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>5-Bedroom Semi-Detached Duplex</h3>
+            <p class="property-location">Lekki Phase 2, Lagos</p>
+            <p class="property-price">₦220,000,000</p>
+            <a href="property-11.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 12 Sold Wuse -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/wuse-apartment.webp');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>3-Bedroom Apartment</h3>
+            <p class="property-location">Wuse Zone 4, Abuja</p>
+            <p class="property-price">₦180,000,000</p>
+            <a href="property-12.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 13 Pending Review Victoria Island -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/vi-office.webp');">
+            <span class="status-badge pending">Pending Review</span>
+          </div>
+          <div class="property-body">
+            <h3>Office Space in High-Rise</h3>
+            <p class="property-location">Victoria Island, Lagos</p>
+            <p class="property-price">₦1,000,000,000</p>
+            <a href="property-13.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 14 Verified Ajah -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ajah-mini-estate.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>Mini Estate Plot</h3>
+            <p class="property-location">Ajah, Lagos</p>
+            <p class="property-price">₦45,000,000</p>
+            <a href="property-14.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 15 Under Offer Maitama -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/maitama-land.webp');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>Prime Land in Diplomatic Zone</h3>
+            <p class="property-location">Maitama, Abuja</p>
+            <p class="property-price">₦900,000,000</p>
+            <a href="property-15.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 16 Sold Ikoyi -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/ikoyi-townhouse.webp');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>4-Bedroom Townhouse</h3>
+            <p class="property-location">Ikoyi, Lagos</p>
+            <p class="property-price">₦450,000,000</p>
+            <a href="property-16.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 17 Verified Ikeja -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ikeja-commercial.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>Office Complex</h3>
+            <p class="property-location">Ikeja GRA, Lagos</p>
+            <p class="property-price">₦650,000,000</p>
+            <a href="property-17.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 18 Pending Review Asokoro -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/asokoro-villa.webp');">
+            <span class="status-badge pending">Pending Review</span>
+          </div>
+          <div class="property-body">
+            <h3>Luxury Villa</h3>
+            <p class="property-location">Asokoro, Abuja</p>
+            <p class="property-price">₦1,500,000,000</p>
+            <a href="property-18.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 19 Verified Lekki -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/lekki-apartment.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>3-Bedroom Apartment</h3>
+            <p class="property-location">Lekki, Lagos</p>
+            <p class="property-price">₦150,000,000</p>
+            <a href="property-19.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 20 Under Offer Banana Island -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/banana-island-plot.webp');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>Prime Waterfront Plot</h3>
+            <p class="property-location">Banana Island, Lagos</p>
+            <p class="property-price">₦1,800,000,000</p>
+            <a href="property-20.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 21 Sold Wuse -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/wuse-duplex.webp');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>5-Bedroom Duplex</h3>
+            <p class="property-location">Wuse, Abuja</p>
+            <p class="property-price">₦400,000,000</p>
+            <a href="property-21.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 22 Verified Magodo -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/magodo-land.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>500 sqm Residential Land</h3>
+            <p class="property-location">Magodo, Lagos</p>
+            <p class="property-price">₦100,000,000</p>
+            <a href="property-22.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 23 Pending Review Port Harcourt -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ph-commercial.webp');">
+            <span class="status-badge pending">Pending Review</span>
+          </div>
+          <div class="property-body">
+            <h3>Commercial Building</h3>
+            <p class="property-location">Trans Amadi, Port Harcourt</p>
+            <p class="property-price">₦600,000,000</p>
+            <a href="property-23.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 24 Verified Asokoro -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/asokoro-apartment.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>3-Bedroom Luxury Apartment</h3>
+            <p class="property-location">Asokoro, Abuja</p>
+            <p class="property-price">₦250,000,000</p>
+            <a href="property-24.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 25 Under Offer Lekki -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/lekki-commercial.webp');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>Retail Shop Space</h3>
+            <p class="property-location">Lekki, Lagos</p>
+            <p class="property-price">₦300,000,000</p>
+            <a href="property-25.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 26 Sold Maitama -->
+        <article class="property-card sold">
+          <div class="property-image" style="background-image:url('assets/images/properties/maitama-villa.webp');">
+            <span class="status-badge sold">Sold</span>
+          </div>
+          <div class="property-body">
+            <h3>Luxury Villa</h3>
+            <p class="property-location">Maitama, Abuja</p>
+            <p class="property-price">₦1,000,000,000</p>
+            <a href="property-26.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 27 Verified Ikoyi -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ikoyi-land.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>Prime Land</h3>
+            <p class="property-location">Ikoyi, Lagos</p>
+            <p class="property-price">₦2,000,000,000</p>
+            <a href="property-27.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 28 Pending Review Wuse -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/wuse-commercial.webp');">
+            <span class="status-badge pending">Pending Review</span>
+          </div>
+          <div class="property-body">
+            <h3>Office Complex</h3>
+            <p class="property-location">Wuse, Abuja</p>
+            <p class="property-price">₦800,000,000</p>
+            <a href="property-28.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 29 Verified Ajah -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ajah-duplex.webp');">
+            <span class="status-badge verified">Verified</span>
+          </div>
+          <div class="property-body">
+            <h3>4-Bedroom Duplex</h3>
+            <p class="property-location">Ajah, Lagos</p>
+            <p class="property-price">₦140,000,000</p>
+            <a href="property-29.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+        <!-- 30 Under Offer Port Harcourt -->
+        <article class="property-card">
+          <div class="property-image" style="background-image:url('assets/images/properties/ph-apartment.webp');">
+            <span class="status-badge under-offer">Under Offer</span>
+          </div>
+          <div class="property-body">
+            <h3>3-Bedroom Apartment</h3>
+            <p class="property-location">GRA Phase 2, Port Harcourt</p>
+            <p class="property-price">₦120,000,000</p>
+            <a href="property-30.html" class="btn-secondary">View Details</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+ <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

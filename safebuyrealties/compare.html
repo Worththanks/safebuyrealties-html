@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Comparison — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --success: #22c55e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-header {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(135deg, rgba(0,212,161,0.1), transparent);
+    }
+    .compare-header h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .compare-header p {
+      color: var(--muted);
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 1.5rem auto 0;
+    }
+
+    .compare-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .compare-table-wrapper {
+      overflow-x: auto;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1000px;
+    }
+
+    th, td {
+      padding: 1.8rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(0,212,161,0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .property-col {
+      width: 25%;
+      vertical-align: top;
+    }
+
+    .property-card {
+      background: rgba(30,41,59,0.6);
+      border-radius: 20px;
+      overflow: hidden;
+      height: 100%;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .property-card:nth-child(2) { animation-delay: 0.2s; }
+    .property-card:nth-child(3) { animation-delay: 0.4s; }
+    .property-card:nth-child(4) { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .property-image {
+      height: 200px;
+      background: #333 center/cover no-repeat;
+      position: relative;
+    }
+    .property-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    }
+
+    .property-title {
+      font-size: 1.5rem; font-weight: 700; margin: 1rem 0 0.5rem;
+      color: var(--gold);
+    }
+    .property-location {
+      color: var(--muted); font-size: 1rem; margin-bottom: 1rem;
+    }
+    .property-price {
+      font-size: 2rem; font-weight: 800; color: var(--gold); margin: 1rem 0;
+    }
+
+    .feature-row {
+      background: rgba(15,23,42,0.6);
+      transition: all 0.3s ease;
+    }
+    .feature-row:hover {
+      background: rgba(0,212,161,0.1);
+      transform: translateX(10px);
+    }
+    .feature-label {
+      font-weight: 600; color: var(--accent);
+    }
+
+    .back-btn {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: var(--accent);
+      color: black; padding: 1rem 2rem;
+      border-radius: 999px; font-weight: 700;
+      box-shadow: 0 15px 40px rgba(0,212,161,0.4);
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    .back-btn:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 25px 60px rgba(0,212,161,0.6);
+    }
+
+    .empty-state {
+      text-align: center; padding: 6rem 2rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="compare-header">
+    <h1>Property Comparison</h1>
+    <p>Compare up to 4 properties side by side — price, features, location, and escrow status.</p>
+  </div>
+
+  <div class="compare-container">
+    <div class="compare-table-wrapper">
+      <table id="compareTable">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th colspan="4">Properties</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <i class="fas fa-balance-scale fa-5x" style="color:var(--accent);margin-bottom:2rem;"></i>
+      <h2>No Properties to Compare</h2>
+      <p>Go back and add at least 2 properties to compare.</p>
+      <a href="saved-properties.html" class="btn btn-primary" style="margin-top:2rem;">
+        Back to Saved Properties
+      </a>
+    </div>
+  </div>
+
+  <a href="saved-properties.html" class="back-btn">
+    Back to Saved
+  </a>
+
+  <div id="footer"></div>
+
+  <script>
+    const COMPARE_KEY = 'sb_compare_list';
+    const SAVED_KEY = 'sb_saved_properties';
+
+    function formatPrice(num) {
+      return '₦' + Number(num || 0).toLocaleString('en-NG');
+    }
+
+    function renderComparison() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ids = [];
+      urlParams.forEach((value, key) => {
+        if (key === 'id') ids.push(value);
+      });
+
+      if (ids.length < 2) {
+        document.getElementById('emptyState').style.display = 'block';
+        document.querySelector('.compare-table-wrapper').style.display = 'none';
+        return;
+      }
+
+      // Confetti for 3+ properties
+      if (ids.length >= 3) {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ['#00d4a1', '#f4c430', '#22c55e']
+        });
+      }
+
+      const allSaved = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+      const properties = ids.map(id => allSaved.find(p => p.id === id)).filter(Boolean);
+
+      if (properties.length === 0) {
+        document.getElementById('emptyState').style.display = 'block';
+        return;
+      }
+
+      const tableBody = document.getElementById('compareBody');
+      tableBody.innerHTML = '';
+
+      // Header Row
+      const headerRow = document.createElement('tr');
+      headerRow.innerHTML = `<td><strong>Property</strong></td>`;
+      properties.forEach(prop => {
+        headerRow.innerHTML += `
+          <td class="property-col">
+            <div class="property-card">
+              <div class="property-image" style="background-image:url('${prop.image || 'assets/images/default.jpg'}')"></div>
+              <div style="padding:1.5rem;">
+                <div class="property-title">${prop.title || 'Property'}</div>
+                <div class="property-location">${prop.location || 'Lagos'}</div>
+                <div class="property-price">${formatPrice(prop.price)}</div>
+              </div>
+            </div>
+          </td>
+        `;
+      });
+      tableBody.appendChild(headerRow);
+
+      // Feature Rows
+      const features = [
+        { label: 'Price', key: 'price', format: formatPrice },
+        { label: 'Location', key: 'location' },
+        { label: 'Bedrooms', key: 'bedrooms', fallback: 'N/A' },
+        { label: 'Bathrooms', key: 'bathrooms', fallback: 'N/A' },
+        { label: 'Size (sqm)', key: 'size', fallback: 'N/A' },
+        { label: 'Year Built', key: 'year', fallback: 'N/A' },
+        { label: 'Status', key: 'statusText', badge: true },
+        { label: 'Service Package', key: 'servicePackage' },
+        { label: 'Escrow Agent', key: 'escrowAgent' },
+        { label: 'Purchased On', key: 'purchasedAt' },
+      ];
+
+      features.forEach(feat => {
+        const row = document.createElement('tr');
+        row.className = 'feature-row';
+        row.innerHTML = `<td class="feature-label">${feat.label}</td>`;
+
+        properties.forEach(prop => {
+          let value = prop[feat.key] || feat.fallback || '—';
+          if (feat.format) value = feat.format(value);
+          if (feat.badge && value !== '—') {
+            value = `<span style="padding:0.5rem 1rem;border-radius:999px;background:rgba(0,212,161,0.2);color:var(--accent);font-weight:600;">${value}</span>`;
+          }
+          row.innerHTML += `<td>${value}</td>`;
+        });
+        tableBody.appendChild(row);
+      });
+
+      // Action Row
+      const actionRow = document.createElement('tr');
+      actionRow.innerHTML = `<td><strong>Actions</strong></td>`;
+      properties.forEach(prop => {
+        actionRow.innerHTML += `
+          <td>
+            <button class="btn btn-primary" onclick="viewProperty('${prop.id}')">View Details</button>
+            <button class="btn btn-outline" onclick="makeOffer('${prop.id}')">Make Offer</button>
+          </td>
+        `;
+      });
+      tableBody.appendChild(actionRow);
+    }
+
+    function viewProperty(id) {
+      window.location.href = `/property.html?id=${id}`;
+    }
+
+    function makeOffer(id) {
+      alert(`Opening offer form for property ${id}...`);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderComparison();
+
+      // Navbar injection
+      const user = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const buyer = JSON.parse(localStorage.getItem('buyer_info') || '{}');
+      const name = user.name || buyer.name || 'Buyer';
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name, avatar: name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2) }
+      }));
+    });
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

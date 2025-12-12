@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Settings – Safe Buy Realties</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+  <!-- Your Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" /> 
+  <style>
+    :root {
+      --sb-bg: #020617;
+      --sb-bg-soft: #0b1220;
+      --sb-card: #0f172a;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+      --sb-border: #1f2937;
+      --sb-accent: #4fffb0;
+    }
+
+    body {
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-shell {
+      padding: 3rem 0 4rem;
+      flex: 1;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dashboard-sidebar {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 1.8rem 1.5rem;
+    }
+
+    .sidebar-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sb-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-sidebar h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--sb-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-link.active {
+      background: linear-gradient(135deg, rgba(79,255,176,0.22), rgba(15,23,42,1));
+      color: #a7f3d0;
+      border: 1px solid rgba(52,211,153,0.8);
+    }
+
+    .sidebar-footer {
+      margin-top: 1.6rem;
+      font-size: 0.84rem;
+      color: var(--sb-muted);
+    }
+
+    /* MAIN */
+    .dashboard-main {
+      background: var(--sb-bg-soft);
+      border-radius: 24px;
+      border: 1px solid var(--sb-border);
+      padding: 2rem 1.8rem 2.4rem;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    @media (max-width: 780px) {
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .dashboard-title h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .dashboard-title p {
+      font-size: 0.9rem;
+      color: var(--sb-muted);
+      max-width: 32rem;
+    }
+
+    .badge-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.5rem;
+    }
+
+    .dashboard-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .dashboard-meta {
+        align-items: flex-start;
+      }
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #4fffb0, #0f172a 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: 2px solid rgba(148,163,184,0.9);
+    }
+
+    .pill-status {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(52,211,153,0.5);
+      background: rgba(22,163,74,0.12);
+      color: #bbf7d0;
+    }
+
+    /* PROFILE CARD */
+    .profile-card {
+      background: #020617;
+      border-radius: 20px;
+      border: 1px solid var(--sb-border);
+      padding: 1.8rem 1.6rem;
+    }
+
+    .profile-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .profile-card-header h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-card-header p {
+      font-size: 0.86rem;
+      color: var(--sb-muted);
+    }
+
+    .btn-ghost-sm {
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: #9ca3af;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .profile-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .profile-field label {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .profile-field input,
+    .profile-field textarea {
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--sb-text);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .profile-field input:focus,
+    .profile-field textarea:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.5);
+    }
+
+    .profile-field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .profile-note {
+      font-size: 0.78rem;
+      color: var(--sb-muted);
+      margin-top: 0.8rem;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .btn-secondary-sm {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid #4b5563;
+      background: transparent;
+      color: var(--sb-text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-sm {
+      border-radius: 999px;
+      padding: 0.55rem 1.4rem;
+      border: none;
+      background: var(--sb-accent);
+      color: #020617;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <!-- DASHBOARD -->
+  <main class="dashboard-shell">
+    <div class="container dashboard-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-badge">Account</div>
+        <h3>Seller / Agent Console</h3>
+
+        <a href="setting-dashboard-seller.html" class="sidebar-link active">
+          <span>My Profile</span>
+          <span>›</span>
+        </a>
+        <a href="dashboard-seller.html" class="sidebar-link">
+          <span>Active Listings</span>
+          <span>0</span>
+        </a>
+        <a href="dashboard-seller.html" class="sidebar-link">
+          <span>Pending Review</span>
+          <span>0</span>
+        </a>
+        <a href="dashboard-seller.html" class="sidebar-link">
+          <span>Sold Property(ies)</span>
+          <span>0</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <span>Notifications</span>
+          <span>3</span>
+        </a>
+        <a href="login.html" class="sidebar-link">
+          <span>Logout</span>
+          <span>⇦</span>
+        </a>
+
+        <div class="sidebar-footer">
+          Keep this profile accurate so Safe Buy and buyers can trust who is behind each listing.
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <section class="dashboard-main">
+        <div class="dashboard-header">
+          <div class="dashboard-title">
+            <h1 id="welcomeName">Seller / Agent Settings</h1>
+            <p>Update your contact details, markets and bio. This information sits behind every listing you share on Safe Buy.</p>
+            <div class="badge-role" id="roleBadge">
+              ROLE: SELLER / AGENT
+            </div>
+          </div>
+          <div class="dashboard-meta">
+            <div class="avatar-circle" id="avatarCircle">SL</div>
+            <span class="pill-status" id="profileStatus">Profile: Incomplete</span>
+          </div>
+        </div>
+
+        <section class="profile-card">
+          <div class="profile-card-header">
+            <div>
+              <h2>Profile Information</h2>
+              <p>Edit your details. Changes are saved on this device only (demo mode).</p>
+            </div>
+            <button class="btn-ghost-sm" id="resetProfile">Reset</button>
+          </div>
+
+          <form id="sellerProfileForm">
+            <div class="profile-grid">
+              <div class="profile-field">
+                <label for="sellerFullName">Full Name</label>
+                <input type="text" id="sellerFullName" placeholder="Surname Firstname Middlename" />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerEmail">Email Address</label>
+                <input type="email" id="sellerEmail" placeholder="you@example.com" />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerPhone">Phone Number</label>
+                <input type="text" id="sellerPhone" placeholder="+234..." />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerCompany">Company / Agency Name</label>
+                <input type="text" id="sellerCompany" placeholder="Your real estate company or agency (if any)" />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerOffice">Office Address</label>
+                <input type="text" id="sellerOffice" placeholder="Office address in full" />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerMarkets">Primary Markets / Locations</label>
+                <input type="text" id="sellerMarkets" placeholder="e.g. Ikoyi, Victoria Island, Lekki, Abuja" />
+              </div>
+
+              <div class="profile-field">
+                <label for="sellerExperience">Years of Experience</label>
+                <input type="number" id="sellerExperience" min="0" max="60" placeholder="e.g. 5" />
+              </div>
+
+              <div class="profile-field" style="grid-column: 1 / -1;">
+                <label for="sellerBio">Short Bio</label>
+                <textarea id="sellerBio" placeholder="Tell Safe Buy and clients how you work, what type of properties you focus on, and your style of handling inspections & negotiations."></textarea>
+              </div>
+            </div>
+
+            <div class="profile-note">
+              In a full production build, this information would sync securely to Safe Buy’s backend and appear wherever your seller ID is used.
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="btn-secondary-sm" id="saveDraft">Save Draft</button>
+              <button type="submit" class="btn-primary-sm">Save &amp; Update</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+
+   <!-- FOOTER (from shared footer.html, injected via JS) -->
+    <div id="footer"></div>
+  </main>
+
+  <script>
+    const SELL_PROFILE_KEY = 'sb_seller_profile';
+
+    function initialsFromName(name) {
+      if (!name) return 'SL';
+      const parts = name.trim().split(' ');
+      const first = parts[0] || '';
+      const last = parts[1] || '';
+      const combo = (first[0] || '') + (last[0] || '');
+      return (combo || first[0] || 'S').toUpperCase();
+    }
+
+    function updateStatusBadge() {
+      const fullName = document.getElementById('sellerFullName').value.trim();
+      const email = document.getElementById('sellerEmail').value.trim();
+      const phone = document.getElementById('sellerPhone').value.trim();
+      const statusEl = document.getElementById('profileStatus');
+
+      const hasCore = fullName && email && phone;
+      if (!statusEl) return;
+
+      if (hasCore) {
+        statusEl.textContent = 'Profile: Ready';
+        statusEl.style.background = 'rgba(22,163,74,0.25)';
+        statusEl.style.borderColor = 'rgba(52,211,153,0.8)';
+      } else {
+        statusEl.textContent = 'Profile: Incomplete';
+        statusEl.style.background = 'rgba(22,163,74,0.12)';
+        statusEl.style.borderColor = 'rgba(52,211,153,0.5)';
+      }
+    }
+
+    function applyProfileToUI(profile) {
+      const fullName = profile.fullName || 'Seller / Agent';
+      const welcomeName = document.getElementById('welcomeName');
+      const avatarCircle = document.getElementById('avatarCircle');
+
+      if (welcomeName) welcomeName.textContent = fullName;
+      if (avatarCircle) avatarCircle.textContent = initialsFromName(fullName);
+
+      document.getElementById('sellerFullName').value = profile.fullName || '';
+      document.getElementById('sellerEmail').value = profile.email || '';
+      document.getElementById('sellerPhone').value = profile.phone || '';
+      document.getElementById('sellerCompany').value = profile.company || '';
+      document.getElementById('sellerOffice').value = profile.office || '';
+      document.getElementById('sellerMarkets').value = profile.markets || '';
+      document.getElementById('sellerExperience').value = profile.experience || '';
+      document.getElementById('sellerBio').value = profile.bio || '';
+
+      updateStatusBadge();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      let profile = {};
+      try {
+        const raw = localStorage.getItem(SELL_PROFILE_KEY) || sessionStorage.getItem(SELL_PROFILE_KEY);
+        profile = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        profile = {};
+      }
+
+      applyProfileToUI(profile);
+
+  // Replace "Login" in navbar with seller name when available
+  const loginLink = document.querySelector('.nav-links .nav-link[href="login.html"]');
+  if (loginLink) {
+    if (profile && profile.fullName) {
+      const firstName = profile.fullName.trim().split(' ')[0] || 'Account';
+      loginLink.textContent = firstName;
+      loginLink.href = 'setting-dashboard-seller.html';
+    } else {
+      loginLink.textContent = 'Login';
+      loginLink.href = 'login.html';
+    }
+  }
+
+
+
+      const form = document.getElementById('sellerProfileForm');
+      const saveDraftBtn = document.getElementById('saveDraft');
+      const resetBtn = document.getElementById('resetProfile');
+
+      ['sellerFullName','sellerEmail','sellerPhone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateStatusBadge);
+      });
+
+      function saveProfile(isDraft) {
+        const newProfile = {
+          fullName: document.getElementById('sellerFullName').value.trim(),
+          email: document.getElementById('sellerEmail').value.trim(),
+          phone: document.getElementById('sellerPhone').value.trim(),
+          company: document.getElementById('sellerCompany').value.trim(),
+          office: document.getElementById('sellerOffice').value.trim(),
+          markets: document.getElementById('sellerMarkets').value.trim(),
+          experience: document.getElementById('sellerExperience').value.trim(),
+          bio: document.getElementById('sellerBio').value.trim()
+        };
+
+        localStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(newProfile));
+        sessionStorage.setItem(SELL_PROFILE_KEY, JSON.stringify(newProfile));
+        applyProfileToUI(newProfile);
+
+        if (!isDraft) {
+          alert('Profile saved and updated (demo mode).');
+        } else {
+          alert('Draft saved on this device.');
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveProfile(false);
+      });
+
+      if (saveDraftBtn) {
+        saveDraftBtn.addEventListener('click', function () {
+          saveProfile(true);
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (confirm('Reset profile on this device?')) {
+            localStorage.removeItem(SELL_PROFILE_KEY);
+            sessionStorage.removeItem(SELL_PROFILE_KEY);
+            applyProfileToUI({});
+          }
+        });
+      }
+    });
+  </script>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

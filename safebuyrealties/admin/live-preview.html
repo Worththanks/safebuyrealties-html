@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Site View — SafeBuy Realties</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --accent: #00d4a1;
+ --gold: #f4c430;
+ --dark: #0f172a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #000; overflow: hidden; height: 100vh; }
+
+    .admin-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,212,161,0.3);
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: white;
+    }
+
+    .admin-avatar {
+      width: 45px; height: 45px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: black;
+    }
+
+    .admin-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .admin-role {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-dashboard {
+      background: linear-gradient(135deg, var(--accent), #00e6b0);
+      color: black;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-dashboard:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,212,161,0.6);
+    }
+
+    .site-frame {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - 70px);
+      border: none;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- UNIVERSAL ADMIN BAR -->
+  <div class="admin-bar">
+    <div class="admin-info">
+      <div class="admin-avatar" id="avatar">SA</div>
+      <div>
+        <div class="admin-name" id="adminName">Loading...</div>
+        <div class="admin-role" id="adminRole">Staff Portal</div>
+      </div>
+    </div>
+    <button class="btn-dashboard" onclick="goToDashboard()">
+      <i class="fas fa-tachometer-alt"></i>
+      <span id="adminRole">My Dashboard</span>
+    </button>
+  </div>
+
+  <!-- LIVE SITE -->
+  <iframe src="../index.html" class="site-frame" title="SafeBuy Realties Live Site"></iframe>
+
+<script>
+// Read login session from staff-portal.html
+const session = JSON.parse(sessionStorage.getItem('safebuy_staff_session') || '{}');
+
+if (!session.username) {
+  alert("Access denied. Please log in.");
+  window.location.href = '/staff-portal.html';
+  throw new Error("No session");
+}
+
+// Show staff name + role
+document.getElementById('adminName').textContent = session.fullName || session.username;
+document.getElementById('avatar').textContent = 
+  (session.fullName || session.username).split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+
+document.getElementById('adminRole').textContent = 
+  session.role === 'superadmin' ? 'Super Administrator' :
+  session.role === 'junioradmin' ? 'Junior Administrator' :
+  'Staff Member';
+
+// Confetti
+confetti({
+  particleCount: 150,
+  spread: 70,
+  origin: { y: 0.6 },
+  colors: ['#00d4a1', '#f4c430', '#a78bfa']
+});
+
+// DYNAMIC REDIRECT — GOES TO CORRECT DASHBOARD
+function goToDashboard() {
+  const map = {
+    superadmin:  'super-dashboard.html',
+    junioradmin: 'junior-dashboard.html',
+    staff:       'staff-dashboard.html'
+  };
+  
+  const path = map[session.role] || 'staff-dashboard.html';
+  window.location.href = path;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard — SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-wrapper {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      max-width: 1480px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    @media (max-width: 1024px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; padding: 1rem; }
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .sidebar-header h2 { font-size: 1.6rem; margin: 1rem 0 0.5rem; }
+    .sidebar-header p { color: var(--muted); font-size: 0.95rem; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      border-radius: 16px; color: var(--muted); text-decoration: none;
+      font-weight: 500; transition: all 0.3s ease; margin-bottom: 0.5rem;
+    }
+    .sidebar-link i { font-size: 1.3rem; width: 24px; }
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(0,212,161,0.12); color: var(--accent);
+      border: 1px solid rgba(0,212,161,0.3);
+    }
+    .sidebar-link .badge {
+      margin-left: auto; background: var(--accent); color: black;
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;
+    }
+    .sidebar-stats {
+      background: rgba(30,41,59,0.6); border-radius: 16px; padding: 1.2rem;
+      text-align: center; margin-top: 2rem; border: 1px solid var(--border);
+    }
+    .sidebar-stats h4 { font-size: 1rem; margin: 0 0 0.6rem; }
+    .sidebar-stats span { font-size: 2rem; font-weight: 700; color: var(--gold); }
+
+    /* MAIN */
+    .main-content {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--border);
+    }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .page-header h1 {
+      font-size: 2.8rem; margin: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .avatar-large {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900;
+      color: black; border: 5px solid rgba(244,196,48,0.4);
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin: 3rem 0;
+    }
+    .stat-card {
+      background: rgba(30,41,59,0.6); border-radius: 20px; padding: 1.8rem;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .stat-card h3 { font-size: 2.4rem; margin: 0; color: var(--accent); }
+    .stat-card p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .section-title {
+      font-size: 1.8rem; margin: 3rem 0 1.5rem; color: var(--text);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-title i { color: var(--accent); }
+
+    .properties-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+    .property-card {
+      background: rgba(15,23,42,0.8); border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border); transition: all 0.4s ease;
+    }
+    .property-card:hover {
+      transform: translateY(-12px); box-shadow: 0 30px 80px rgba(0,212,161,0.25);
+    }
+    .property-image {
+      height: 220px; background: #1e293b center/cover no-repeat; position: relative;
+    }
+    .property-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.8));
+    }
+    .property-content { padding: 1.8rem; }
+    .property-content h3 { font-size: 1.4rem; margin: 0 0 0.8rem; }
+    .property-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .property-price { font-size: 2rem; font-weight: 800; color: var(--gold); margin: 1rem 0; }
+    .property-status {
+      display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.2rem;
+      border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+    }
+    .status-active { background: rgba(0,212,161,0.2); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pending { background: rgba(251,146,60,0.2); color: var(--warning); border: 1px solid var(--warning); }
+    .status-sold { background: rgba(34,197,94,0.2); color: var(--success); border: 1px solid var(--success); }
+
+    .property-actions {
+      display: flex; gap: 1rem; margin-top: 1.8rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.8rem 1.8rem; border-radius: 999px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem; border: none;
+    }
+    .btn-primary { background: var(--accent); color: black; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn:hover { transform: translateY(-4px); }
+
+    .empty-state {
+      text-align: center; padding: 5rem 2rem; border: 2px dashed var(--border);
+      border-radius: 24px; color: var(--muted); font-size: 1.2rem;
+    }
+    .empty-state i { font-size: 4rem; margin-bottom: 1rem; color: var(--accent); }
+
+    /* FAB - Submit Property */
+    .fab {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 70px; height: 70px;
+      background: var(--accent);
+      color: black; border: none; border-radius: 50%;
+      font-size: 2rem; font-weight: 900;
+      cursor: pointer; z-index: 1000;
+      box-shadow: 0 15px 40px rgba(0,212,161,0.5);
+      transition: all 0.4s ease;
+      display: grid; place-items: center;
+    }
+    .fab:hover {
+      transform: scale(1.15) rotate(90deg);
+      box-shadow: 0 25px 60px rgba(0,212,161,0.7);
+    }
+
+    /* Submit Modal */
+    .submit-modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(12px); display: flex; align-items: center;
+      justify-content: center; z-index: 2000; opacity: 0; pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .submit-modal.open { opacity: 1; pointer-events: auto; }
+    .submit-panel {
+      background: var(--card); border-radius: 28px; width: 90%; max-width: 600px;
+      padding: 3rem; border: 1px solid var(--border);
+      animation: modalPop 0.6s ease;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .submit-panel h2 {
+      font-size: 2.2rem; margin: 0 0 1rem;
+      background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* For Firefox */
+  color: transparent;
+  letter-spacing: -0.5px;
+    }
+    .submit-form {
+      display: grid; gap: 1.5rem; margin-top: 2rem;
+    }
+    .submit-form input,
+    .submit-form textarea {
+      padding: 1.2rem; border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(30,41,59,0.6); color: var(--text); font-size: 1rem;
+    }
+    .submit-actions {
+      display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Seller Console</h2>
+        <p>Welcome back, <span id="sellerName">Seller</span></p>
+      </div>
+
+      <div class="sidebar-menu">
+        <a href="setting-dashboard-seller.html" class="sidebar-link">
+          <i class="fas fa-user-cog"></i> My Profile
+        </a>
+        <a href="#" class="sidebar-link active" data-view="active">
+          <i class="fas fa-home"></i> Active Listings <span class="badge" id="activeCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link" data-view="pending">
+          <i class="fas fa-clock"></i> Pending Review <span class="badge" id="pendingCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link" data-view="sold">
+          <i class="fas fa-check-circle"></i> Sold Properties <span class="badge" id="soldCount">0</span>
+        </a>
+        <a href="#" class="sidebar-link">
+          <i class="fas fa-bell"></i> Notifications <span class="badge">3</span>
+        </a>
+        <a href="buyer-account-access.html" class="sidebar-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+
+      <div class="sidebar-stats">
+        <h4>Total Listings</h4>
+        <span id="totalListings">0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Seller Dashboard</h1>
+          <p>Manage your listings, track status, and submit new properties for sale.</p>
+        </div>
+        <div class="avatar-large" id="sellerAvatar">SL</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="totalProperties">0</h3>
+          <p>Total Listings</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="activeProperties">0</h3>
+          <p>Active</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="pendingProperties">0</h3>
+          <p>Pending Review</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="soldProperties">0</h3>
+          <p>Sold</p>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2 id="sectionTitle">Active Listings</h2>
+      </div>
+
+      <div id="propertiesContainer" class="properties-grid"></div>
+
+      <div id="emptyState" class="empty-state">
+        <i class="fas fa-home"></i>
+        <h3>No Listings Yet</h3>
+        <p>Click the button below to submit your first property.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- FAB: Submit Property -->
+  <button class="fab" id="submitPropertyBtn" title="Submit New Property">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <!-- Submit Modal -->
+  <div class="submit-modal" id="submitModal">
+    <div class="submit-panel">
+      <h2>Submit New Property</h2>
+      <p>Fill in the details below. Our team will review and verify your listing.</p>
+      <form id="submitForm" class="submit-form">
+        <input type="text" placeholder="Property Title (e.g. 5-Bedroom Duplex)" required />
+        <input type="text" placeholder="Location (e.g. Ikoyi, Lagos)" required />
+        <input type="text" placeholder="Price (e.g. 850000000)" required />
+        <input type="url" placeholder="Image URL (optional)" />
+        <textarea placeholder="Additional details, documents, or notes..." rows="4"></textarea>
+        <div class="submit-actions">
+          <button type="button" class="btn btn-outline" id="cancelSubmit">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit for Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script>
+    const SELLER_PROPERTIES_KEY = 'sb_seller_properties';
+
+    function initials(name) {
+      if (!name) return 'SL';
+      return name.trim().split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+    }
+
+    function render() {
+      const sellerInfo = JSON.parse(localStorage.getItem('seller_info') || '{}');
+      const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
+      const name = sellerInfo.name || userData.name || 'Seller';
+
+      document.getElementById('sellerName').textContent = name.split(' ')[0];
+      document.getElementById('sellerAvatar').textContent = initials(name);
+
+      document.dispatchEvent(new CustomEvent('sb:user:loggedin', {
+        detail: { name, avatar: initials(name) }
+      }));
+
+      let properties = JSON.parse(localStorage.getItem(SELLER_PROPERTIES_KEY) || '[]');
+
+      if (properties.length === 0) {
+        properties = [{
+          id: 'SELL-001',
+          title: '5-Bedroom Luxury Apartment',
+          location: 'Bourdillon, Ikoyi',
+          price: 850000000,
+          status: 'pending',
+          statusText: 'Pending SafeBuy Review',
+          image: 'assets/images/properties/bourdillon.jpg'
+        }];
+        localStorage.setItem(SELLER_PROPERTIES_KEY, JSON.stringify(properties));
+      }
+
+      const container = document.getElementById('propertiesContainer');
+      const empty = document.getElementById('emptyState');
+
+      document.getElementById('totalProperties').textContent = properties.length;
+      document.getElementById('activeProperties').textContent = properties.filter(p => p.status === 'active').length;
+      document.getElementById('pendingProperties').textContent = properties.filter(p => p.status === 'pending').length;
+      document.getElementById('soldProperties').textContent = properties.filter(p => p.status === 'sold').length;
+
+      if (properties.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      container.innerHTML = properties.map(p => `
+        <div class="property-card">
+          <div class="property-image" style="background-image:url('${p.image || 'assets/images/default.jpg'}')"></div>
+          <div class="property-content">
+            <h3>${p.title}</h3>
+            <div class="property-meta">${p.location}</div>
+            <div class="property-price">₦${Number(p.price).toLocaleString()}</div>
+            <div class="property-status status-${p.status || 'pending'}">
+              <i class="fas fa-circle"></i> ${p.statusText || 'Pending Review'}
+            </div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick="viewListing('${p.id}')">View Details</button>
+              <button class="btn btn-outline" onclick="alert('Update form opened')">Update</button>
+              <button class="btn btn-danger" onclick="withdraw('${p.id}')">Withdraw</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function withdraw(id) {
+      if (confirm('Withdraw this listing?')) {
+        let props = JSON.parse(localStorage.getItem(SELLER_PROPERTIES_KEY) || '[]');
+        props = props.filter(p => p.id !== id);
+        localStorage.setItem(SELLER_PROPERTIES_KEY, JSON.stringify(props));
+        render();
+      }
+    }
+
+    // FAB & Modal
+    document.getElementById('submitPropertyBtn').onclick = () => {
+      document.getElementById('submitModal').classList.add('open');
+    };
+
+    document.getElementById('cancelSubmit').onclick = () => {
+      document.getElementById('submitModal').classList.remove('open');
+    };
+
+    document.getElementById('submitForm').onsubmit = (e) => {
+      e.preventDefault();
+      const title = e.target[0].value.trim();
+      const location = e.target[1].value.trim();
+      const price = Number(e.target[2].value.replace(/[^0-9]/g, '')) || 0;
+
+      if (!title || !location || price === 0) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      let properties = JSON.parse(localStorage.getItem(SELLER_PROPERTIES_KEY) || '[]');
+      properties.push({
+        id: 'SELL-' + Date.now(),
+        title,
+        location,
+        price,
+        image: e.target[3].value || 'assets/images/default.jpg',
+        status: 'pending',
+        statusText: 'Pending SafeBuy Review',
+        submittedAt: new Date().toLocaleDateString()
+      });
+
+      localStorage.setItem(SELLER_PROPERTIES_KEY, JSON.stringify(properties));
+      document.getElementById('submitModal').classList.remove('open');
+      render();
+
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#00d4a1', '#f4c430', '#22c55e']
+      });
+
+      alert('Property submitted for review! You’ll be notified when it’s live.');
+    };
+
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

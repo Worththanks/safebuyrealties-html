@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power of Attorney — Goldrush Partners LP</title>
+
+  <!-- SEO & Trust -->
+  <meta name="description" content="Sign your secure, irrevocable Power of Attorney with Goldrush Partners LP. LASRERA & NBA compliant. Digital e-signature legally binding under Nigerian law." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+
+
+<!-- PURCHASE FLOW STYLES -->
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<!-- STEP = 2 (POA) -->
+<body data-step="2">
+
+
+  <!-- MAIN PURCHASE FLOW CONTAINER -->
+  <div class="pf-container"></div>
+
+  
+  <!-- Navbar & Footer Injection Points -->
+  <div id="navbar"></div>
+
+
+  
+<!-- Page Config -->
+<script>
+  window.PurchaseFlowConfig = {
+    title: "Power of Attorney",
+    lead: "Review and execute your irrevocable Power of Attorney below.",
+    nextUrl: "/purchase-flow/buyer-info.html",
+    labels: ['Confirm','Buyer Info','POA','Services','Summary','Payment','Dashboard'],
+    step: 2 // optional — if your engine auto-detects, you can remove this
+  };
+</script>
+
+<!-- SHARED CORE: Progress + Stepper -->
+<script defer src="/assets/js/purchase-flow.js"></script>
+
+<!-- POA PAGE LOGIC (2025 Premium Edition) -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.PurchaseFlow) return console.error('Core missing');
+
+    const $ = s => document.querySelector(s);
+
+    // ==================== RESTORE STATE ====================
+    let poaAccepted = false;
+
+    try {
+      const saved = localStorage.getItem('safebuy_purchase_step_v2025');
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (data.poaAccepted) poaAccepted = data.poaAccepted;
+      }
+    } catch (e) {}
+
+    // Restore UI (checkbox)
+    if (poaAccepted) {
+      const box = $('#poa-checkbox');
+      if (box) box.checked = true;
+    }
+
+    // ==================== SAVE WHEN USER INTERACTS ====================
+    $('#poa-checkbox')?.addEventListener('change', e => {
+      poaAccepted = e.target.checked;
+
+      const saved = localStorage.getItem('safebuy_purchase_step_v2025');
+      const data = saved ? JSON.parse(saved) : {};
+      data.poaAccepted = poaAccepted;
+
+      localStorage.setItem('safebuy_purchase_step_v2025', JSON.stringify(data));
+    });
+
+    // ==================== NEXT BUTTON VALIDATION ====================
+    $('#next-btn')?.addEventListener('click', e => {
+      if (!poaAccepted) {
+        e.preventDefault();
+        alert("You must accept the Power of Attorney to proceed.");
+        return;
+      }
+      // else: let PurchaseFlow.js handle navigation
+    });
+  });
+</script>
+
+
+  <style>
+
+    :root {
+      --green: #00d4a1;
+      --dark: #0f3d2e;
+      --light: #f8fffb;
+      --gold: #d4af37;
+      --premium-gradient: linear-gradient(135deg, #00d4a1 0%, #00e6b0 40%, #d4af37 100%);
+      --soft-green: #f0fdf4;
+      --text: #042419;
+      --radius: 32px;
+      --shadow-lg: 0 35px 100px rgba(0,0,0,0.18);
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f8fffb 0%, #f0fdf4 100%);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 10px;
+    }
+
+   
+/* ULTRA-COMPACT HERO CARD – glued to the top */
+.hero-card {
+  background: white;
+  border-radius: 9px;
+  padding: 8px 12px 12px;       /* very little top padding */
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0 60px !important; /* almost no top margin */
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 7px;
+  background: var(--premium-gradient);
+  border-radius: 36px 36px 0 0;
+}
+
+.hero-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.6rem;
+  background: var(--premium-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 8px 0 12px;            /* almost no space above/below title */
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.hero-card .lead {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 760px;
+  margin: 0 auto 28px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+   /* LAW FIRM SECTION — COMPACT LUXURY VERSION */
+.law-firm {
+  background: linear-gradient(135deg, #072c06 0%, #0a3d0a 100%);
+  color: white;
+  padding: 25px 15px;          /* reduced from 80px 60px */
+  border-radius: 16px;         /* slightly smaller radius */
+  margin: 20px 0;              /* reduced vertical margin */
+  box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.law-firm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/images/management/femi.jpg') bottom/cover;
+  opacity: 0.15;               /* subtle background image so it doesn’t fight the content */
+  z-index: 0;
+}
+
+.law-firm > * {
+  position: relative;
+  z-index: 1;
+}
+
+.law-firm h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;             /* reduced from 4rem */
+  color: var(--gold);
+  margin: 0 0 16px;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.law-firm p {
+  font-size: 1.15rem;          /* slightly smaller */
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto 32px;
+}
+
+/* Lawyer card — image on the left */
+.lawyer-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;                    /* reduced gap */
+  margin: 40px 0;
+  flex-wrap: wrap;             /* stacks on small screens */
+  text-align: left;            /* align text left when next to photo */
+}
+
+.lawyer-photo {
+  width: 140px;                /* smaller photo */
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+  background: #ccc center/cover no-repeat;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  flex-shrink: 0;              /* prevents shrinking */
+}
+
+.lawyer-info h3 {
+  font-size: 1.9rem;           /* slightly smaller */
+  margin: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.lawyer-info p {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Optional: center the card on very small screens */
+@media (max-width: 600px) {
+  .lawyer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .lawyer-photo {
+    width: 120px;
+    height: 120px;
+  }
+}
+    /* POA DOCUMENT — LEGAL ELEGANCE */
+    .poa-document {
+      background: white;
+      border: 4px double #e0e0e0;
+      border-radius: 36px;
+      padding: 70px 60px;
+      margin: 60px 0;
+      text-align: justify;
+      font-size: 1.2rem;
+      line-height: 2.2;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      font-family: 'Georgia', serif;
+    }
+    .poa-document::before {
+      content: "IRREVOCABLE POWER OF ATTORNEY";
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: white;
+      padding: 18px 70px;
+      border-radius: 60px;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 4px;
+      box-shadow: 0 15px 40px rgba(212,175,55,0.5);
+      z-index: 10;
+    }
+    .poa-document p {
+      margin: 24px 0;
+    }
+    .poa-document strong {
+      color: var(--dark);
+    }
+    .poa-note {
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      border-left: 8px solid var(--gold);
+      padding: 28px;
+      border-radius: 20px;
+      margin: 40px 0;
+      font-size: 1.1rem;
+      color: #855000;
+      font-weight: 600;
+    }
+
+    /* DIGITAL SIGNATURE — LUXURY EXPERIENCE */
+    .signature-area {
+      border: 6px dashed var(--green);
+      border-radius: 40px;
+      padding: 70px 50px;
+      text-align: center;
+      margin: 80px 0;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      box-shadow: inset 0 10px 40px rgba(0,212,161,0.1);
+    }
+    .signature-area h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+    .signature-canvas {
+      border: 4px solid var(--green);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 800px;
+      height: 280px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      cursor: crosshair;
+      touch-action: none; /* required for pointer events */
+      display: block;
+    }
+    .signature-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .btn-signature {
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-clear { background: #fee2e2; color: #dc2626; border: 3px solid #fecaca; }
+    .btn-type { background: white; color: var(--green); border: 3px solid var(--green); }
+    .btn-clear:hover { background: #fecaca; }
+    .btn-type:hover { background: var(--green); color: white; }
+
+    /* FINAL CTA BUTTON */
+    .final-btn {
+      background: var(--premium-gradient);
+      color: white;
+      padding: 32px 120px;
+      font-size: 2.2rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 70px;
+      cursor: pointer;
+      box-shadow: 0 30px 90px rgba(0,212,161,0.6);
+      transition: all 0.5s ease;
+      margin: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-btn:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 45px 120px rgba(0,212,161,0.7);
+    }
+    .final-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+    .final-btn:active::after {
+      width: 300px;
+      height: 300px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-card { padding: 50px 30px; }
+      .hero-card h1 { font-size: 3rem; }
+      .law-firm { padding: 50px 30px; }
+      .lawyer-card { flex-direction: column; gap: 30px; }
+      .poa-document { padding: 40px 25px; }
+      .final-btn { font-size: 1.8rem; padding: 24px 60px; }
+    }
+  </style>
+
+    <!-- HERO CARD -->
+    <div class="hero-card">
+      <h1>Power of Attorney</h1>
+      <p class="lead">
+        Authorize our NBA-licensed law firm to perfect your title with full legal protection.
+        This document is secure, irrevocable until completion, and 100% compliant with Nigerian law.
+      </p>
+    </div>
+
+    <!-- LAW FIRM SHOWCASE -->
+    <div class="law-firm">
+      <h2>Goldrush Partners LP</h2>
+      <p>LASREA-Licensed • 1,200+ Titles Perfected in 2025 • Your Trusted Legal Partner</p>
+      <div class="lawyer-card">
+        <div class="lawyer-photo" style="background-image:url('../assets/images/lawyers/femi.jpg')" role="img" aria-label="Photo of Femi Adisa-Isikalu"></div>
+        <div class="lawyer-info">
+          <h3>Femi Adisa-Isikalu</h3>
+          <p>Senior Partner • SBR-LAW-GLDR25A7-001</p>
+          <p>Your dedicated attorney for this transaction</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================
+     IRREVOCABLE POWER OF ATTORNEY
+     FOR PROPERTY TITLE PERFECTION
+=================================== -->
+
+<div class="poa-document">
+  <h2 style="text-align:center; text-transform:uppercase;">
+    Irrevocable Power of Attorney for Property Perfection
+  </h2>
+
+  <p>
+    This Power of Attorney is made this 
+    <span id="poa-date">08th day of December 2025</span>.
+  </p>
+
+  <p>
+    I, <strong><span id="buyer-name">[Buyer’s Full Name]</span></strong> of 
+    <strong><span id="buyer-address">[Buyer’s Residential Address]</span></strong>, 
+    (hereinafter referred to as <strong>"the Buyer"</strong>) do hereby irrevocably appoint 
+    <strong>GOLDRUSH PARTNERS LP</strong> of 7 Alabi Street, Ikeja, Lagos 
+    (hereinafter referred to as <strong>"the Donee"</strong>) as my true and lawful Attorney to act for me and in my name to carry out the following:
+  </p>
+
+  <ol>
+    <li>Process and perfect the title for the property described as <strong><span id="property-description">[Property Name]</span></strong>, located at <strong><span id="property-location">[Location]</span></strong>.</li>
+    <li>Apply for and obtain the Governor’s Consent on my behalf.</li>
+    <li>Pay all required stamp duties, assessments, and registration fees.</li>
+    <li>Prepare, sign, and submit all documents required at the Land Registry.</li>
+    <li>Receive, collect, and acknowledge the Certificate of Occupancy or any title document issued in respect of the property.</li>
+  </ol>
+
+  <p>
+    <strong>AND I FURTHER DECLARE</strong> that this Power of Attorney is 
+    <strong>irrevocable</strong> until the completion of title perfection and shall be governed by the laws of the Federal Republic of Nigeria.
+  </p>
+<div class="modus-operandi">
+  <h3>Modus Operandi for Buyer</h3>
+
+  <p>The Buyer is required to complete an online Power of Attorney form as part of the documentation process.</p>
+
+  <h4 style="margin-top:20px;">Power of Attorney (Seller – Buyer Transaction)</h4>
+
+  <p>
+    BY THIS POWER OF ATTORNEY made this 
+    <span id="poa-date">08th day of December 2025</span>, 
+    I/We <strong><span id="buyer-name">[Buyer’s Full Name]</span></strong> of 
+    <strong><span id="buyer-address">[Buyer’s Residential Address]</span></strong>, 
+    (hereinafter referred to as <strong>"the Buyer"</strong>) hereby appoint 
+    <strong>Safebuy Realties Limited</strong> of No. 7 Alabi Street, Off Toyin Street, Ikeja, Lagos State 
+    (hereinafter referred to as <strong>"the Donee"</strong>) to act on our behalf and perform the following:
+  </p>
+
+  <ol>
+    <li>
+      To supervise the purchase of 
+      <strong><span id="property-description">[Property Name]</span></strong> situated at 
+      <strong><span id="property-location">[Location]</span></strong> 
+    </li>
+
+    <li>To secure and perfect all documents necessary for the purchase of the said property.</li>
+
+    <li>To receive and disburse the purchase price to the seller and/or owner of the property located at <span>[Property Address]</span>.</li>
+
+    <li>
+      The Donee shall be entitled to deduct 
+      <strong>10% brokerage/commission</strong> from source upon successful completion of the purchase of the property.
+    </li>
+
+    <li>
+      Generally, to perform all lawful acts connected with this transaction as fully as the Donor(s) could do personally.
+    </li>
+
+    <li>
+      AND I/We, hereby declare that this Power of Attorney shall be 
+      <strong>irrevocable</strong>.
+    </li>
+  </ol>
+
+  <h4 style="margin-top:30px;">Execution</h4>
+  <p>I/We have hereunto set our hand(s) and seal this day <span id="poa-date">08th day of December 2025</span>,  first above written.</p>
+
+  
+
+
+  <div class="poa-note" style="margin-top:40px; font-size:0.9rem; color:#555;">
+    This Power of Attorney is prepared by Goldrush Partners LP, a firm registered with the Corporate Affairs Commission (RC 1876542).  
+    It shall be lodged at the Lagos State Land Registry within 60 days of execution.
+  </div>
+</div>
+
+
+
+    <!-- DIGITAL SIGNATURE AREA -->
+    <div class="signature-area">
+      <h3>Your Digital Signature</h3>
+      <p>Draw your signature below or type your full legal name. Your e-signature is legally binding under the <strong>Evidence Act 2011</strong> and <strong>Electronic Transactions Act 2023</strong>.</p>
+      <canvas id="signature-canvas" class="signature-canvas" aria-label="Draw your signature" role="img"></canvas>
+      <div class="signature-buttons">
+        <button id="btn-clear" class="btn-signature btn-clear" aria-label="Clear signature">Clear Canvas</button>
+        <button id="btn-type" class="btn-signature btn-type" aria-label="Type signature">Type Name</button>
+      </div>
+      <input type="text" id="typed-name" placeholder="Enter your full legal name" style="margin-top:30px; padding:18px; width:100%; max-width:700px; border-radius:20px; border:3px solid var(--green); font-size:1.2rem;" aria-label="Type your full legal name">
+    </div>
+
+    <!-- FINAL CTA BUTTON WITH LOADING SPINNER -->
+<div style="text-align:center; margin: 40px 0;">
+  <button 
+    id="final-btn" 
+    class="final-btn" 
+    aria-label="Proceed to Select Services">
+    <i class="fas fa-feather-alt" aria-hidden="true"></i>
+    <span class="btn-text">Proceed to Select Services</span>
+    <span class="spinner" style="display:none; margin-left:10px;">
+      <i class="fas fa-spinner fa-spin"></i>
+    </span>
+  </button>
+</div>
+
+
+<script>
+document.getElementById('final-btn').addEventListener('click', function() {
+  const btn = this;
+  const btnText = btn.querySelector('.btn-text');
+  const spinner = btn.querySelector('.spinner');
+
+  // Prevent double clicks
+  if (btn.disabled) return;
+  btn.disabled = true;
+
+  // Show loading state
+  btnText.textContent = 'Saving & Redirecting...';
+  spinner.style.display = 'inline-block';
+
+  // ————————————————————————————
+  // COLLECT YOUR DATA HERE
+  // ————————————————————————————
+  // Example: grabbing values from form fields (change IDs to match yours)
+  const userData = {
+    name:        document.getElementById('name')?.value || '',
+    email:       document.getElementById('email')?.value || '',
+    phone:       document.getElementById('phone')?.value || '',
+    package:     document.querySelector('input[name="package"]:checked')?.value || '',
+    message:     document.getElementById('message')?.value || '',
+    // Add any other fields you have...
+    timestamp:   new Date().toISOString()
+  };
+
+  // Save to localStorage so service.html can read it
+  localStorage.setItem('userBookingData', JSON.stringify(userData));
+
+  // Optional: tiny delay so user sees the spinner (feels more real)
+  setTimeout(() => {
+    window.location.href = 'services.html'; // Redirect to services page
+  }, 800); // 0.8 seconds – adjust or remove if you want instant
+});
+</script>
+
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/purchase-flow.js" defer></script>
+
+  <script>
+    /* ---------------------------
+       POA page - bug fixes only
+       - safer localStorage parsing
+       - robust signature canvas (pointer events)
+       - preserve drawing on resize
+       - typed signature draws as image
+       - robust blank-canvas detection
+       - progress bar fill based on active step
+       --------------------------- */
+
+    (function () {
+      /* ---------- small helpers ---------- */
+      function safeJSONParse(str) {
+        try { return JSON.parse(str || '{}'); } catch (e) { return {}; }
+      }
+
+      // Autocomplete data
+      const buyer = safeJSONParse(localStorage.getItem('buyer_info'));
+      const propertyStore = safeJSONParse(localStorage.getItem('safebuy_current_property'));
+      const property = propertyStore.property || {};
+
+      document.getElementById('buyer-name').textContent = (buyer.name) ? buyer.name : '[Your Full Name]';
+      document.getElementById('buyer-address').textContent = (buyer.address) ? buyer.address : '[Your Address]';
+      document.getElementById('property-description').textContent = property.name || '[Property]';
+      document.getElementById('property-location').textContent = property.location || '[Location]';
+
+      // Use fixed locale output (en-GB)
+      const now = new Date();
+      document.getElementById('poa-date').textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      /* ---------- Progress bar fill ---------- */
+      (function progressBar() {
+        const progressEl = document.getElementById('progress');
+        const fill = document.getElementById('progress-fill');
+        const steps = Array.from(progressEl.querySelectorAll('.step'));
+        const activeIndex = steps.findIndex(s => s.classList.contains('active'));
+        const stepCount = steps.length;
+        // compute percentage (center of first step -> center of last step)
+        const percent = (activeIndex >= 0) ? (activeIndex) / (stepCount - 1) * 100 : 0;
+        fill.style.width = percent + '%';
+        // update aria-valuenow & aria-valuetext
+        progressEl.setAttribute('aria-valuenow', activeIndex + 1);
+        progressEl.setAttribute('aria-valuetext', `Step ${activeIndex + 1} of ${stepCount}`);
+      })();
+
+      /* ---------- Canvas & signature logic ---------- */
+      const canvas = document.getElementById('signature-canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: false });
+
+      // Set initial drawing style
+      function setContextStyle() {
+        ctx.lineWidth = Math.max(2, Math.round(Math.min(canvas.width, canvas.height) / 80));
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--green') || '#00d4a1';
+      }
+
+      // Resize canvas while preserving current image
+      function resizeCanvasPreserve() {
+        // store current content
+        const data = canvas.toDataURL();
+        // set display size & pixel size
+        const rect = canvas.getBoundingClientRect();
+        // Use devicePixelRatio for sharper lines on high-dpi screens
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = rect.height + 'px';
+
+        // draw previous image back (if any)
+        if (data && data !== 'data:,') {
+          const img = new Image();
+          img.onload = function () {
+            // scale the image to new canvas size
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            setContextStyle();
+          };
+          img.src = data;
+        } else {
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          setContextStyle();
+        }
+      }
+
+      // initial resize
+      resizeCanvasPreserve();
+
+      // debounce resize to avoid heavy calls
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvasPreserve, 120);
+      });
+
+      // Pointer-based drawing (covers mouse + touch + pen)
+      let drawing = false;
+      function getPointerPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        return {
+          x: (evt.clientX - rect.left) * dpr,
+          y: (evt.clientY - rect.top) * dpr
+        };
+      }
+
+      function pointerDown(evt) {
+        // Only left button or touch/pen should draw
+        if (evt.pointerType === 'mouse' && evt.button !== 0) return;
+        drawing = true;
+        canvas.setPointerCapture(evt.pointerId);
+        const p = getPointerPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        evt.preventDefault();
+      }
+      function pointerMove(evt) {
+        if (!drawing) return;
+        const p = getPointerPos(evt);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function pointerUp(evt) {
+        drawing = false;
+        try { canvas.releasePointerCapture(evt.pointerId); } catch (e) {}
+      }
+
+      canvas.addEventListener('pointerdown', pointerDown, { passive: false });
+      canvas.addEventListener('pointermove', pointerMove, { passive: false });
+      canvas.addEventListener('pointerup', pointerUp, { passive: false });
+      canvas.addEventListener('pointercancel', pointerUp, { passive: false });
+      canvas.addEventListener('pointerout', pointerUp, { passive: false });
+
+      // Clear signature
+      const btnClear = document.getElementById('btn-clear');
+      const typedInput = document.getElementById('typed-name');
+
+      function clearSignatureUI() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        typedInput.value = '';
+      }
+      btnClear.addEventListener('click', function (e) {
+        e.preventDefault();
+        clearSignatureUI();
+      });
+
+      // Typed signature: draw the typed name onto the canvas so we store an image
+      const btnType = document.getElementById('btn-type');
+      btnType.addEventListener('click', function (e) {
+        e.preventDefault();
+        const name = typedInput.value.trim();
+        if (!name) {
+          typedInput.focus();
+          return;
+        }
+        // Draw typed name centered on canvas
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        // pick font size relative to canvas
+        const dpr = window.devicePixelRatio || 1;
+        const fontSize = Math.round((canvas.height / dpr) * 0.28); // large script
+        ctx.save();
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--green') || '#00d4a1';
+        // use Dancing Script if available, fallback to cursive
+        ctx.font = fontSize + 'px "Dancing Script", cursive';
+        ctx.textBaseline = 'middle';
+        // measure text and draw centered
+        const metrics = ctx.measureText(name);
+        const textWidth = metrics.width;
+        const x = (canvas.width - textWidth) / 2;
+        const y = canvas.height / 2;
+        ctx.fillText(name, x, y);
+        ctx.restore();
+      });
+
+      // Helper: detect blank canvas (pixel-based)
+      function isCanvasBlank(c) {
+        const blank = document.createElement('canvas');
+        blank.width = c.width;
+        blank.height = c.height;
+        const bctx = blank.getContext('2d');
+        // compare data by checking image data bytes
+        try {
+          const img1 = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+          const img2 = bctx.getImageData(0,0,c.width,c.height).data;
+          for (let i = 0; i < img1.length; i++) {
+            if (img1[i] !== img2[i]) return false;
+          }
+          return true;
+        } catch (e) {
+          // fallback to dataURL comparison (less ideal)
+          return c.toDataURL() === blank.toDataURL();
+        }
+      }
+
+      // Finalize POA: validate signature, store to localStorage and navigate
+      const finalBtn = document.getElementById('final-btn');
+      finalBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        // If typed input exists but canvas is blank, render typed signature (ensures consistent storage)
+        if (typedInput.value.trim() && isCanvasBlank(canvas)) {
+          // draw typed name automatically before saving
+          const event = new Event('click');
+          btnType.dispatchEvent(event);
+        }
+
+        if (isCanvasBlank(canvas)) {
+          alert('Please sign using the canvas or type your full legal name before proceeding.');
+          return;
+        }
+
+        // Save signature image (dataURL) + metadata
+        try {
+          const signatureDataUrl = canvas.toDataURL('image/png');
+          localStorage.setItem('poa_signed', 'true');
+          localStorage.setItem('poa_signature', signatureDataUrl);
+          localStorage.setItem('poa_date', new Date().toISOString());
+        } catch (err) {
+          console.error('Failed to save signature to localStorage:', err);
+        }
+
+        // Proceed to next step (relative)
+        window.location.href = 'services.html';
+      });
+
+      // restore previous signature preview if any (optional)
+      (function restorePreview() {
+        const prev = localStorage.getItem('poa_signature');
+        if (!prev) return;
+        // attempt to load previous into canvas (non-blocking)
+        const img = new Image();
+        img.onload = function () {
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = prev;
+      })();
+
+      // ensure canvas context style is set
+      setContextStyle();
+    })();
+  </script>
+</body>
+</html>

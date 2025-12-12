@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeBuy Realties — Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a33;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617 60%);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      margin: 0;
+    }
+
+    .login-box {
+      background: rgba(15,23,42,0.9);
+      border-radius: 28px;
+      padding: 60px 50px;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      border: 1px solid rgba(0,212,161,0.2);
+      backdrop-filter: blur(20px);
+    }
+
+    .logo-img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 25px rgba(0,212,161,0.4));
+      border-radius: 50%;
+    }
+
+    
+    .brand-name {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* For Firefox */
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+    .tagline {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .form-control {
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      width: 100%;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 0.25rem rgba(0,212,161,0.3);
+      outline: none;
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, var(--accent), #00e6b0);
+      border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px rgba(0,212,161,0.4);
+    }
+
+    .spinner {
+      display: none;
+      margin-left: 10px;
+    }
+
+    .spinner.active {
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <img src="assets/images/logo/maskable_icon.png"
+       onerror="this.src='assets/images/logo/safebuy-logo-white.png'"
+       class="logo-img">
+
+  <h1 class="brand-name">SafeBuy Realties</h1>
+  <p class="tagline">Secure Login • One Portal for All Roles</p>
+
+  <!-- LOGIN FORM -->
+  <form id="loginForm">
+    <input type="text" id="login_email" class="form-control" placeholder="Email or Username" required>
+    <input type="password" id="login_password" class="form-control" placeholder="Password" required>
+
+    <button type="submit" class="btn-login">
+      <span>Login</span>
+      <i class="fas fa-spinner fa-spin spinner"></i>
+    </button>
+  </form>
+
+</div>
+
+
+<!-- ===========================================================
+     DATABASE + STAFF MERGE + UNIFIED LOGIN ENGINE
+==============================================================-->
+<script>
+
+/* LOAD database (backup or existing) */
+let DB = JSON.parse(localStorage.getItem("SBR_DATABASE")) || {
+  data: { users: [], professionals: [], lawyers: [], config: { superAdmins: [] }, auth: { passwords: {} } }
+};
+
+/* STAFF DATA PROVIDED */
+const STAFF = {
+  'worththanks': { fullName: "Adebiyi Emmanuel Babatope", role: 'superadmin', username: 'worththanks', dashboard: 'admin/live-preview.html', email: 'emmanuel.adebiyi@safebuyrealties.com' },
+  'femi.adisa': { fullName: "Femi Adisa-Isikalu", role: 'superadmin', username: 'femi.adisa', dashboard: 'admin/live-preview.html', email: 'femi.adisa@safebuyrealties.com' },
+  'isoken.adisa': { fullName: "Isoken Adisa-Isikalu", role: 'superadmin', username: 'isoken.adisa', dashboard: 'admin/live-preview.html', email: 'isoken.adisa@safebuyrealties.com' },
+  'akin.olatunji': { fullName: "Akin Olatunji", role: 'superadmin', username: 'akin.olatunji', dashboard: 'admin/live-preview.html', email: 'akin.olatunji@safebuyrealties.com' },
+  'chinedu.okeke': { fullName: "Chinedu Okeke", role: 'junioradmin',  username: 'chinedu.okeke', dashboard: 'admin/live-preview.html', email: 'chinedu.okeke@safebuyrealties.com' },
+  'bisade.samantha': { fullName: "Aisha Yusuf", role: 'junioradmin', username: 'bisade.samantha', dashboard: 'admin/live-preview.html', email: 'bisade.samantha@afebuyrealties.com' },
+  'dara.sharom': { fullName: "Dara Sharon", role: 'staff', username: 'dara.sharom', dashboard: 'admin/live-preview.html', email: 'dara.sharom@safebuyrealties.com' },
+  'john.balogun': { fullName: "John Balogun", role: 'staff', username: 'john.balogun', dashboard: 'admin/live-preview.html', email: 'john.balogun@safebuyrealties.com' }
+};
+
+const PASSWORDS = {
+  'worththanks': 'Sam2010.',
+  'femi.adisa': 'Safebuy2025.',
+  'isoken.adisa': 'Safebuy2025.',
+  'akin.olatunji': 'Safebuy2025.',
+  'chinedu.okeke': 'Safebuy2025.',
+  'bisade.samantha': 'Safebuy2025.',
+  'agent1dara.sharom': 'Safebuy2025.',
+  'john.balogun': 'Safebuy2025.',
+};
+
+/* MERGE STAFF INTO DATABASE */
+function mergeStaffIntoDB() {
+  DB.data.auth.passwords ||= {};
+
+  Object.keys(STAFF).forEach(username => {
+    const s = STAFF[username];
+    const pass = PASSWORDS[username];
+
+    // Store password
+    DB.data.auth.passwords[username] = pass;
+
+    // SUPERADMINS
+    if (s.role === "superadmin") {
+      if (!DB.data.config.superAdmins.find(a => a.email === s.email)) {
+        DB.data.config.superAdmins.push({
+          id: "ADMIN-" + Math.floor(Math.random()*99999),
+          name: s.fullName,
+          email: s.email,
+          role: "super_admin",
+          createdAt: new Date().toISOString()
+        });
+      }
+      return;
+    }
+
+    // OTHER STAFF → into users table
+    if (!DB.data.users.find(u => u.email === s.email)) {
+      DB.data.users.push({
+        id: "STAFF-" + Math.floor(Math.random()*99999),
+        name: s.fullName,
+        email: s.email,
+        role: s.role,
+        dashboard: s.dashboard,
+        suspended: false,
+        joinedAt: new Date().toISOString()
+      });
+    }
+  });
+
+  localStorage.setItem("SBR_DATABASE", JSON.stringify(DB));
+}
+mergeStaffIntoDB();
+
+
+/* UNIFIED LOGIN HANDLER */
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const id = login_email.value.trim().toLowerCase();
+  const pass = login_password.value;
+
+  const USERS = DB.data.users || [];
+  const PROS = DB.data.professionals || [];
+  const LAWYERS = DB.data.lawyers || [];
+  const ADMINS = DB.data.config.superAdmins || [];
+  const PW = DB.data.auth.passwords || {};
+
+  // STAFF / SUPER ADMIN
+  const admin = ADMINS.find(a => a.email.toLowerCase() === id);
+  if (admin) {
+    if (PW[id.split("@")[0]] !== pass) return alert("Incorrect password.");
+    return loginSuccess(admin.name, "super_admin", admin.email, "admin/live-preview.html");
+  }
+
+  // USER (buyer, seller, staff)
+  const user = USERS.find(u => u.email.toLowerCase() === id || u.name.toLowerCase() === id);
+  if (user) {
+    const username = Object.keys(STAFF).find(u => STAFF[u].email === user.email) || user.email;
+    if (PW[username] !== pass) return alert("Incorrect password.");
+    return loginSuccess(user.name, user.role, user.email, user.dashboard || routeByRole(user.role));
+  }
+
+  // Internal professionals
+  const pro = PROS.find(p => p.email.toLowerCase() === id || p.name.toLowerCase() === id);
+  if (pro) {
+    if (PW[id.split("@")[0]] !== pass) return alert("Incorrect password.");
+    return loginSuccess(pro.name, pro.role, pro.email, "admin/live-preview.html");
+  }
+
+  // Lawyers
+  const law = LAWYERS.find(l => l.email.toLowerCase() === id || l.name.toLowerCase() === id);
+  if (law) {
+    if (PW[id.split("@")[0]] !== pass) return alert("Incorrect password.");
+    return loginSuccess(law.name, "lawyer", law.email, "admin/live-preview.html");
+  }
+
+  return alert("Account not found.");
+});
+
+
+function routeByRole(role) {
+  return role === "buyer" ? "buyer.html" :
+         role === "seller" ? "seller.html" :
+         role === "professional" ? "professional.html" :
+         "dashboard.html";
+}
+
+
+function loginSuccess(name, role, email, redirect) {
+  sessionStorage.setItem("sb_session", JSON.stringify({ name, role, email }));
+  localStorage.setItem("sb_session", JSON.stringify({ name, role, email }));
+
+  document.querySelector(".spinner").classList.add("active");
+  setTimeout(() => { window.location.href = redirect; }, 900);
+}
+
+</script>
+
+</body>
+</html>

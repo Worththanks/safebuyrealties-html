@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Payment — SafeBuy Realties</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Complete your secure SafeBuy payment. Fully encrypted & escrow protected." />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+
+  <style>
+    /* PAGE LAYOUT */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin: 80px 0;
+    }
+    @media (max-width: 992px) {
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PAYMENT METHODS */
+    .payment-methods {
+      background: white;
+      border-radius: 40px;
+      padding: 60px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+    }
+    .payment-methods h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .method {
+      background: var(--soft-green);
+      border-radius: 32px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 3px solid transparent;
+    }
+    .method:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 70px rgba(0,212,161,0.25);
+    }
+    .method.selected {
+      border-color: var(--green);
+      background: white;
+      box-shadow: 0 35px 90px rgba(0,212,161,0.3);
+    }
+    .method-icon {
+      font-size: 3.5rem;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .method h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    .method p {
+      color: #555;
+    }
+
+    /* SUMMARY CARD */
+    .payment-summary {
+      background: white;
+      border-radius: 40px;
+      padding: 60px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 100px;
+    }
+    .payment-summary h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    .summary-table td {
+      padding: 14px 0;
+      font-size: 1.3rem;
+      border-bottom: 1px solid #eee;
+    }
+    .total-row td {
+      font-size: 2.4rem;
+      font-weight: 900;
+      padding-top: 22px;
+    }
+
+    /* ESCROW SEAL */
+    .escrow-seal {
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      border: 4px solid var(--green);
+      border-radius: 35px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .escrow-seal i {
+      font-size: 4rem;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    /* PAY BUTTON */
+    .final-pay {
+      background: var(--green);
+      color: white;
+      padding: 32px 100px;
+      font-size: 2.3rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 90px;
+      cursor: pointer;
+      box-shadow: 0 30px 100px rgba(0,212,161,0.7);
+      transition: all 0.4s ease;
+      display: block;
+      margin: 60px auto 0;
+    }
+    .final-pay:hover {
+      transform: translateY(-15px);
+    }
+    .final-pay:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body data-step="6">
+
+  <div id="navbar"></div>
+
+  <div class="pf-container"></div> <!-- Stepper + progress will render here -->
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="pf-hero pf-shadow" style="margin-top:40px;">
+      <h1>Secure Payment</h1>
+      <p class="lead">
+        Your payment is fully encrypted and escrow-protected by SafeBuy Realties.
+      </p>
+    </section>
+
+    <div class="payment-grid">
+
+      <!-- LEFT: PAYMENT METHODS -->
+      <div class="payment-methods">
+        <h2>Choose Payment Method</h2>
+
+        <div class="methods">
+          <div class="method selected" data-method="card">
+            <i class="fas fa-credit-card method-icon"></i>
+            <h3>Card Payment</h3>
+            <p>Visa • MasterCard • Verve</p>
+          </div>
+
+          <div class="method" data-method="transfer">
+            <i class="fas fa-university method-icon"></i>
+            <h3>Bank Transfer</h3>
+            <p>Instant confirmation</p>
+          </div>
+
+          <div class="method" data-method="ussd">
+            <i class="fas fa-mobile-alt method-icon"></i>
+            <h3>USSD</h3>
+            <p>*901*Amount*MerchantCode#</p>
+          </div>
+
+          <div class="method" data-method="crypto">
+            <i class="fab fa-bitcoin method-icon"></i>
+            <h3>Crypto</h3>
+            <p>BTC • ETH • USDT</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PAYMENT SUMMARY -->
+      <div class="payment-summary">
+
+        <h2>Your Order</h2>
+
+        <table class="summary-table">
+          <tr>
+            <td>Service Package</td>
+            <td id="service-package" style="text-align:right;">—</td>
+          </tr>
+          <tr>
+            <td>Service Fee</td>
+            <td id="service-fee" style="text-align:right;">—</td>
+          </tr>
+          <tr>
+            <td>VAT (7.5%)</td>
+            <td id="vat" style="text-align:right;">—</td>
+          </tr>
+
+          <tr class="total-row">
+            <td><strong>Total</strong></td>
+            <td id="grand-total" style="text-align:right;">—</td>
+          </tr>
+        </table>
+
+        <div class="escrow-seal">
+          <i class="fas fa-shield-alt"></i>
+          <h3>100% Escrow Protected</h3>
+          <p>Your funds are securely held until verification is complete.</p>
+        </div>
+
+        <button class="final-pay" id="pay-btn">Pay Securely</button>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <!-- JS -->
+  <script defer src="/assets/js/purchase-flow.js"></script>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* Load order data from summary step */
+      const saved = JSON.parse(localStorage.getItem("safebuy_order_data") || "{}");
+
+      const bundle = saved.bundle ? saved.bundle.replace(/^\w/, c => c.toUpperCase()) : "Custom";
+      const services = saved.services || [];
+      const subtotal = saved.subtotal || 0;
+      const vat = Math.round(subtotal * 0.075);
+      const total = subtotal + vat;
+
+      /* Write values to UI */
+      document.getElementById("service-package").textContent = bundle;
+      document.getElementById("service-fee").textContent = "₦" + subtotal.toLocaleString();
+      document.getElementById("vat").textContent = "₦" + vat.toLocaleString();
+      document.getElementById("grand-total").textContent = "₦" + total.toLocaleString();
+      document.getElementById("pay-btn").textContent = "Pay ₦" + total.toLocaleString() + " Securely";
+
+      /* Payment method selection */
+      document.querySelectorAll(".method").forEach(m => {
+        m.addEventListener("click", () => {
+          document.querySelectorAll(".method").forEach(x => x.classList.remove("selected"));
+          m.classList.add("selected");
+        });
+      });
+
+      /* Fake payment handler */
+      document.getElementById("pay-btn").addEventListener("click", () => {
+        const btn = document.getElementById("pay-btn");
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+        setTimeout(() => {
+      // Mark payment as complete
+      localStorage.setItem("payment_completed", "true");
+      localStorage.setItem("payment_timestamp", new Date().toISOString());
+
+      // Save final order + buyer info for dashboard
+      const order = JSON.parse(localStorage.getItem("safebuy_order_data") || "{}");
+      const buyer = JSON.parse(localStorage.getItem("buyer_info") || "{}");
+      const property = JSON.parse(localStorage.getItem("safebuy_current_property") || "{}").property || {};
+
+      localStorage.setItem("final_purchase", JSON.stringify({
+        property,
+        order,
+        buyer,
+        total: order.subtotal + Math.round(order.subtotal * 0.075),
+        date: new Date().toLocaleDateString('en-GB')
+      }));
+
+      window.location.href = "/purchase-flow/success-payment.html";
+    }, 2500);
+  });
+
+      /* Update stepper */
+      PurchaseFlow.goToStep(6);
+    });
+  </script>
+
+</body>
+</html>

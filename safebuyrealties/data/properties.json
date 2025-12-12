@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PROP-1739201837456",
+    "refNumber": "SBR-PROP-LOS-2025-00123",
+    "title": "5-Bedroom Ocean-View Duplex",
+    "location": "Bourdillon, Ikoyi, Lagos",
+    "price": 850000000,
+    "bedrooms": 5,
+    "bathrooms": 6,
+    "size": 450,
+    "status": "approved",
+    "caseStatus": "verified",
+    "submittedAt": "2025-12-11T10:30:00Z",
+    "approvedAt": "2025-12-11T14:30:00Z",
+    "soldAt": "2025-12-15T09:00:00Z",
+    "sellerId": "SELLER-2001",
+    "buyerId": "BUYER-1001",
+    "assignedTo": "SBR-SUR-SBRH25P1-001",
+    "assignedToName": "Engr. Olumide Hassan",
+    "images": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ..."],
+    "amenities": ["Swimming Pool", "Gym", "24/7 Security", "Smart Home"],
+    "verification": {
+      "cOfO": true,
+      "survey": true,
+      "deed": true,
+      "valuation": true
+    }
+  }
+]

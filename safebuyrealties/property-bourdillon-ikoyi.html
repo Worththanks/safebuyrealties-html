@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Bedroom Ocean-View Penthouse • Bourdillon, Ikoyi – SafeBuy Realties</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/footer.css" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a33;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --border: #1e293b;
+      --glow: 0 0 60px rgba(0,212,161,0.6);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+
+    /* LIKE & SHARE BUTTONS — THEME RESPONSIVE */
+    .social-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 60px 0 40px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      min-width: 180px;
+      justify-content: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .btn-like {
+      background: rgba(239,68,68,0.15);
+      color: #ef4444;
+      border: 2px solid rgba(239,68,68,0.3);
+    }
+
+    .btn-like.active,
+    .btn-like.liked {
+      background: #ef4444;
+      color: white;
+      border-color: #ef4444;
+      box-shadow: 0 20px 60px rgba(239,68,68,0.5);
+    }
+
+    .btn-share {
+      background: rgba(59,130,246,0.15);
+      color: #3b82f6;
+      border: 2px solid rgba(59,130,246,0.3);
+    }
+
+    .btn-share:hover {
+      background: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+      transform: translateY(-8px);
+      box-shadow: 0 25px 70px rgba(59,130,246,0.5);
+    }
+
+    .social-count {
+      font-size: 1.1rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* Theme switcher compatibility */
+    [data-theme="light"] .btn-like {
+      background: rgba(239,68,68,0.1);
+      color: #dc2626;
+      border-color: rgba(239,68,68,0.2);
+    }
+
+    [data-theme="light"] .btn-share {
+      background: rgba(59,130,246,0.1);
+      color: #2563eb;
+      border-color: rgba(59,130,246,0.2);
+    }
+
+    [data-theme="light"] .social-btn:hover {
+      transform: translateY(-8px);
+    }
+
+
+    /* HERO SLIDER — CINEMATIC */
+    .hero {
+      position: relative;
+      height: 90vh;
+      min-height: 600px;
+      overflow: hidden;
+      border-radius: 32px;
+      margin: 30px 0;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+
+    .hero-slider {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+      transform: scale(1.05);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(0,212,161,0.4);
+    }
+
+    .dot.active, .dot:hover {
+      background: var(--accent);
+      transform: scale(1.3);
+      box-shadow: var(--glow);
+    }
+
+    /* VERIFIED BADGE — FLOATING LUXURY */
+    .verified-badge {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background: linear-gradient(135deg, var(--accent), #00ffaa);
+      color: black;
+      padding: 1.5rem 3rem;
+      border-radius: 80px;
+      font-weight: 900;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--glow);
+      z-index: 10;
+      animation: float 8s infinite ease-in-out;
+      border: 5px solid rgba(255,255,255,0.2);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(2deg); }
+    }
+
+    /* TITLE SECTION */
+    .title-section {
+      text-align: center;
+      margin: 80px 0 50px;
+      padding: 0 1rem;
+    }
+
+    .title-section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin: 0;
+      background: linear-gradient(135deg, white, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price {
+      font-size: 4.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 30px 0;
+      text-shadow: 0 0 40px rgba(0,212,161,0.5);
+    }
+
+    .location {
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 20px 0;
+    }
+
+    .title-sub {
+      font-size: 1.3rem;
+      color: var(--muted);
+      margin: 20px 0 40px;
+    }
+
+    /* VERIFIED DOCS STRIP */
+    .verified-docs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px 0;
+    }
+
+    .verified-docs-strip span {
+      background: rgba(0,212,161,0.15);
+      color: var(--accent);
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 2px solid rgba(0,212,161,0.3);
+      box-shadow: 0 10px 30px rgba(0,212,161,0.2);
+    }
+
+    /* CTA BUTTONS — HERO LEVEL */
+    .cta-buttons {
+      text-align: center;
+      margin: 80px 0;
+    }
+
+    .btn-buy-now {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: black;
+      padding: 24px 70px;
+      font-size: 2rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 70px;
+      cursor: pointer;
+      box-shadow: 0 25px 80px rgba(0,212,161,0.6);
+      transition: all 0.5s ease;
+      min-width: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-buy-now:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 40px 120px rgba(244,196,48,0.8);
+    }
+
+    .btn-buy-now::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: 0.8s;
+    }
+
+    .btn-buy-now:hover::before { left: 100%; }
+
+    .icon-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    .btn-inspect {
+      background: transparent;
+      color: var(--accent);
+      border: 3px solid var(--accent);
+      padding: 20px 50px;
+      margin-left: 30px;
+      border-radius: 70px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .btn-inspect:hover {
+      background: var(--accent);
+      color: black;
+    }
+
+    .highlights-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+  margin: 5rem 0;
+  padding: 0 1rem;
+}
+
+.highlight-sm {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: rgba(255,255,255,0.04);
+  padding: 1.4rem 1.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(0,212,161,0.15);
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.highlight-sm:hover {
+  transform: translateY(-8px);
+  background: rgba(0,212,161,0.08);
+  border-color: var(--accent);
+  box-shadow: 0 15px 40px rgba(0,212,161,0.2);
+}
+
+.highlight-sm i {
+  font-size: 2.2rem;
+  color: var(--accent);
+  width: 56px;
+  height: 56px;
+  background: rgba(0,212,161,0.12);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.highlight-sm div strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.3rem;
+}
+
+.highlight-sm div small {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .highlights-compact {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .highlight-sm {
+    padding: 1.2rem 1.5rem;
+  }
+}
+
+    /* DETAILS & DOCUMENTS */
+    .details {
+      background: var(--card);
+      padding: 80px;
+      border-radius: 40px;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.6);
+      margin: 60px auto;
+      max-width: 1200px;
+      border: 1px solid var(--border);
+    }
+
+    .details h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--accent);
+      margin: 60px 0 30px;
+      text-align: center;
+    }
+
+    .features {
+      columns: 2;
+      column-gap: 80px;
+      padding-left: 40px;
+      font-size: 1.2rem;
+    }
+
+    .features li {
+      margin: 18px 0;
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.4rem;
+    }
+
+    /* GALLERY */
+.gallery-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  text-align: center;
+  margin-block: 100px 60px;
+  
+  /* Gradient text effect */
+  background: linear-gradient(to right, var(--accent), #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text; /* Safari support */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Fallback for better compatibility */
+}
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-bottom: 100px;
+    }
+
+    figure {
+      margin: 0;
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transition: all 0.5s ease;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    figure:hover img {
+      transform: scale(1.1);
+    }
+
+    figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      color: white;
+      padding: 30px 20px 20px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.98);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 95vh;
+      border-radius: 32px;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 768px) {
+      .hero { height: 70vh; }
+      .title-section h1 { font-size: 3.2rem; }
+      .price { font-size: 3.5rem; }
+      .details { padding: 50px 30px; }
+      .features { columns: 1; }
+      .cta-buttons { flex-direction: column; }
+      .btn-inspect { margin: 30px 0 0; }
+      .highlights { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <div class="container">
+
+    <!-- HERO SLIDER -->
+    <section class="hero">
+      <div class="verified-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="#10b981"/>
+          <path d="M10 14.17L7.83 12L6.41 13.41L10 17L17 10L15.59 8.58L10 14.17Z" fill="white"/>
+        </svg>
+        <span>100% VERIFIED</span>
+      </div>
+
+      <div class="hero-slider" id="heroSlider">
+        <img src="assets/images/properties/5-bedroom-oceanview-bourdillon/ikoyioceanviewhero.jpg" class="slide active" loading="eager" alt="Ocean View">
+        <img src="assets/images/properties/5-bedroom-oceanview-bourdillon/property-overview-hero-1.jpg" class="slide" loading="lazy" alt="Living Room">
+        <img src="assets/images/properties/5-bedroom-oceanview-bourdillon/property-overview-hero-2.jpg" class="slide" loading="lazy" alt="Terrace">
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- TITLE & PRICE -->
+    <section class="title-section">
+      <h1>5-Bedroom Luxury Ocean-View Apartment</h1>
+      <p class="location">Bourdillon Road, Ikoyi, Lagos</p>
+      <div class="price">₦850,000,000</div>
+      <p class="title-sub">C of O • Federal Title • No Encumbrance • Ready Title</p>
+
+      <div class="verified-docs-strip">
+        <span>Certificate of Occupancy Verified</span>
+        <span>Survey Verified</span>
+        <span>Deed of Assignment</span>
+        <span>Approved Building Plan</span>
+      </div>
+
+      <!-- LIKE & SHARE BUTTONS — THEME RESPONSIVE -->
+      <div class="social-actions">
+        <button class="social-btn btn-like" id="likeBtn" onclick="toggleLike()">
+          <i class="fas fa-heart"></i>
+          <span>Like</span>
+          <span class="social-count" id="likeCount">2.4k</span>
+        </button>
+
+        <button class="social-btn btn-share" onclick="shareProperty()">
+          <i class="fas fa-share-alt"></i>
+          <span>Share</span>
+          <span class="social-count">892</span>
+        </button>
+      </div>
+
+      <!-- LUXURY ACTION BAR — FINAL WORKING VERSION -->
+<div class="cta-buttons">
+  <!-- BUY NOW — GOES TO PROPERTY CONFIRMATION (STEP 1 OF FLOW) -->
+  <button class="btn-buy-now" onclick="startPurchaseFlow('buy')">
+    <span class="icon-pulse"><i class="fas fa-bolt"></i></span>
+    <span class="text">
+      <strong>BUY NOW</strong><br>
+      <small>₦850,000,000 • Secure Instant Ownership</small>
+    </span>
+    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+  </button>
+
+  <!-- SCHEDULE INSPECTION — GOES TO INSPECTION PAGE -->
+  <button class="btn-inspect" onclick="startPurchaseFlow('inspect')">
+    <i class="fas fa-calendar-check"></i>
+    Schedule Free Physical Inspection
+  </button>
+</div>
+
+    </section>
+
+    <<!-- COMPACT LUXURY HIGHLIGHTS GRID — FINAL & FLAWLESS -->
+<section class="highlights-compact">
+  <div class="highlight-sm">
+    <i class="fas fa-bed"></i>
+    <div>
+      <strong>5 En-Suite Bedrooms</strong>
+      <small>Ocean-facing • Gaggenau wardrobes</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-bath"></i>
+    <div>
+      <strong>6 Marble Bathrooms</strong>
+      <small>Waterworks fixtures • Heated floors</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-car"></i>
+    <div>
+      <strong>4 Secure Parking</strong>
+      <small>EV charging • 24/7 valet</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-ruler-combined"></i>
+    <div>
+      <strong>450 sqm Living Space</strong>
+      <small>Italian marble • Full-height windows</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-swimming-pool"></i>
+    <div>
+      <strong>Infinity Pool</strong>
+      <small>Temperature-controlled • Ocean view</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-dumbbell"></i>
+    <div>
+      <strong>Wellness Gym & Spa</strong>
+      <small>Technogym • Sauna & steam</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-leaf"></i>
+    <div>
+      <strong>Sustainable Design</strong>
+      <small>Solar • Rainwater harvesting</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-wine-glass"></i>
+    <div>
+      <strong>Wine Cellar</strong>
+      <small>200-bottle • Climate controlled</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-home"></i>
+    <div>
+      <strong>Crestron Smart Home</strong>
+      <small>Voice & app control</small>
+    </div>
+  </div>
+
+  <div class="highlight-sm">
+    <i class="fas fa-shield-alt"></i>
+    <div>
+      <strong>24/7 Elite Security</strong>
+      <small>Concierge • Helipad access</small>
+    </div>
+  </div>
+</section>
+
+    <!-- PROPERTY OVERVIEW -->
+    <section class="details">
+      <h2>Property Overview</h2>
+      <p>This masterpiece sits on the upper floors of one of Ikoyi’s most prestigious towers, offering uninterrupted panoramic views of the Lagos Lagoon and Atlantic Ocean. It is fully finished and serviced to international standards, designed for high-net-worth individuals who value privacy, security, and refined living.</p>
+
+      <h2>Key Features</h2>
+      <ul class="features">
+        <li>5 en-suite bedrooms (all with stunning views)</li>
+        <li>Spacious ocean-view terrace</li>
+        <li>Two expansive living rooms (main & family lounge)</li>
+        <li>Imported Italian marble flooring</li>
+        <li>Fully fitted gourmet kitchen with premium appliances</li>
+        <li>Smart home automation (lighting, AC, security)</li>
+        <li>Walk-in closets & his/hers vanity in primary suite</li>
+        <li>Private elevator access to the apartment</li>
+      </ul>
+
+      <h2>Building Amenities</h2>
+      <ul class="features">
+        <li>Resort-style swimming pool</li>
+        <li>Fully equipped gym & spa</li>
+        <li>24/7 concierge, CCTV & access control</li>
+        <li>Dedicated parking + visitor parking</li>
+        <li>100% power and treated water supply</li>
+        <li>Children’s play area & lounge</li>
+      </ul>
+
+      <h2>Location Highlights</h2>
+      <p>Bourdillon Road, Ikoyi is one of the most secure and exclusive addresses in Nigeria. The property offers quick access to Banana Island, Victoria Island, Falomo, and Lekki, while remaining calm, private, and highly residential—perfect for families, executives, diplomats, and investors.</p>
+    </section>
+
+    <!-- VERIFIED DOCUMENTS -->
+    <section class="details">
+      <h2>Verified Property Documents</h2>
+      <ul class="features">
+        <li>C of O (Certificate of Occupancy) – VERIFIED</li>
+        <li>Survey Plan – VERIFIED</li>
+        <li>Deed of Assignment – VERIFIED</li>
+        <li>Approved Building Plan – VERIFIED</li>
+        <li>Governor’s Consent (where applicable)</li>
+        <li>Land Receipt & Tax Clearance – VERIFIED</li>
+        <li>Registered Title Document Search (Lagos Registry)</li>
+        <li>Encumbrance Check – No mortgage or litigation</li>
+        <li>Plot Coordinates (Beacon Numbers)</li>
+        <li>Seller’s ID & CAC (for corporate ownership)</li>
+      </ul>
+      <p style="margin-top:30px; font-size:1rem; color:var(--muted); text-align:center;">
+        All documents have undergone a 3-layer verification process by SafeBuy Realties:<br>
+        <strong>Land Registry Search • Physical Inspection • Legal Due Diligence</strong>
+      </p>
+    </section>
+
+    <!-- GALLERY -->
+    <h2 class="gallery-section-title">Property Gallery (Exterior & Interior)</h2>
+    <section class="gallery">
+      <!-- All your original images preserved -->
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/front-elevation-1.jpg" alt="Front elevation" onclick="openLightbox(this)"><figcaption>Front Elevation</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/driveway-and-parking-1.jpg" alt="Driveway and parking" onclick="openLightbox(this)"><figcaption>Driveway & Parking</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/building-facade-1.jpg" alt="Building facade" onclick="openLightbox(this)"><figcaption>Building Facade</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/lobby-and-reception-area-1.jpg" alt="Lobby and reception area" onclick="openLightbox(this)"><figcaption>Lobby & Reception Area</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/main-living-room.-1.jpg" alt="Main living room" onclick="openLightbox(this)"><figcaption>Main Living Room</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/private-family-lounge.jpg" alt="Private family lounge" onclick="openLightbox(this)"><figcaption>Private Family Lounge</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/dining-area-1.jpg" alt="Dining area" onclick="openLightbox(this)"><figcaption>Dining Area</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/fully-fitted-kitchen-1.jpg" alt="Fully fitted kitchen" onclick="openLightbox(this)"><figcaption>Fully Fitted Kitchen</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/kitchen-island-and-appliances-1.jpg" alt="Kitchen island and appliances" onclick="openLightbox(this)"><figcaption>Kitchen Island & Appliances</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/primary-bedroom-1.jpg" alt="Primary bedroom" onclick="openLightbox(this)"><figcaption>Primary Bedroom</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/primary-bedroom-balcony-1.jpg" alt="Primary bedroom balcony" onclick="openLightbox(this)"><figcaption>Primary Bedroom Balcony</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/guest-bedroom-1.jpg" alt="Guest bedroom" onclick="openLightbox(this)"><figcaption>Guest Bedroom</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/children-bedroom-1.jpg" alt="Children's bedroom" onclick="openLightbox(this)"><figcaption>Children's Bedroom</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/walk-in-closet.jpg" alt="Walk-in closet" onclick="openLightbox(this)"><figcaption>Walk-in Closet</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/luxury-bathroom-1.jpg" alt="Luxury bathroom" onclick="openLightbox(this)"><figcaption>Luxury Bathroom</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/Ocean-view terrace.jpg" alt="Ocean-view terrace" onclick="openLightbox(this)"><figcaption>Ocean-View Terrace</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/indoor-swimming-pool-area-1.jpg" alt="Indoor swimming pool area" onclick="openLightbox(this)"><figcaption>Indoor Swimming Pool Area</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/gym-and-spa-area-1.jpg" alt="Gym and spa area" onclick="openLightbox(this)"><figcaption>Gym & Spa Area</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/night-view.jpg" alt="Night view of the building" onclick="openLightbox(this)"><figcaption>Night View of the Building</figcaption></figure>
+      <figure><img src="assets/images/properties/5-bedroom-oceanview-bourdillon/aerial-view-of-surroundings.jpg" alt="Aerial view of surroundings" onclick="openLightbox(this)"><figcaption>Aerial View of Surroundings</figcaption></figure>
+    </section>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" onclick="this.classList.remove('active')">
+    <img src="" alt="">
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/master-db.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+
+  <script>
+    // LIKE BUTTON — PERSISTENT + HAPTIC + THEME RESPONSIVE
+    function toggleLike() {
+      const btn = document.getElementById('likeBtn');
+      const countEl = document.getElementById('likeCount');
+      let count = parseInt(countEl.textContent.replace('k','000').replace('.','')) || 2400;
+
+      if (btn.classList.contains('liked')) {
+        count--;
+        btn.classList.remove('liked');
+        haptic?.light?.();
+      } else {
+        count++;
+        btn.classList.add('liked');
+        haptic?.success?.();
+      }
+
+      // Update display
+      if (count >= 1000) {
+        countEl.textContent = (count/1000).toFixed(1) + 'k';
+      } else {
+        countEl.textContent = count;
+      }
+
+      // Save to localStorage
+      localStorage.setItem('property_like_2025_00123', count);
+    }
+
+    // Load like state on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('property_like_2025_00123');
+      if (saved) {
+        const count = parseInt(saved);
+        document.getElementById('likeCount').textContent = count >= 1000 ? (count/1000).toFixed(1)+'k' : count;
+        if (count > 2400) {
+          document.getElementById('likeBtn').classList.add('liked');
+        }
+      }
+    });
+
+    // SHARE BUTTON — NATIVE + FALLBACK
+    function shareProperty() {
+      if (navigator.share) {
+        navigator.share({
+          title: '5-Bedroom Ocean-View Penthouse — SafeBuy Realties',
+          text: 'Elite verified property in Ikoyi • ₦850M',
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Link copied to clipboard!');
+      }
+      haptic?.medium?.();
+    }
+
+   
+// FINAL, FLAWLESS PURCHASE FLOW STARTER — ZERO ERRORS, FULL DATA PASS
+function startPurchaseFlow(action = 'buy') {
+  const property = {
+    id: 'PROP-ELITE-IKOYI-2025-00123',
+    title: '5-Bedroom Luxury Ocean-View Penthouse',
+    location: 'Bourdillon Road, Ikoyi, Lagos',
+    price: 850000000,
+    images: [
+      'assets/images/properties/5-bedroom-oceanview-bourdillon/ikoyioceanviewhero.jpg',
+      'assets/images/properties/5-bedroom-oceanview-bourdillon/main-living-room-1.jpg',
+      'assets/images/properties/5-bedroom-oceanview-bourdillon/ocean-view-terrace.jpg'
+    ],
+    verified: true,
+    refNumber: 'SBR-PROP-LOS-2025-00123',
+    type: action,
+
+    // FULL PROPERTY OVERVIEW
+    overview: "This masterpiece sits on the upper floors of one of Ikoyi’s most prestigious towers, offering uninterrupted panoramic views of the Lagos Lagoon and Atlantic Ocean. It is fully finished and serviced to international standards, designed for high-net-worth individuals who value privacy, security, and refined living.",
+
+    // KEY FEATURES
+    keyFeatures: [
+      "5 en-suite bedrooms (all with stunning views)",
+      "Spacious ocean-view terrace",
+      "Two expansive living rooms (main & family lounge)",
+      "Imported Italian marble flooring",
+      "Fully fitted gourmet kitchen with premium appliances",
+      "Smart home automation (lighting, AC, security)",
+      "Walk-in closets & his/hers vanity in primary suite",
+      "Private elevator access to the apartment"
+    ],
+
+    // BUILDING AMENITIES
+    buildingAmenities: [
+      "Resort-style swimming pool",
+      "Fully equipped gym & spa",
+      "24/7 concierge, CCTV & access control",
+      "Dedicated parking + visitor parking",
+      "100% power and treated water supply",
+      "Children’s play area & lounge"
+    ],
+
+    // LOCATION HIGHLIGHTS
+    locationHighlights: "Bourdillon Road, Ikoyi is one of the most secure and exclusive addresses in Nigeria. The property offers quick access to Banana Island, Victoria Island, Falomo, and Lekki, while remaining calm, private, and highly residential—perfect for families, executives, diplomats, and investors.",
+
+    // VERIFIED DOCUMENTS — FULL LIST
+    documents: [
+      "C of O (Certificate of Occupancy) – VERIFIED",
+      "Survey Plan – VERIFIED",
+      "Deed of Assignment – VERIFIED",
+      "Approved Building Plan – VERIFIED",
+      "Governor’s Consent (where applicable)",
+      "Land Receipt & Tax Clearance – VERIFIED",
+      "Registered Title Document Search (Lagos Registry)",
+      "Encumbrance Check – No mortgage or litigation",
+      "Plot Coordinates (Beacon Numbers)",
+      "Seller’s ID & CAC (for corporate ownership)"
+    ]
+  };
+
+  // Save everything for the entire flow
+  const flowData = {
+    property: property,
+    flowStarted: new Date().toISOString(),
+    currentStep: 1,
+    action: action
+  };
+
+  localStorage.setItem('safebuy_current_property', JSON.stringify(flowData));
+
+  // Haptic feedback
+  if (window.haptic) {
+    action === 'buy' ? haptic.success?.() : haptic.medium?.();
+  }
+
+  // Navigate
+  if (action === 'buy') {
+    window.location.href = '/purchase-flow/property-confirmation.html';
+  } else if (action === 'inspect') {
+    window.location.href = '/schedule-inspection.html';
+  }
+}
+
+// Optional: Auto-load like count on page load
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('property_like_2025_00123');
+  if (saved) {
+    const count = parseInt(saved);
+    const el = document.getElementById('likeCount');
+    if (el) {
+      el.textContent = count >= 1000 ? (count/1000).toFixed(1) + 'k' : count;
+    }
+    document.getElementById('likeBtn')?.classList.toggle('liked', count > 2400);
+  }
+});
+
+// LIKE BUTTON
+function toggleLike() {
+  const btn = document.getElementById('likeBtn');
+  const countEl = document.getElementById('likeCount');
+  let count = parseInt((countEl.textContent || '2400').replace(/[^\d]/g, '')) || 2400;
+
+  if (btn.classList.contains('liked')) {
+    count--;
+    btn.classList.remove('liked');
+    haptic?.light?.();
+  } else {
+    count++;
+    btn.classList.add('liked');
+    haptic?.success?.();
+  }
+
+  // Update display
+  countEl.textContent = count >= 1000 ? (count/1000).toFixed(1) + 'k' : count;
+
+  // Save permanently
+  localStorage.setItem('property_like_2025_00123', count);
+}
+
+// SHARE BUTTON
+function shareProperty() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'Elite Ocean-View Penthouse — SafeBuy Realties',
+      text: '5-Bedroom Luxury • ₦850M • 100% Verified',
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert('Link copied to this property copied!');
+  }
+  haptic?.medium?.();
+}
+</script>
+
+    // Theme change listener — updates social buttons
+    const observer = new MutationObserver(() => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.style.transition = 'all 0.4s ease';
+      });
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  </script>
+
+  
+  <!-- Floating WhatsApp Button (always last so it's on top) -->
+  <a href="https://wa.me/2348063134500?text=Hi%2C%20I'm%20interested%20in%20your%20verified%20properties%20on%20Safe%20Buy%20Realties." 
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="white">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.77.72 5.47 2.1 7.87L.5 31.5l7.8-2.05A15.4 15.4 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28c-2.42 0-4.77-.63-6.84-1.83l-.49-.28-4.63 1.22 1.24-4.51-.32-.51A12.4 12.4 0 1 1 16 28.5zm7.2-8.41c-.39-.2-2.3-1.13-2.65-1.26s-.61-.2-.86.2c-.26.39-1 1.26-1.22 1.51-.22.26-.44.29-.83.1s-1.62-.6-3.08-1.92c-1.14-1.02-1.92-2.29-2.15-2.68-.22-.39-.02-.6.17-.8.17-.17.39-.44.56-.65.19-.22.25-.39.39-.65.13-.26.06-.49-.03-.68-.1-.2-.86-2.08-1.18-2.84-.31-.74-.63-.64-.86-.65l-.73-.02c-.26 0-.68.1-1.04.49-.35.39-1.36 1.33-1.36 3.25 0 1.92 1.39 3.78 1.59 4.04.19.26 2.73 4.17 6.63 5.85.93.4 1.65.63 2.22.8.93.3 1.78.26 2.45.16.75-.11 2.3-.94 2.63-1.85.33-.91.33-1.69.23-1.85-.1-.17-.36-.26-.75-.46z"/>
+    </svg>
+  </a>
+  
+<!-- FOOTER -->
+    <div id="footer"></div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" onclick="this.classList.remove('active')">
+    <img src="" alt="">
+  </div>
+
+  <!-- MASTER ENGINE -->
+   <script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+  <script src="assets/js/purchase-flow.js" defer></script>
+
+<!-- Show when NOT logged in -->
+<a href="#" data-action="login" data-guest>Login</a>
+<a href="#" data-action="register" data-guest>Register</a>
+
+<!-- Show when logged in -->
+<span data-auth>Welcome, <span id="currentUserName"></span></span>
+<a href="#" data-action="logout" data-auth>Logout</a>
+
+  <!-- NAVBAR & FOOTER INJECTION -->
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/footer.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Super Admin Console for SafeBuy Realties - Manage sellers, buyers, properties, and more with real-time insights.">
+  <title>Super Admin Console — SafeBuy Realties</title>
+  <link rel="icon" href="../assets/images/logo/maskable_icon.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --accent: #00d4a1;
+      --gold: #f4c430;
+      --dark: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; }
+
+    /* TOP BAR */
+    .top-bar {
+      background: rgba(30,41,59,0.95);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .welcome {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* For Firefox */
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+
+    .btn-live {
+      background: linear-gradient(135deg, var(--accent), #00e6b0);
+      color: black;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-live:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,212,161,0.7);
+    }
+
+    /* MAIN GRID */
+    .main {
+      padding: 2rem;
+      max-width: 1500px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(0,212,161,0.1);
+      border-radius: 18px;
+    }
+
+    .stat h3 {
+      font-size: 2.8rem;
+      margin: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .stat p {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .activity-feed {
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .activity-item {
+      padding: 1rem;
+      background: rgba(0,212,161,0.08);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+      font-size: 0.95rem;
+      animation: slideIn 0.6s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    th, td {
+      padding: 1.3rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(0,212,161,0.15);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    tr:hover { background: rgba(0,212,161,0.07); }
+
+    /* SIDEBAR NAV */
+.sidebar-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background: rgba(30,41,59,0.8);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 2000;
+}
+
+.sidebar-nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.sidebar-nav .logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.sidebar-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-nav nav a {
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.3s ease;
+}
+
+.sidebar-nav nav a i {
+  font-size: 1.2rem;
+}
+
+.sidebar-nav nav a:hover {
+  background: rgba(0,212,161,0.15);
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+.sidebar-nav nav a.active {
+  background: rgba(0,212,161,0.25);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Accessibility Focus Styles */
+*:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* SHIFT MAIN LAYOUT RIGHT */
+.main {
+  margin-left: 280px !important;
+}
+.top-bar {
+  margin-left: 280px !important;
+  width: calc(100% - 280px);
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 900px) {
+  .sidebar-nav {
+    width: 220px;
+  }
+  .main, .top-bar {
+    margin-left: 230px !important;
+  }
+}
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.6rem;
+}
+
+@media(max-width: 700px) {
+  .mobile-toggle {
+    display: block;
+  }
+}
+
+
+@media(max-width: 700px) {
+  .hamburger {
+    display: block;
+  }
+  .sidebar-nav {
+    left: -260px;
+    transition: left 0.3s ease;
+  }
+  .sidebar-nav.open {
+    left: 0;
+  }
+  .main, .top-bar {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR NAVIGATION -->
+<aside class="sidebar-nav" aria-label="Main navigation">
+  <div class="logo">
+    <img src="../assets/images/logo/maskable_icon.png" alt="SafeBuy Logo">
+    <span>SafeBuy Super Admin</span>
+  </div>
+  <span id="sidebarAdminName">Super Admin</span>
+
+  <nav>
+    <a href="#" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+     <a href="staff-view.html"><i class="fa-solid fa-id-badge"></i> Staff Management</a>
+    <a href="sellers-view.html"><i class="fa-solid fa-user-tie"></i> Sellers</a>
+    <a href="buyer-view.html"><i class="fa-solid fa-users"></i> Buyers</a>
+    <a href="professionals-view.html"><i class="fa-solid fa-briefcase"></i> Professionals</a>
+    <a href="properties-view.html"><i class="fa-solid fa-house"></i> Properties</a>
+    <a href="kyc-view.html"><i class="fa-solid fa-file-signature"></i> KYC & Compliance</a>
+    <a href="support-view.html"><i class="fa-solid fa-ticket"></i> Support Tickets</a>
+    <a href="system-setting.html"><i class="fa-solid fa-gear"></i> System Settings</a>
+  </nav>
+</aside>
+
+
+
+  <!-- TOP BAR -->
+  <header class="top-bar" role="banner">
+    <button class="hamburger" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+    <div class="welcome">
+      Welcome, <span id="adminName">Super Admin</span>
+    </div>
+    <button class="btn-live" onclick="window.location.href='live-preview.html'">
+      View Live Site
+    </button>
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+  <i class="fa-solid fa-bars"></i>
+  
+</button>
+
+  </header>
+
+  <!-- MAIN DASHBOARD GRID -->
+  <main class="main" role="main">
+
+    <!-- Overview -->
+    <section class="card" aria-labelledby="overview-title">
+      <h3 id="overview-title">Real-Time Overview</h3>
+      <div class="stats">
+        <div class="stat"><h3 id="online">0</h3><p>Users Online</p></div>
+        <div class="stat"><h3 id="leads">0</h3><p>New Leads Today</p></div>
+        <div class="stat"><h3 id="kyc">0</h3><p>Pending KYC</p></div>
+        <div class="stat"><h3 id="revenue">₦0</h3><p>Revenue Today</p></div>
+      </div>
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="card" aria-labelledby="activity-title">
+      <h3 id="activity-title">Live Activity Feed</h3>
+      <div class="activity-feed" id="activityFeed" aria-live="polite">
+        <p class="text-muted">Loading real-time events...</p>
+      </div>
+    </section>
+
+    <!-- Sellers -->
+    <section class="card" aria-labelledby="sellers-title">
+      <h3 id="sellers-title">Recent Sellers</h3>
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Listings</th><th scope="col">Status</th></tr></thead>
+        <tbody id="sellersTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Buyers -->
+    <section class="card" aria-labelledby="buyers-title">
+      <h3 id="buyers-title">Recent Buyers</h3>
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Purchases</th><th scope="col">KYC</th></tr></thead>
+        <tbody id="buyersTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Professionals -->
+    <section class="card" aria-labelledby="profs-title">
+      <h3 id="profs-title">Professionals</h3>
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead>
+        <tbody id="profsTable"></tbody>
+      </table>
+    </section>
+
+  </main> <!-- END .main -->
+
+<script>
+
+
+function toggleSidebar() {
+  document.querySelector('.sidebar-nav').classList.toggle('open');
+}
+
+/* SESSION VALIDATION */
+const session = JSON.parse(sessionStorage.getItem('safebuy_staff_session') || '{}');
+
+if (!session.role || session.role !== 'superadmin') {
+  alert("Access denied. Super Admin only.");
+  window.location.href = '../staff-portal.html';
+}
+
+const adminFullName = session.fullName || 'Super Admin';
+document.getElementById('adminName').textContent = adminFullName;
+document.getElementById('sidebarAdminName').textContent = adminFullName;
+
+/* MOBILE MENU TOGGLE */
+const hamburger = document.querySelector('.hamburger');
+const sidebar = document.querySelector('.sidebar-nav');
+hamburger.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+});
+
+/* REAL-TIME SIMULATION */
+let count = 0;
+setInterval(() => {
+  count++;
+  document.getElementById('online').textContent = 10 + Math.floor(Math.random() * 20);
+  document.getElementById('leads').textContent = count % 15;
+  document.getElementById('kyc').textContent = Math.floor(Math.random() * 10);
+  document.getElementById('revenue').textContent = '₦' + (2450000 + count * 50000).toLocaleString();
+
+  const activities = [
+    "New property listed in Lekki by Owner Albert Otedola",
+    "New property listed in Abuja by Agent John Oduwale",
+    "Buyer completed KYC",
+    "Payment received ₦5.2M",
+    "New agent registered",
+    "Lead assigned to Agent Tunde Balogun",
+    "Property viewing scheduled",
+    "Surveyor submitted report for property ID SBR-LOS-IKY-4589",
+    "Property approved",
+    "New client review received",
+    "Website uptime 99.98%",
+    "Property ID SBR-ABJ-GWP-135332 marked SOLD"
+  ];
+
+  if (Math.random() > 0.6) {
+    const div = document.createElement('div');
+    div.className = 'activity-item';
+    div.innerHTML = `<strong>Now</strong> — ${activities[Math.floor(Math.random()*activities.length)]}`;
+    document.getElementById('activityFeed').prepend(div);
+  }
+}, 4000);
+
+/* DATA POPULATION */
+const sellers = [
+  { name: "Albert Otedola", listings: 12, status: "Active" },
+  { name: "John Oduwale", listings: 8, status: "Active" }
+];
+
+const buyers = [
+  { name: "Jane Doe", purchases: 3, kyc: "Verified" },
+  { name: "Michael Ade", purchases: 1, kyc: "Pending" }
+];
+
+const profs = [
+  { name: "Dr. Yusuf Lawal", role: "Lawyer", status: "Active" },
+  { name: "Engr. Chioma Eze", role: "Surveyor", status: "Active" }
+];
+
+document.getElementById('sellersTable').innerHTML = sellers
+  .map(s => `<tr><td>${s.name}</td><td>${s.listings}</td><td><span style="color:#22c55e">● ${s.status}</span></td></tr>`)
+  .join('');
+
+document.getElementById('buyersTable').innerHTML = buyers
+  .map(b => `<tr><td>${b.name}</td><td>${b.purchases}</td><td><span style="color:${b.kyc==='Verified'?'#22c55e':'#f59e0b'}">● ${b.kyc}</span></td></tr>`)
+  .join('');
+
+document.getElementById('profsTable').innerHTML = profs
+  .map(p => `<tr><td>${p.name}</td><td>${p.role}</td><td><span style="color:#22c55e">● ${p.status}</span></td></tr>`)
+  .join('');
+
+
+</script>
+
+</body>
+</html>

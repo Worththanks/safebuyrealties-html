@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Due Diligence Services — SafeBuy Realties</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <!-- Purchase Flow Styles -->
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body data-step="4">
+
+
+  <div class="pf-container"></div>
+
+  <script>
+    window.PurchaseFlowConfig = {
+      title: "Select Due Diligence Services",
+      lead: "Choose a bundle or customize verification services.",
+      nextUrl: "/purchase-flow/summary.html",
+      labels: ["Confirm","POA","Buyer Info","Services","Summary","Payment","Dashboard"]
+    };
+  </script>
+
+  <script defer src="/assets/js/purchase-flow.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    /* -------------------------------
+       PRICING DATA
+    ------------------------------- */
+    const BUNDLES = {
+      standard: { label: "Standard", price: 2950000, desc: "Essential Services" },
+      premium:  { label: "Premium",  price: 4200000, desc: "Most Popular", popular: true },
+      elite:    { label: "Elite",    price: 5850000, desc: "Complete Package" }
+    };
+
+    const SERVICES = {
+      "due-diligence":               { price: 650000,  label: "Due Diligence Overview" },
+      "land-registry-search":        { price: 350000,  label: "Search at Land Registry" },
+      "surveyor-search":             { price: 550000,  label: "Surveyor-General’s Office Search" },
+      "court-search":                { price: 400000,  label: "Court Search" },
+      "cac-search":                  { price: 280000,  label: "CAC Search" },
+      "physical-inspection":         { price: 600000,  label: "Physical Inspection" },
+      "independent-valuation":       { price: 1200000, label: "Independent Valuation" },
+      "probate-search":              { price: 350000,  label: "Probate Registry Search" },
+      "encumbrance-check":           { price: 400000,  label: "Encumbrance Check" },
+      "environmental-due-diligence": { price: 500000,  label: "Environmental Due Diligence" },
+      "building-permit-verification":{ price: 450000,  label: "Building Permit Verification" },
+      "legal-opinion":               { price: 750000,  label: "Legal Opinion Letter" },
+      "gov-consent":                 { price: 950000,  label: "Governor's Consent Assistance" },
+      "stamp-duty":                  { price: 200000,  label: "Stamp Duty Advisory" },
+      "post-verification":           { price: 350000,  label: "Post-Verification Support" }
+    };
+
+    const money = n => "₦" + Number(n).toLocaleString("en-NG");
+
+    let selectedBundle = null;
+    let selectedServices = new Set();
+    let mode = "bundle";
+
+    /* -------------------------------
+       BUILD PAGE CONTENT
+    ------------------------------- */
+    const container = $(".pf-container");
+
+    container.innerHTML = `
+      <section class="pf-hero pf-shadow">
+        <h1>${PurchaseFlowConfig.title}</h1>
+        <p class="lead">${PurchaseFlowConfig.lead}</p>
+      </section>
+
+      <div class="pf-main">
+        <div class="pf-col">
+          <section class="pf-bundles-wrap">
+            <div class="pf-bundles">
+              ${Object.entries(BUNDLES).map(([key, b]) => `
+                <div class="pf-bundle" data-key="${key}">
+                  ${b.popular ? '<div class="popular-ribbon">Most Popular</div>' : ""}
+                  <div class="title">${b.label}</div>
+                  <div class="price">${money(b.price)}</div>
+                  <div class="desc">${b.desc}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="pf-services-wrap">
+            <h3>Select Services Individually</h3>
+            <div class="pf-services-grid">
+              ${Object.entries(SERVICES).map(([key, svc]) => `
+                <div class="pf-card" data-key="${key}">
+                  <input type="checkbox">
+                  <label>${svc.label}</label>
+                  <div class="price">${money(svc.price)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+
+        <aside class="pf-sidebar">
+          <div class="pf-calculator">
+            <div class="title">Order Summary</div>
+            <div id="pricing-rows"></div>
+
+            <table class="pf-pricing">
+              <tr><td>Subtotal</td><td id="subtotal">₦0</td></tr>
+              <tr><td>VAT (7.5%)</td><td id="vat">₦0</td></tr>
+              <tr class="pf-total-row"><td><strong>Total</strong></td><td id="grand">₦0</td></tr>
+            </table>
+
+            <button class="pf-btn pf-proceed" id="proceed-btn">Proceed to Summary</button>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    /* -------------------------------
+       UPDATE PRICES
+    ------------------------------- */
+    const updatePricing = () => {
+      const rows = $("#pricing-rows");
+      rows.innerHTML = "";
+
+      let subtotal = 0;
+
+      if (mode === "bundle" && selectedBundle) {
+        subtotal = BUNDLES[selectedBundle].price;
+        rows.innerHTML = `
+          <div><strong>${BUNDLES[selectedBundle].label} Bundle</strong>
+          <span style="float:right">${money(subtotal)}</span></div>`;
+      } else {
+        selectedServices.forEach(key => {
+          const svc = SERVICES[key];
+          subtotal += svc.price;
+
+          rows.innerHTML += `
+            <div>${svc.label}
+            <span style="float:right">${money(svc.price)}</span></div>`;
+        });
+      }
+
+      const vat = Math.round(subtotal * 0.075);
+      const total = subtotal + vat;
+
+      $("#subtotal").textContent = money(subtotal);
+      $("#vat").textContent = money(vat);
+      $("#grand").textContent = money(total);
+    };
+
+    /* -------------------------------
+       BUNDLE SELECTION
+    ------------------------------- */
+    $$(".pf-bundle").forEach(b => {
+      b.onclick = () => {
+        selectedBundle = b.dataset.key;
+        mode = "bundle";
+        selectedServices.clear();
+
+        $$(".pf-bundle").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+
+        $$(".pf-card input").forEach(i => (i.checked = false, (i.disabled = true)));
+
+        updatePricing();
+      };
+    });
+
+    /* -------------------------------
+       SERVICE SELECTION
+    ------------------------------- */
+    $$(".pf-card").forEach(card => {
+      const key = card.dataset.key;
+      const cb = card.querySelector("input");
+
+      card.onclick = e => {
+        if (e.target.tagName !== "INPUT") cb.checked = !cb.checked;
+
+        if (cb.checked) selectedServices.add(key);
+        else selectedServices.delete(key);
+
+        mode = "custom";
+        selectedBundle = null;
+
+        $$(".pf-bundle").forEach(b => b.classList.remove("selected"));
+        $$(".pf-card input").forEach(i => (i.disabled = false));
+
+        updatePricing();
+      };
+    });
+
+    /* -------------------------------
+       SAVE ORDER → NEXT PAGE
+    ------------------------------- */
+    $("#proceed-btn").onclick = () => {
+      const subtotal = parseInt($("#subtotal").textContent.replace(/[₦,]/g, "")) || 0;
+
+      if (subtotal === 0) return alert("Please select a bundle or a service.");
+
+      localStorage.setItem("safebuy_order_data", JSON.stringify({
+        bundle: selectedBundle,
+        services: [...selectedServices],
+        subtotal,
+        timestamp: new Date().toISOString()
+      }));
+
+      PurchaseFlow.goToStep(5);
+      location.href = PurchaseFlowConfig.nextUrl;
+    };
+
+    /* -------------------------------
+       Auto-select Premium
+    ------------------------------- */
+    setTimeout(() => {
+      const p = document.querySelector('.pf-bundle[data-key="premium"]');
+      if (p) p.click();
+    }, 100);
+  });
+  </script>
+
+  <div id="footer"></div>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script src="/assets/js/script.js" defer></script>
+
+</body>
+</html>

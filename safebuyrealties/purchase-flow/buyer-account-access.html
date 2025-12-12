@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Your Buyer Account — SafeBuy Realties</title>
+
+  <!-- Google Sign-In Client ID (replace with your own) -->
+  <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Global Styles (shared) -->
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <link rel="stylesheet" href="/assets/css/purchase-flow.css">
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    :root{
+      --green:#00d4a1;
+      --dark:#0f3d2e;
+      --light:#f8fffb;
+      --soft-green:#f0fdf4;
+      --text:#042419;
+    }
+    body { background:var(--light); font-family: 'Poppins', sans-serif; color:var(--text); margin:0; padding:24px; }
+    .access-outer { max-width:1200px; margin:28px auto; }
+    .access-container { display:grid; grid-template-columns:1fr 1fr; gap:40px; background:white; border-radius:24px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.08); }
+    @media(max-width:992px){ .access-container{ grid-template-columns:1fr; } }
+
+    /* Branding */
+    .branding-side { background:linear-gradient(135deg,var(--dark),#051f17); color:white; padding:60px 40px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+    .logo-large{ width:96px;height:96px;border-radius:18px;background:var(--green);display:grid;place-items:center;font-size:2.4rem;font-weight:800;color:#fff; }
+    .branding-side h1{ font-family:'Playfair Display',serif; font-size:2.6rem; margin:0; text-align:center; }
+    .branding-side p{ max-width:360px; text-align:center; opacity:0.95; }
+
+    .trust-badges{ display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; justify-content:center; }
+    .badge{ background:rgba(255,255,255,0.08); padding:8px 14px; border-radius:40px; font-weight:700; font-size:0.9rem; }
+
+    /* Form side */
+    .form-side { padding:40px; }
+    .tabs { display:flex; gap:8px; justify-content:center; margin-bottom:28px; }
+    .tab { padding:10px 22px; font-weight:700; cursor:pointer; border-bottom:3px solid transparent; }
+    .tab.active{ color:var(--green); border-color:var(--green); }
+
+    .form-wrap { max-width:520px; margin:0 auto; }
+    label{ display:block; font-weight:600; margin-bottom:8px; color:var(--dark); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"] {
+      width:100%; padding:14px 16px; border-radius:12px; border:1.5px solid #e6e6e6; font-size:1rem;
+    }
+    .form-group{ margin-bottom:18px; }
+
+    .btn-primary { width:100%; padding:14px; border-radius:12px; background:var(--green); color:white; font-weight:800; border:none; cursor:pointer; font-size:1rem; }
+    .btn-primary:disabled{ opacity:0.7; cursor:not-allowed; }
+
+    .google-btn { display:flex; gap:12px; align-items:center; justify-content:center; padding:12px; border-radius:12px; border:1px solid #e6e6e6; cursor:pointer; background:white; }
+    .divider { text-align:center; margin:18px 0; color:#999; position:relative; }
+    .divider::before{ content:''; position:absolute; left:8%; right:8%; top:50%; height:1px; background:#eee; }
+    .divider span{ background:white; padding:0 12px; position:relative; display:inline-block; z-index:1; }
+
+    .auto-fill-note{ background:var(--soft-green); border-left:4px solid var(--green); padding:10px 12px; margin-bottom:18px; border-radius:8px; display:flex; gap:10px; align-items:center; }
+
+    .small { font-size:0.95rem; color:#555; margin-top:8px; }
+
+    .error { color:#c33636; font-weight:700; margin-top:8px; }
+
+    .review-box { margin-top:18px; background:#fafaf9; border-radius:12px; padding:12px 14px; border:1px solid #eee; font-size:0.95rem; }
+    .review-row { display:flex; justify-content:space-between; padding:6px 0; }
+
+  </style>
+</head>
+
+<script src="assets/js/master-db.js"></script>
+<script src="assets/js/auth.js"></script>
+
+<body data-step="7">
+
+  <div id="navbar"></div>
+
+  <div class="access-outer">
+    <div class="access-container">
+
+      <!-- Branding -->
+      <div class="branding-side">
+        <div class="logo-large">SB</div>
+        <h1>Complete Your Buyer Account</h1>
+        <p>We pre-filled your details from your purchase. Create a secure buyer account to track status, documents, and escrow.</p>
+        <div class="trust-badges">
+          <div class="badge">Escrow Protected</div>
+          <div class="badge">256-bit SSL</div>
+          <div class="badge">LASRERA Compliant</div>
+        </div>
+      </div>
+
+      <!-- Forms -->
+      <div class="form-side">
+        <div class="tabs" role="tablist">
+          <div class="tab active" id="tab-new" role="tab" onclick="switchForm('new')">Create Account</div>
+          <div class="tab" id="tab-existing" role="tab" onclick="switchForm('existing')">Sign In</div>
+        </div>
+
+        <div class="form-wrap">
+
+          <!-- CREATE -->
+          <div id="form-new">
+            <div class="auto-fill-note"><i class="fas fa-magic" style="color:var(--green)"></i>
+              We've pre-filled data captured during checkout — confirm and set a secure password to create your account.
+            </div>
+
+            <form id="create-form" onsubmit="createNewAccount(event)">
+              <div class="form-group">
+                <label for="fullname">Full name</label>
+                <input id="fullname" type="text" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel" required>
+              </div>
+
+              <div class="form-group">
+                <label for="password">Create password</label>
+                <input id="password" type="password" minlength="8" placeholder="Min 8 characters" required>
+                <div class="small">Use at least 8 characters — include letters and numbers for a stronger password.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="confirm-password">Confirm password</label>
+                <input id="confirm-password" type="password" minlength="8" required>
+                <div class="error" id="create-error" style="display:none"></div>
+              </div>
+
+              <div class="form-group review-box" id="order-review">
+                <!-- JS inserts order summary here -->
+              </div>
+
+              <button type="submit" class="btn-primary" id="create-btn">Create Account & Go to Dashboard</button>
+            </form>
+
+            <div class="divider"><span>or</span></div>
+
+            <div id="google-signup" class="google-btn" onclick="googleSign('signup')">
+              <img src="https://www.gstatic.com/devrel-devsite/prod/vd5c1c05a5f2b3b1c1f9d4d6a7a2cc8a8d3b3b6b3d7a9d6d8ef4d2adf2e4a6e7/avatar.png" alt="" style="width:20px; opacity:0.9;">
+              <span>Continue with Google</span>
+            </div>
+          </div>
+
+          <!-- EXISTING -->
+          <div id="form-existing" style="display:none;">
+            <div class="auto-fill-note"><i class="fas fa-key" style="color:var(--green)"></i>
+              Sign in to link this purchase to your existing buyer dashboard.
+            </div>
+
+            <form id="login-form" onsubmit="loginExisting(event)">
+              <div class="form-group">
+                <label for="login-email">Email address</label>
+                <input id="login-email" type="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" minlength="8" required>
+              </div>
+
+              <div class="form-group">
+                <div class="error" id="login-error" style="display:none"></div>
+              </div>
+
+              <button type="submit" class="btn-primary" id="login-btn">Sign In & Add Purchase</button>
+            </form>
+
+            <div class="divider"><span>or</span></div>
+
+            <div id="google-login" class="google-btn" onclick="googleSign('login')">
+              <img src="https://www.gstatic.com/devrel-devsite/prod/vd5c1c05a5f2b3b1c1f9d4d6a7a2cc8a8d3b3b6b3d7a9d6d8ef4d2adf2e4a6e7/avatar.png" alt="" style="width:20px; opacity:0.9;">
+              <span>Sign in with Google</span>
+            </div>
+
+            <div class="small" style="text-align:center; margin-top:14px;">
+              <a href="#" onclick="forgotPassword()">Forgot password?</a>
+            </div>
+          </div>
+
+        </div><!-- /.form-wrap -->
+      </div><!-- /.form-side -->
+
+    </div><!-- /.access-container -->
+  </div><!-- /.access-outer -->
+
+  <div id="footer"></div>
+
+  <!-- Shared scripts -->
+  <script defer src="/assets/js/purchase-flow.js"></script>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+
+  <script>
+    // --- Utilities
+    const $ = sel => document.querySelector(sel);
+    const formatMoney = n => '₦' + Number(n || 0).toLocaleString('en-NG');
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const buyerInfo = JSON.parse(localStorage.getItem("buyer_info") || "{}");
+    const finalPurchase = JSON.parse(localStorage.getItem("final_purchase") || "{}");
+
+    // Auto-fill forms
+    document.getElementById("new-name").value = buyerInfo.name || "";
+    document.getElementById("new-email").value = buyerInfo.email || "";
+    document.getElementById("new-phone").value = buyerInfo.phone || "";
+    document.getElementById("existing-email").value = buyerInfo.email || "";
+
+    // Save final purchase for dashboard
+    if (finalPurchase.property) {
+      localStorage.setItem("new_property_for_dashboard", JSON.stringify(finalPurchase.property));
+    }
+  });
+
+  function createNewAccount(e) {
+    e.preventDefault();
+    const user = {
+      name: document.getElementById("new-name").value.trim(),
+      email: document.getElementById("new-email").value.trim(),
+      phone: document.getElementById("new-phone").value.trim(),
+      role: "buyer",
+      createdAt: new Date().toISOString()
+    };
+    localStorage.setItem("user_data", JSON.stringify(user));
+    localStorage.setItem("logged_in", "true");
+    window.location.href = "/dashboard-buyer.html";
+  }
+
+  function loginExisting(e) {
+    e.preventDefault();
+    localStorage.setItem("logged_in", "true");
+    window.location.href = "/dashboard-buyer.html";
+  }
+
+  function googleSignIn() {
+    localStorage.setItem("logged_in", "true");
+    window.location.href = "/dashboard-buyer.html";
+  }
+
+  // Default to new account
+  switchForm("new");
+
+
+
+    // ensure stepper marks final step (dashboard/complete)
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.PurchaseFlow) PurchaseFlow.goToStep(7);
+      populateAutoFill();
+      renderOrderReview();
+    });
+
+    // Switch between Create / Existing
+    function switchForm(type) {
+      document.getElementById('form-new').style.display = type === 'new' ? 'block' : 'none';
+      document.getElementById('form-existing').style.display = type === 'existing' ? 'block' : 'none';
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(type === 'new' ? 'tab-new' : 'tab-existing').classList.add('active');
+    }
+
+    // Fill forms from stored buyer_info + order data
+    function populateAutoFill() {
+      const buyer = JSON.parse(localStorage.getItem('buyer_info') || '{}');
+      const orderData = JSON.parse(localStorage.getItem('safebuy_order_data') || '{}');
+      const confirmed = JSON.parse(localStorage.getItem('safebuy_order_confirmed') || '{}');
+
+      // New account fields
+      $('#fullname').value = buyer.name || '';
+      $('#email').value = buyer.email || (orderData.email || '');
+      $('#phone').value = buyer.phone || '';
+
+      // Login prefill
+      $('#login-email').value = buyer.email || '';
+
+      // Store snapshot for dashboard use (do not overwrite existing)
+      // Keep a copy of order for dashboard use
+      if (orderData && Object.keys(orderData).length) {
+        try { localStorage.setItem('new_buyer_order_snapshot', JSON.stringify(orderData)); } catch(e) {}
+      }
+
+      // also save safebuy_order_confirmed snapshot if exists
+      if (confirmed && Object.keys(confirmed).length) {
+        try { localStorage.setItem('new_buyer_order_confirmed', JSON.stringify(confirmed)); } catch(e) {}
+      }
+    }
+
+    function renderOrderReview() {
+      const order = JSON.parse(localStorage.getItem('safebuy_order_data') || '{}');
+      const confirmed = JSON.parse(localStorage.getItem('safebuy_order_confirmed') || '{}');
+
+      const subtotal = order.subtotal || (confirmed.subtotal || 0);
+      const vat = Math.round(subtotal * 0.075);
+      const total = subtotal + vat;
+      const bundle = order.bundle || confirmed.bundle || 'Custom';
+
+      const reviewBox = $('#order-review');
+      reviewBox.innerHTML = `
+        <div style="font-weight:700; margin-bottom:8px;">Order summary</div>
+        <div class="review-row"><div>Package</div><div>${bundle}</div></div>
+        <div class="review-row"><div>Service fee</div><div>${formatMoney(subtotal)}</div></div>
+        <div class="review-row"><div>VAT (7.5%)</div><div>${formatMoney(vat)}</div></div>
+        <div class="review-row" style="font-weight:800; margin-top:8px;"><div>Total</div><div>${formatMoney(total)}</div></div>
+      `;
+    }
+
+
+    
+    /* ============================
+       Create new account (client-side demo)
+       ============================ */
+    function createNewAccount(e) {
+      e.preventDefault();
+      $('#create-error').style.display = 'none';
+
+      const name = $('#fullname').value.trim();
+      const email = $('#email').value.trim().toLowerCase();
+      const phone = $('#phone').value.trim();
+      const pass = $('#password').value;
+      const pass2 = $('#confirm-password').value;
+
+      if (pass.length < 8) {
+        showCreateError('Password must be at least 8 characters.');
+        return;
+      }
+      if (pass !== pass2) {
+        showCreateError('Passwords do not match.');
+        return;
+      }
+
+      // Build user payload
+      const order = JSON.parse(localStorage.getItem('safebuy_order_data') || '{}');
+      const confirmed = JSON.parse(localStorage.getItem('safebuy_order_confirmed') || '{}');
+
+      const user = {
+        id: 'buyer_' + Date.now(),
+        name,
+        email,
+        phone,
+        password: pass, // NOTE: store hashed on real server — this is demo-only
+        role: 'buyer',
+        createdAt: new Date().toISOString(),
+        order_snapshot: order,
+        order_confirmed: confirmed,
+        payment_completed: localStorage.getItem('payment_completed') === 'true'
+      };
+
+      // Persist user for demo/dashboard
+      try {
+        localStorage.setItem('user_data', JSON.stringify(user));
+        localStorage.setItem('logged_in_user', user.id);
+      } catch (err) {
+        console.error('Storage failure', err);
+      }
+
+      // Redirect to buyer dashboard
+      window.location.href = '/dashboard-buyer.html';
+    }
+
+    function showCreateError(msg) {
+      const el = $('#create-error');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    /* ============================
+       Existing user login (demo)
+       ============================ */
+    function loginExisting(e) {
+      e.preventDefault();
+      $('#login-error').style.display = 'none';
+
+      const email = $('#login-email').value.trim().toLowerCase();
+      const pass = $('#login-password').value;
+
+      const stored = JSON.parse(localStorage.getItem('user_data') || '{}');
+
+      // Simple check: stored email & password
+      if (stored && stored.email && stored.email.toLowerCase() === email && stored.password === pass) {
+        // attach purchase to existing user
+        stored.order_snapshot = JSON.parse(localStorage.getItem('safebuy_order_data') || '{}');
+        stored.order_confirmed = JSON.parse(localStorage.getItem('safebuy_order_confirmed') || '{}');
+        stored.payment_completed = localStorage.getItem('payment_completed') === 'true';
+
+        localStorage.setItem('user_data', JSON.stringify(stored));
+        localStorage.setItem('logged_in_user', stored.id || ('buyer_' + Date.now()));
+        window.location.href = '/dashboard-buyer.html';
+      } else {
+        // Not found or mismatch — show friendly message
+        $('#login-error').textContent = 'No matching account found or wrong password. If you don’t have an account, create one above.';
+        $('#login-error').style.display = 'block';
+      }
+    }
+
+    /* ============================
+       Google sign-in (client-side demo)
+       ============================ */
+    function googleSign(mode) {
+      // This triggers the One Tap / popup managed by Google Identity Services.
+      // For demo purposes, use the gsi client if available.
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.prompt(); // request credential
+        // We'll use a global callback 'handleCredentialResponse' below to receive the token.
+        // Store intent so callback knows whether to create or login.
+        sessionStorage.setItem('safebuy_google_intent', mode);
+      } else {
+        // fallback: open new window to get credential via redirect (not implemented)
+        alert('Google Sign-In not available. Please use email signup or ensure Google client ID is configured.');
+      }
+    }
+
+    // Called by Google Identity Services with the credential response object
+    // For GSI, set data-callback="handleCredentialResponse" on the button if using that method.
+    window.handleCredentialResponse = function(response) {
+      try {
+        // response.credential is a JWT; decode payload
+        const jwt = response.credential;
+        const payload = JSON.parse(atob(jwt.split('.')[1]));
+
+        const name = payload.name || payload.email || 'Buyer';
+        const email = (payload.email || '').toLowerCase();
+
+        const order = JSON.parse(localStorage.getItem('safebuy_order_data') || '{}');
+        const confirmed = JSON.parse(localStorage.getItem('safebuy_order_confirmed') || '{}');
+
+        const user = {
+          id: 'buyer_' + Date.now(),
+          name,
+          email,
+          phone: '',
+          password: '', // Google SSO
+          role: 'buyer',
+          createdAt: new Date().toISOString(),
+          order_snapshot: order,
+          order_confirmed: confirmed,
+          payment_completed: localStorage.getItem('payment_completed') === 'true',
+          oauth_provider: 'google',
+          oauth_payload: payload
+        };
+
+        localStorage.setItem('user_data', JSON.stringify(user));
+        localStorage.setItem('logged_in_user', user.id);
+
+        const intent = sessionStorage.getItem('safebuy_google_intent') || 'signup';
+        // redirect
+        window.location.href = '/dashboard-buyer.html';
+      } catch (err) {
+        console.error('Invalid credential response', err);
+        alert('Google sign-in failed. Try again or sign up with email.');
+      }
+    };
+
+    /* ============================
+       Small helpers
+       ============================ */
+    function forgotPassword() {
+      alert('To reset your password, contact support or use the password reset flow (not implemented in this demo).');
+    }
+
+  </script>
+</body>
+</html>
