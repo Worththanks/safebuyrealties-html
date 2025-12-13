@@ -1,3 +1,1 @@
-[build]
-  publish = "safebuyrealties"
-  functions = "netlify/functions"
+
